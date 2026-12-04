@@ -1,0 +1,5 @@
+// Entry point for the self-hosted font faces.
+// Loaded as its own small, blocking stylesheet (see __root.tsx) so the
+// critical inline CSS never has to resolve relative font URLs against the
+// document, which would break under the themed store's base path.
+@import './01-settings/fonts';

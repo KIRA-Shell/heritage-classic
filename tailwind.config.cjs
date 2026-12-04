@@ -25,13 +25,15 @@ module.exports = {
   theme: {
     container: {
       center: true,
-      padding: '10px',
+      padding: 'var(--hc-gutter)',
       screens: {
-        '2xl': '1280px',
+        '2xl': '1320px',
       },
     },
     fontFamily: {
-      sans: ['var(--font-main)', '-apple-system', 'BlinkMacSystemFont'],
+      sans: ['var(--hc-font-body)', 'var(--font-main)', '-apple-system', 'BlinkMacSystemFont'],
+      heading: ['var(--hc-font-heading)'],
+      body: ['var(--hc-font-body)'],
       primary: 'var(--font-main)',
     },
     extend: {
@@ -47,6 +49,13 @@ module.exports = {
         danger: '#AE0A0A',
         primary: 'var(--color-primary)',
         'primary-dark': 'var(--color-primary-dark)',
+        ink: 'var(--hc-ink)',
+        accent: 'var(--hc-accent)',
+        'accent-soft': 'var(--hc-accent-soft)',
+        canvas: 'var(--hc-bg)',
+        surface: 'var(--hc-surface)',
+        muted: 'var(--hc-muted)',
+        hairline: 'var(--hc-line)',
       },
       spacing: {
         3.75: '15px',
@@ -59,10 +68,10 @@ module.exports = {
         200: '800px',
       },
       borderRadius: {
-        large: '22px',
-        big: '40px',
-        tiny: '3px',
-        DEFAULT: '16px',
+        large: 'var(--hc-radius-lg)',
+        big: 'var(--hc-radius-lg)',
+        tiny: 'var(--hc-radius)',
+        DEFAULT: 'var(--hc-radius)',
       },
       fontSize: {
         'icon-lg': '33px',
@@ -79,7 +88,7 @@ module.exports = {
         20: '5rem',
       },
       boxShadow: {
-        default: '5px 10px 30px #2B2D340D;',
+        default: 'var(--hc-shadow-sm)',
         top: '0px 0px 10px #0000001A;',
         md: '5px 10px 99px #2B2D340D',
         dropdown: '0 4px 8px rgba(161, 121, 121, 0.07)',

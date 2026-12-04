@@ -1,7 +1,7 @@
 {
   "type": "react",
   "name": {
-    "ar": "Heritage Classic",
+    "ar": "هيريتاج كلاسيك",
     "en": "Heritage Classic"
   },
   "repository": "https://github.com/SallaApp/theme-raed-react",
@@ -39,6 +39,234 @@
     }
   ],
   "settings": [
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-hc-identity",
+      "value": "الهوية البصرية — Brand identity",
+      "variant": "h6"
+    },
+    {
+      "id": "color_preset",
+      "type": "items",
+      "format": "dropdown-list",
+      "label": "لون الهوية — Color preset",
+      "description": "ثلاث لوحات جاهزة: الذهب الملكي، التراث الكحلي، والزمرد الكلاسيكي. / Three curated palettes: Royal Gold, Navy Heritage and Emerald Classic.",
+      "required": true,
+      "selected": [
+        {
+          "label": "الذهب الملكي — Royal Gold",
+          "value": "royal-gold",
+          "key": "hc-preset-royal-gold"
+        }
+      ],
+      "options": [
+        {
+          "label": "الذهب الملكي — Royal Gold",
+          "value": "royal-gold",
+          "key": "hc-preset-royal-gold"
+        },
+        {
+          "label": "التراث الكحلي — Navy Heritage",
+          "value": "navy-heritage",
+          "key": "hc-preset-navy-heritage"
+        },
+        {
+          "label": "الزمرد الكلاسيكي — Emerald Classic",
+          "value": "emerald-classic",
+          "key": "hc-preset-emerald-classic"
+        }
+      ]
+    },
+    {
+      "id": "custom_primary",
+      "type": "string",
+      "format": "color",
+      "label": "لون أساسي مخصص — Custom primary",
+      "description": "اختياري: يتجاوز اللون الداكن في اللوحة. اتركه فارغًا لاستخدام اللوحة كما هي. / Optional hex override for the dark ink colour.",
+      "value": ""
+    },
+    {
+      "id": "custom_accent",
+      "type": "string",
+      "format": "color",
+      "label": "لون ذهبي مخصص — Custom accent",
+      "description": "اختياري: يتجاوز اللون الذهبي في اللوحة. اتركه فارغًا لاستخدام اللوحة كما هي. / Optional hex override for the gold accent.",
+      "value": ""
+    },
+    {
+      "id": "custom_background",
+      "type": "string",
+      "format": "color",
+      "label": "لون الخلفية المخصص — Custom background",
+      "description": "اختياري: يتجاوز لون الخلفية في اللوحة. اتركه فارغًا لاستخدام اللوحة كما هي. / Optional hex override for the page background.",
+      "value": ""
+    },
+    {
+      "id": "heading_font",
+      "type": "items",
+      "format": "dropdown-list",
+      "label": "خط العناوين — Heading font",
+      "description": "العربية: أميري أو عريف رقعة، والإنجليزية: كورومورانت أو بلايفير. / Arabic: Amiri or Aref Ruqaa; English: Cormorant or Playfair.",
+      "required": true,
+      "selected": [
+        {
+          "label": "كلاسيكي — Classic (Amiri / Cormorant)",
+          "value": "classic",
+          "key": "hc-heading-classic"
+        }
+      ],
+      "options": [
+        {
+          "label": "كلاسيكي — Classic (Amiri / Cormorant)",
+          "value": "classic",
+          "key": "hc-heading-classic"
+        },
+        {
+          "label": "خطّي — Calligraphic (Aref Ruqaa / Playfair)",
+          "value": "calligraphic",
+          "key": "hc-heading-calligraphic"
+        }
+      ]
+    },
+    {
+      "id": "body_font",
+      "type": "items",
+      "format": "dropdown-list",
+      "label": "خط النصوص — Body font",
+      "description": "خط عربي وإنجليزي واضح للقراءة الطويلة. / A clear Arabic + English text face.",
+      "required": true,
+      "selected": [
+        {
+          "label": "IBM Plex Sans Arabic",
+          "value": "plex",
+          "key": "hc-body-plex"
+        }
+      ],
+      "options": [
+        {
+          "label": "IBM Plex Sans Arabic",
+          "value": "plex",
+          "key": "hc-body-plex"
+        },
+        {
+          "label": "Tajawal",
+          "value": "tajawal",
+          "key": "hc-body-tajawal"
+        }
+      ]
+    },
+    {
+      "id": "button_style",
+      "type": "items",
+      "format": "dropdown-list",
+      "label": "شكل الأزرار — Button style",
+      "description": "المظهر الافتراضي لأزرار الإجراء الرئيسية. / The default look of primary action buttons.",
+      "required": true,
+      "selected": [
+        {
+          "label": "مصمت — Solid",
+          "value": "solid",
+          "key": "hc-button-solid"
+        }
+      ],
+      "options": [
+        {
+          "label": "مصمت — Solid",
+          "value": "solid",
+          "key": "hc-button-solid"
+        },
+        {
+          "label": "إطار ذهبي — Gold outline",
+          "value": "outline",
+          "key": "hc-button-outline"
+        },
+        {
+          "label": "نص فقط — Text",
+          "value": "text",
+          "key": "hc-button-text"
+        }
+      ]
+    },
+    {
+      "id": "corner_radius",
+      "type": "items",
+      "format": "dropdown-list",
+      "label": "استدارة الحواف — Corner radius",
+      "description": "حواف شبه مربعة تحافظ على الطابع الكلاسيكي. / Near-square corners keep the classic feel.",
+      "required": true,
+      "selected": [
+        {
+          "label": "كلاسيكية — Soft (2px)",
+          "value": "soft",
+          "key": "hc-corners-soft"
+        }
+      ],
+      "options": [
+        {
+          "label": "حادة — Square (0)",
+          "value": "square",
+          "key": "hc-corners-square"
+        },
+        {
+          "label": "كلاسيكية — Soft (2px)",
+          "value": "soft",
+          "key": "hc-corners-soft"
+        },
+        {
+          "label": "ناعمة — Rounded (4px)",
+          "value": "rounded",
+          "key": "hc-corners-rounded"
+        }
+      ]
+    },
+    {
+      "id": "card_style",
+      "type": "items",
+      "format": "dropdown-list",
+      "label": "شكل البطاقات — Card style",
+      "description": "البطاقات المستخدمة في المنتجات والأقسام. / Cards used by products and content sections.",
+      "required": true,
+      "selected": [
+        {
+          "label": "إطار رفيع — Bordered",
+          "value": "bordered",
+          "key": "hc-card-bordered"
+        }
+      ],
+      "options": [
+        {
+          "label": "إطار رفيع — Bordered",
+          "value": "bordered",
+          "key": "hc-card-bordered"
+        },
+        {
+          "label": "ظل خفيف — Soft shadow",
+          "value": "shadow",
+          "key": "hc-card-shadow"
+        },
+        {
+          "label": "مسطحة — Flat",
+          "value": "flat",
+          "key": "hc-card-flat"
+        }
+      ]
+    },
+    {
+      "id": "show_ornaments",
+      "type": "boolean",
+      "format": "switch",
+      "label": "الفواصل الزخرفية — Ornamental dividers",
+      "description": "يُظهر خطوطًا ذهبية رفيعة وفاصلًا ماسيًا بين الأقسام. / Show the thin gold rules and diamond dividers between sections.",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "static",
+      "format": "line",
+      "id": "static-hc-identity-line"
+    },
     {
       "id": "product_card_layout",
       "type": "items",
@@ -2263,7 +2491,7 @@
   ],
   "support_url": "https://salla.com/",
   "description": {
-    "ar": "مجموعة كبيرة من المزايا لدعم تجارتك وتقديم تجربة تسوق مثيرة لعملائك",
-    "en": "A wide range of features to support your business and provide an exciting shopping experience for your customers"
+    "ar": "قالب متجر فاخر بروح دور المجوهرات العريقة: مساحات هادئة، صور كبيرة، ولمسات ذهبية رفيعة. مصمم للعربية أولًا مع دعم كامل للإنجليزية.",
+    "en": "A luxury storefront with the soul of a heritage jewellery house: quiet space, large imagery and fine gold details. Arabic-first with full English support."
   }
 }

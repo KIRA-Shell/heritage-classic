@@ -1,0 +1,140 @@
+// Heritage Classic — buttons.
+// Works for the theme's own <button>/<a> buttons and the starter's .btn markup.
+// Salla web components follow the same tokens through --color-primary / --s-radius.
+
+.btn,
+.hc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hc-space-2);
+  min-height: 3rem;
+  padding-block: 0.8rem;
+  padding-inline: 1.75rem;
+  border: 1px solid var(--hc-btn-border);
+  border-radius: var(--hc-radius);
+  background-color: var(--hc-btn-bg);
+  color: var(--hc-btn-color);
+  font-family: var(--hc-font-body);
+  font-size: var(--hc-text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--hc-dur) var(--hc-ease),
+    border-color var(--hc-dur) var(--hc-ease),
+    color var(--hc-dur) var(--hc-ease),
+    opacity var(--hc-dur) var(--hc-ease);
+}
+
+[lang='ar'] .btn,
+[lang='ar'] .hc-btn {
+  letter-spacing: 0;
+}
+
+.btn:hover:not(:disabled),
+.hc-btn:hover:not(:disabled) {
+  background-color: var(--hc-btn-hover-bg);
+  border-color: var(--hc-btn-hover-bg);
+  color: var(--hc-btn-hover-color);
+}
+
+.btn:disabled,
+.hc-btn:disabled,
+.btn[aria-disabled='true'],
+.hc-btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Primary CTA — follows the merchant's button-style setting. */
+.btn--primary,
+.hc-btn--primary {
+  background-color: var(--hc-btn-bg);
+  border-color: var(--hc-btn-border);
+  color: var(--hc-btn-color);
+}
+
+.btn--primary:hover:not(:disabled),
+.hc-btn--primary:hover:not(:disabled) {
+  background-color: var(--hc-btn-hover-bg);
+  border-color: var(--hc-btn-hover-bg);
+  color: var(--hc-btn-hover-color);
+}
+
+/* Forced dark button, independent of the setting. */
+.hc-btn--solid {
+  background-color: var(--hc-ink);
+  border-color: var(--hc-ink);
+  color: var(--hc-on-ink);
+}
+
+.hc-btn--solid:hover:not(:disabled) {
+  background-color: var(--hc-accent);
+  border-color: var(--hc-accent);
+  color: var(--hc-on-accent);
+}
+
+/* Gold outline — always the hairline variant, regardless of the setting. */
+.btn--outline-primary,
+.hc-btn--gold {
+  background-color: transparent;
+  border-color: var(--hc-accent-text);
+  color: var(--hc-ink);
+}
+
+.btn--outline-primary:hover:not(:disabled),
+.hc-btn--gold:hover:not(:disabled) {
+  background-color: var(--hc-accent);
+  border-color: var(--hc-accent);
+  color: var(--hc-on-accent);
+}
+
+/* Quiet text action with a gold rule underneath. */
+.hc-btn--text {
+  min-height: 0;
+  padding-block: 0.35rem;
+  padding-inline: 0;
+  border: 0;
+  border-bottom: 1px solid var(--hc-line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--hc-ink);
+}
+
+.hc-btn--text:hover:not(:disabled) {
+  background: transparent;
+  border-bottom-color: var(--hc-accent);
+  color: var(--hc-accent-text);
+}
+
+.hc-btn--block {
+  width: 100%;
+}
+
+.hc-btn--small {
+  min-height: 2.5rem;
+  padding-block: 0.55rem;
+  padding-inline: 1.15rem;
+  font-size: var(--hc-text-xs);
+}
+
+/* Salla web components. Their internals draw into the page, so these rules
+   reach the shared button parts; the colour itself comes from --color-primary. */
+salla-button {
+  --s-radius: var(--hc-radius);
+  font-family: var(--hc-font-body);
+}
+
+.s-button-btn,
+.s-button-element {
+  border-radius: var(--hc-radius);
+  font-family: var(--hc-font-body);
+  transition:
+    background-color var(--hc-dur) var(--hc-ease),
+    border-color var(--hc-dur) var(--hc-ease),
+    color var(--hc-dur) var(--hc-ease);
+}

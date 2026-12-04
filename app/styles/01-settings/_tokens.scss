@@ -1,0 +1,228 @@
+// Heritage Classic — design tokens.
+// All visual decisions flow from these custom properties so the merchant's
+// settings (preset, colours, fonts, radius, buttons, cards) can switch the
+// whole theme without touching component CSS.
+
+:root {
+  color-scheme: light;
+
+  /* ---- Font stacks (self-hosted in app/styles/fonts) ------------------- */
+  --hc-stack-amiri: 'Amiri', 'Noto Naskh Arabic', 'Times New Roman', serif;
+  --hc-stack-aref: 'Aref Ruqaa', 'Noto Naskh Arabic', 'Times New Roman', serif;
+  --hc-stack-cormorant: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --hc-stack-playfair: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --hc-stack-plex: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --hc-stack-tajawal: 'Tajawal', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+
+  /* Fallbacks; the [lang] rules below make them script-aware. */
+  --hc-font-heading: var(--hc-stack-cormorant);
+  --hc-font-body: var(--hc-stack-plex);
+
+  /* ---- Default palette: Royal Gold ------------------------------------ */
+  --hc-preset-ink: #111111;
+  --hc-preset-accent: #c9a24b;
+  --hc-preset-bg: #faf7f0;
+  --hc-preset-surface: #fffdf9;
+
+  /* Merchant overrides arrive from the <style data-hc-tokens> block. */
+  --hc-ink: var(--hc-custom-ink, var(--hc-preset-ink));
+  --hc-accent: var(--hc-custom-accent, var(--hc-preset-accent));
+  --hc-bg: var(--hc-custom-bg, var(--hc-preset-bg));
+
+  --hc-surface: var(--hc-preset-surface);
+  --hc-surface-alt: color-mix(in srgb, var(--hc-bg) 92%, var(--hc-ink) 8%);
+  --hc-muted: color-mix(in srgb, var(--hc-ink) 60%, var(--hc-bg));
+  --hc-accent-text: color-mix(in srgb, var(--hc-accent) 52%, var(--hc-ink));
+  --hc-accent-soft: color-mix(in srgb, var(--hc-accent) 13%, var(--hc-bg));
+  --hc-on-accent: var(--hc-ink);
+  --hc-on-ink: var(--hc-bg);
+  --hc-line: color-mix(in srgb, var(--hc-accent) 34%, transparent);
+  --hc-line-strong: color-mix(in srgb, var(--hc-accent) 58%, transparent);
+  --hc-line-soft: color-mix(in srgb, var(--hc-ink) 11%, transparent);
+  --hc-overlay: color-mix(in srgb, var(--hc-ink) 58%, transparent);
+
+  /* ---- Typography scale ---------------------------------------------- */
+  --hc-text-2xs: 0.6875rem;
+  --hc-text-xs: 0.75rem;
+  --hc-text-sm: 0.875rem;
+  --hc-text-md: 1rem;
+  --hc-text-lg: 1.125rem;
+  --hc-text-xl: 1.375rem;
+  --hc-text-2xl: clamp(1.625rem, 1.35rem + 1.1vw, 2rem);
+  --hc-text-3xl: clamp(2rem, 1.55rem + 1.9vw, 2.75rem);
+  --hc-text-4xl: clamp(2.375rem, 1.7rem + 2.8vw, 3.5rem);
+  --hc-text-display: clamp(2.875rem, 1.95rem + 3.9vw, 4.75rem);
+
+  --hc-leading-tight: 1.18;
+  --hc-leading-heading: 1.35;
+  --hc-leading-body: 1.7;
+  --hc-tracking-wide: 0.12em;
+  --hc-tracking-wider: 0.22em;
+
+  /* ---- Space and layout ------------------------------------------------ */
+  --hc-space-1: 0.25rem;
+  --hc-space-2: 0.5rem;
+  --hc-space-3: 0.75rem;
+  --hc-space-4: 1rem;
+  --hc-space-5: 1.5rem;
+  --hc-space-6: 2rem;
+  --hc-space-7: 2.5rem;
+  --hc-space-8: 3rem;
+  --hc-space-9: 4rem;
+  --hc-space-10: 5rem;
+  --hc-space-11: 6rem;
+  --hc-space-12: 8rem;
+
+  --hc-gutter: clamp(1rem, 4vw, 2.25rem);
+  --hc-container: 1320px;
+  --hc-container-narrow: 760px;
+  --hc-section-space: clamp(3.75rem, 7vw, 7.5rem);
+
+  /* ---- Shape, depth and motion ---------------------------------------- */
+  --hc-radius: 2px;
+  --hc-radius-lg: var(--hc-radius);
+  --hc-radius-none: 0px;
+  --hc-shadow-xs: 0 1px 2px rgb(17 17 17 / 4%);
+  --hc-shadow-sm: 0 12px 34px -22px rgb(17 17 17 / 22%);
+  --hc-shadow-md: 0 28px 70px -44px rgb(17 17 17 / 34%);
+
+  --hc-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --hc-dur-fast: 300ms;
+  --hc-dur: 400ms;
+  --hc-dur-slow: 500ms;
+
+  /* ---- Component defaults --------------------------------------------- */
+  --hc-btn-bg: var(--hc-ink);
+  --hc-btn-color: var(--hc-on-ink);
+  --hc-btn-border: var(--hc-ink);
+  --hc-btn-hover-bg: var(--hc-accent);
+  --hc-btn-hover-color: var(--hc-on-accent);
+
+  --hc-card-bg: var(--hc-surface);
+  --hc-card-border: var(--hc-line-soft);
+  --hc-card-shadow: none;
+
+  --hc-ornament-color: var(--hc-accent);
+}
+
+/* ---- Colour presets ---------------------------------------------------- */
+[data-hc-preset='royal-gold'] {
+  --hc-preset-ink: #111111;
+  --hc-preset-accent: #c9a24b;
+  --hc-preset-bg: #faf7f0;
+  --hc-preset-surface: #fffdf9;
+}
+
+[data-hc-preset='navy-heritage'] {
+  --hc-preset-ink: #0b1f3a;
+  --hc-preset-accent: #b8963e;
+  --hc-preset-bg: #f6f1e7;
+  --hc-preset-surface: #fffdf8;
+}
+
+[data-hc-preset='emerald-classic'] {
+  --hc-preset-ink: #0f3d33;
+  --hc-preset-accent: #c8a96a;
+  --hc-preset-bg: #f8f6f0;
+  --hc-preset-surface: #fffefa;
+}
+
+/* ---- Script-aware typography ------------------------------------------ */
+[lang='ar'] {
+  --hc-font-heading: var(--hc-stack-amiri);
+  --hc-font-body: var(--hc-stack-plex);
+  --hc-leading-heading: 1.5;
+  --hc-leading-body: 1.9;
+}
+
+[lang='en'] {
+  --hc-font-heading: var(--hc-stack-cormorant);
+  --hc-font-body: var(--hc-stack-plex);
+  --hc-leading-heading: 1.25;
+  --hc-leading-body: 1.7;
+}
+
+/* Merchant font choices; both the root element and nested language samples. */
+[data-hc-heading='classic'][lang='ar'],
+[data-hc-heading='classic'] [lang='ar'] {
+  --hc-font-heading: var(--hc-stack-amiri);
+}
+
+[data-hc-heading='calligraphic'][lang='ar'],
+[data-hc-heading='calligraphic'] [lang='ar'] {
+  --hc-font-heading: var(--hc-stack-aref);
+}
+
+[data-hc-heading='classic'][lang='en'],
+[data-hc-heading='classic'] [lang='en'] {
+  --hc-font-heading: var(--hc-stack-cormorant);
+}
+
+[data-hc-heading='calligraphic'][lang='en'],
+[data-hc-heading='calligraphic'] [lang='en'] {
+  --hc-font-heading: var(--hc-stack-playfair);
+}
+
+[data-hc-body='plex'][lang],
+[data-hc-body='plex'] [lang] {
+  --hc-font-body: var(--hc-stack-plex);
+}
+
+[data-hc-body='tajawal'][lang],
+[data-hc-body='tajawal'] [lang] {
+  --hc-font-body: var(--hc-stack-tajawal);
+}
+
+/* ---- Corner radius ----------------------------------------------------- */
+[data-hc-corners='square'] {
+  --hc-radius: 0px;
+}
+
+[data-hc-corners='soft'] {
+  --hc-radius: 2px;
+}
+
+[data-hc-corners='rounded'] {
+  --hc-radius: 4px;
+}
+
+/* ---- Default button style --------------------------------------------- */
+[data-hc-buttons='outline'] {
+  --hc-btn-bg: transparent;
+  --hc-btn-color: var(--hc-ink);
+  --hc-btn-border: var(--hc-accent-text);
+  --hc-btn-hover-bg: var(--hc-accent);
+  --hc-btn-hover-color: var(--hc-on-accent);
+}
+
+[data-hc-buttons='text'] {
+  --hc-btn-bg: transparent;
+  --hc-btn-color: var(--hc-ink);
+  --hc-btn-border: transparent;
+  --hc-btn-hover-bg: transparent;
+  --hc-btn-hover-color: var(--hc-accent-text);
+}
+
+/* ---- Card style -------------------------------------------------------- */
+[data-hc-card='bordered'] {
+  --hc-card-bg: var(--hc-surface);
+  --hc-card-border: var(--hc-line);
+  --hc-card-shadow: none;
+}
+
+[data-hc-card='shadow'] {
+  --hc-card-bg: var(--hc-surface);
+  --hc-card-border: transparent;
+  --hc-card-shadow: var(--hc-shadow-sm);
+}
+
+[data-hc-card='flat'] {
+  --hc-card-bg: var(--hc-surface);
+  --hc-card-border: transparent;
+  --hc-card-shadow: none;
+}
+
+/* Merchant switch for the ornamental dividers. */
+[data-hc-ornaments='off'] .hc-ornament {
+  display: none;
+}

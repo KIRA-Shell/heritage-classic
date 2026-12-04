@@ -1,0 +1,40 @@
+// Heritage Classic — ornamental divider.
+
+.hc-ornament {
+  display: flex;
+  align-items: center;
+  gap: var(--hc-space-4);
+  width: 100%;
+  color: var(--hc-ornament-color);
+}
+
+.hc-ornament__line {
+  flex: 1 1 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--hc-line), transparent);
+}
+
+.hc-ornament__diamond {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--hc-accent);
+  transform: rotate(45deg);
+}
+
+.hc-ornament__label {
+  flex: 0 0 auto;
+  color: var(--hc-accent-text);
+  font-family: var(--hc-font-body);
+  font-size: var(--hc-text-2xs);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--hc-tracking-wider);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+[lang='ar'] .hc-ornament__label {
+  letter-spacing: 0;
+  text-transform: none;
+}

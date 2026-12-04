@@ -1,0 +1,265 @@
+// Heritage Classic — base layer.
+// Replaces the starter's generic typography, spacing and surfaces with the
+// heritage identity while staying on top of Tailwind + the engine tokens.
+
+html {
+  scroll-padding-top: var(--hc-space-9);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--hc-font-body);
+  font-size: var(--hc-text-md);
+  font-weight: 400;
+  line-height: var(--hc-leading-body);
+  color: var(--hc-ink);
+  background-color: var(--hc-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+
+  // Keep Salla web components inside the same identity.
+  --font-main: var(--hc-font-body);
+  --color-primary: var(--hc-ink);
+  --color-primary-dark: color-mix(in srgb, var(--hc-ink) 86%, #000000);
+  --color-primary-light: color-mix(in srgb, var(--hc-ink) 86%, #ffffff);
+  --color-primary-reverse: var(--hc-on-ink);
+  --color-text: var(--hc-muted);
+  --main-text-color: var(--hc-ink);
+  --s-radius: var(--hc-radius);
+}
+
+// The starter paints the shell white; the preset supplies the right ground.
+.app-inner {
+  background-color: var(--hc-bg);
+}
+
+main {
+  background-color: var(--hc-bg);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.hc-heading {
+  margin: 0;
+  font-family: var(--hc-font-heading);
+  font-weight: 500;
+  line-height: var(--hc-leading-heading);
+  color: var(--hc-ink);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+[lang='en'] h1,
+[lang='en'] h2,
+[lang='en'] h3,
+[lang='en'] h4,
+[lang='en'] h5,
+[lang='en'] h6 {
+  letter-spacing: 0.01em;
+}
+
+/* Amiri and Aref Ruqaa are designed at 400/700; a synthesized 500 looks muddy. */
+[lang='ar'] h1,
+[lang='ar'] h2,
+[lang='ar'] h3,
+[lang='ar'] h4,
+[lang='ar'] h5,
+[lang='ar'] h6,
+[lang='ar'] .hc-heading,
+[lang='ar'] .hc-display {
+  font-weight: 400;
+}
+
+h1 {
+  font-size: var(--hc-text-4xl);
+}
+
+h2 {
+  font-size: var(--hc-text-3xl);
+}
+
+h3 {
+  font-size: var(--hc-text-2xl);
+}
+
+h4 {
+  font-size: var(--hc-text-xl);
+}
+
+h5 {
+  font-size: var(--hc-text-lg);
+}
+
+h6 {
+  font-size: var(--hc-text-md);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--hc-dur) var(--hc-ease);
+}
+
+a:hover {
+  color: var(--hc-accent-text);
+}
+
+strong,
+b {
+  font-weight: 600;
+}
+
+small {
+  font-size: var(--hc-text-xs);
+}
+
+img {
+  max-width: 100%;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--hc-line);
+}
+
+blockquote {
+  margin: 0;
+  padding-inline-start: var(--hc-space-5);
+  border-inline-start: 2px solid var(--hc-accent);
+  font-family: var(--hc-font-heading);
+  font-size: var(--hc-text-xl);
+  line-height: var(--hc-leading-heading);
+}
+
+::selection {
+  color: var(--hc-on-accent);
+  background-color: var(--hc-accent);
+}
+
+:where(a, button, [role='button'], input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--hc-accent-text);
+  outline-offset: 3px;
+}
+
+/* ---- Layout primitives ------------------------------------------------- */
+.container,
+.hc-container {
+  width: 100%;
+  max-width: var(--hc-container);
+  margin-inline: auto;
+  padding-inline: var(--hc-gutter);
+}
+
+.hc-container--narrow {
+  max-width: var(--hc-container-narrow);
+}
+
+.hc-section {
+  padding-block: var(--hc-section-space);
+}
+
+.hc-section--tight {
+  padding-block: calc(var(--hc-section-space) * 0.62);
+}
+
+.hc-section--flush {
+  padding-block: 0;
+}
+
+/* ---- Small identity helpers ------------------------------------------- */
+.hc-eyebrow {
+  display: inline-block;
+  font-family: var(--hc-font-body);
+  font-size: var(--hc-text-xs);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: var(--hc-tracking-wider);
+  text-transform: uppercase;
+  color: var(--hc-accent-text);
+}
+
+[lang='ar'] .hc-eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hc-display {
+  font-family: var(--hc-font-heading);
+  font-size: var(--hc-text-display);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+
+.hc-lead {
+  max-width: 62ch;
+  font-size: var(--hc-text-lg);
+  line-height: var(--hc-leading-body);
+  color: var(--hc-muted);
+}
+
+.hc-muted {
+  color: var(--hc-muted);
+}
+
+.hc-accent {
+  color: var(--hc-accent-text);
+}
+
+.hc-link {
+  color: var(--hc-ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--hc-line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.32em;
+  transition:
+    color var(--hc-dur) var(--hc-ease),
+    text-decoration-color var(--hc-dur) var(--hc-ease);
+}
+
+.hc-link:hover {
+  color: var(--hc-accent-text);
+  text-decoration-color: var(--hc-accent);
+}
+
+.hc-hairline {
+  border: 1px solid var(--hc-line);
+}
+
+.hc-surface {
+  background-color: var(--hc-surface);
+}
+
+.hc-card {
+  background-color: var(--hc-card-bg);
+  border: 1px solid var(--hc-card-border);
+  border-radius: var(--hc-radius);
+  box-shadow: var(--hc-card-shadow);
+}
+
+.hc-panel {
+  background-color: var(--hc-surface);
+  border: 1px solid var(--hc-line-soft);
+  border-radius: var(--hc-radius);
+}
+
+/* Keep motion calm for customers who ask the OS to reduce it. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,117 @@
+// Heritage Classic — form fields.
+
+.hc-field {
+  display: grid;
+  gap: var(--hc-space-2);
+}
+
+.form-label,
+.hc-label {
+  display: block;
+  margin-block-end: var(--hc-space-2);
+  color: var(--hc-ink);
+  font-family: var(--hc-font-body);
+  font-size: var(--hc-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+}
+
+[lang='ar'] .form-label,
+[lang='ar'] .hc-label {
+  letter-spacing: 0;
+}
+
+.form-input,
+.hc-input,
+.hc-select,
+.hc-textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding-block: 0.7rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--hc-line-soft);
+  border-radius: var(--hc-radius);
+  background-color: var(--hc-surface);
+  color: var(--hc-ink);
+  font-family: var(--hc-font-body);
+  font-size: var(--hc-text-sm);
+  line-height: 1.5;
+  transition:
+    border-color var(--hc-dur) var(--hc-ease),
+    box-shadow var(--hc-dur) var(--hc-ease),
+    background-color var(--hc-dur) var(--hc-ease);
+}
+
+.form-input::placeholder,
+.hc-input::placeholder,
+.hc-textarea::placeholder {
+  color: color-mix(in srgb, var(--hc-muted) 78%, transparent);
+}
+
+.form-input:hover,
+.hc-input:hover,
+.hc-select:hover,
+.hc-textarea:hover {
+  border-color: var(--hc-line-strong);
+}
+
+.form-input:focus,
+.hc-input:focus,
+.hc-select:focus,
+.hc-textarea:focus {
+  border-color: var(--hc-accent-text);
+  box-shadow: 0 0 0 3px var(--hc-accent-soft);
+  outline: none;
+}
+
+.form-input:disabled,
+.hc-input:disabled,
+.hc-select:disabled,
+.hc-textarea:disabled {
+  color: var(--hc-muted);
+  background-color: var(--hc-surface-alt);
+  cursor: not-allowed;
+}
+
+.hc-textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.hc-select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--hc-ink) 50%),
+    linear-gradient(135deg, var(--hc-ink) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) calc(50% - 2px),
+    calc(100% - 13px) calc(50% - 2px);
+  background-repeat: no-repeat;
+  background-size: 5px 5px;
+  padding-inline-end: 2.5rem;
+}
+
+[dir='rtl'] .hc-select {
+  background-position:
+    18px calc(50% - 2px),
+    23px calc(50% - 2px);
+  padding-inline-end: 1rem;
+  padding-inline-start: 2.5rem;
+}
+
+.hc-hint {
+  color: var(--hc-muted);
+  font-size: var(--hc-text-xs);
+  line-height: 1.6;
+}
+
+.hc-error {
+  color: #9b2c2c;
+  font-size: var(--hc-text-xs);
+  line-height: 1.6;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--hc-accent);
+}
