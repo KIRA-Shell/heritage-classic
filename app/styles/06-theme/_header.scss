@@ -1,0 +1,217 @@
+// Heritage Classic — header overrides.
+// The starter's header (04-components/header.scss) owns the structure and
+// behaviour; this layer repaints it with the identity tokens and adds the
+// centred-menu row the lite layout needed.
+
+.site-header__safe-area {
+  background-color: var(--hc-bg);
+}
+
+.site-header__bar {
+  background-color: var(--hc-bg);
+  border-bottom-color: var(--hc-line-soft);
+}
+
+.site-header__bar.is-scrolled {
+  border-bottom-color: var(--hc-line);
+  background-color: color-mix(in srgb, var(--hc-surface) 92%, transparent);
+  box-shadow: var(--hc-shadow-sm);
+  backdrop-filter: blur(14px);
+}
+
+/* Default layout's slim utility bar. */
+.site-header__topnav {
+  border-bottom-color: var(--hc-line-soft);
+  background-color: var(--hc-surface);
+  color: var(--hc-muted);
+}
+
+.site-header__topnav-action,
+.site-header__topnav-contact {
+  border-radius: var(--hc-radius);
+}
+
+.site-header__topnav-action:hover,
+.site-header__topnav-contact:hover {
+  background-color: var(--hc-accent-soft);
+  color: var(--hc-accent-text);
+}
+
+/* --- brand and actions --------------------------------------------------- */
+
+.site-header__brand img {
+  max-width: 190px;
+}
+
+.header-action {
+  border-radius: var(--hc-radius);
+  color: var(--hc-ink);
+}
+
+.header-action:hover {
+  background-color: var(--hc-accent-soft);
+  color: var(--hc-ink);
+}
+
+.site-header__burger span {
+  border-radius: 0;
+  background-color: currentColor;
+}
+
+/* --- main menu (default row and the lite centred row) -------------------- */
+
+.site-header .site-header__mainmenu .s-menu-root-level > a {
+  border-radius: var(--hc-radius);
+  color: var(--hc-ink);
+  font-family: var(--hc-font-body);
+  font-size: var(--hc-text-sm);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+[lang='ar'] .site-header .site-header__mainmenu .s-menu-root-level > a {
+  letter-spacing: 0;
+}
+
+.site-header .site-header__mainmenu .s-menu-root-level > a:hover,
+.site-header .site-header__mainmenu .s-menu-root-level > a:focus-visible {
+  color: var(--hc-accent-text);
+}
+
+.site-header .site-header__mainmenu .s-menu-sub-menu {
+  border-color: var(--hc-line);
+  border-radius: var(--hc-radius);
+  background-color: var(--hc-surface);
+  box-shadow: var(--hc-shadow-sm);
+}
+
+.site-header .site-header__mainmenu .s-menu-sub-menu a {
+  border-radius: 0;
+  color: var(--hc-ink);
+}
+
+.site-header .site-header__mainmenu .s-menu-sub-menu a:hover,
+.site-header .site-header__mainmenu .s-menu-sub-menu a:focus-visible {
+  background-color: var(--hc-accent-soft);
+  color: var(--hc-accent-text);
+}
+
+.site-header .site-header__mainmenu .s-menu-has-children > a::after {
+  color: var(--hc-accent-text);
+}
+
+/* Lite layout: the logo is centred, so the main menu gets its own row under
+   it. The menu itself reuses the default layout's panel rules (header.scss
+   now groups `.site-header__mainmenu--centered` with the default selector). */
+@media (min-width: 1024px) {
+  .site-header__nav-row {
+    position: relative;
+    border-top: 1px solid var(--hc-line-soft);
+  }
+
+  .site-header__nav-row > .container {
+    position: relative;
+  }
+
+  /* Reserve the extra row in the flow so the bar pinning does not move the
+     page below it (the bar is `position: fixed` once scrolled). */
+  .site-header--lite .site-header__bar-outer:has(.site-header__nav-row) {
+    min-height: 132px;
+  }
+
+  .site-header__mainmenu--centered {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+/* --- store intro row ----------------------------------------------------- */
+
+.site-header__intro-inner {
+  padding-block: var(--hc-space-6);
+}
+
+.site-header__intro-title {
+  color: var(--hc-ink);
+  font-family: var(--hc-font-heading);
+  font-size: var(--hc-text-2xl);
+  font-weight: 500;
+}
+
+.site-header__intro-text {
+  color: var(--hc-muted);
+}
+
+/* --- mobile drawer ------------------------------------------------------- */
+
+.site-nav-drawer {
+  background-color: var(--hc-surface);
+}
+
+.site-nav-drawer__head {
+  border-bottom: 1px solid var(--hc-line-soft);
+}
+
+.site-nav-drawer__close,
+.site-nav-drawer__back {
+  border-radius: var(--hc-radius);
+  color: var(--hc-muted);
+}
+
+.site-nav-drawer__close:hover,
+.site-nav-drawer__back:hover {
+  background-color: var(--hc-accent-soft);
+  color: var(--hc-accent-text);
+}
+
+.site-nav-drawer__link {
+  color: var(--hc-ink);
+  font-family: var(--hc-font-body);
+}
+
+.site-nav-drawer__link:hover,
+.site-nav-drawer__link:focus-visible {
+  color: var(--hc-accent-text);
+}
+
+.site-nav-drawer__link-img,
+.site-nav-drawer__link-img-placeholder {
+  border-radius: var(--hc-radius);
+}
+
+.site-nav-drawer__link-img-placeholder {
+  background-color: var(--hc-accent-soft);
+  color: var(--hc-accent-text);
+}
+
+.site-nav-drawer__browse-all {
+  color: var(--hc-accent-text);
+}
+
+.site-nav-drawer__foot {
+  border-top: 1px solid var(--hc-line);
+  background-color: var(--hc-surface-alt);
+}
+
+.site-nav-drawer__loc {
+  border-radius: var(--hc-radius);
+  color: var(--hc-muted);
+}
+
+.site-nav-drawer__loc:hover,
+.site-nav-drawer__loc:focus-visible {
+  color: var(--hc-accent-text);
+}
+
+.site-nav-drawer__search {
+  color: var(--hc-ink);
+  font-weight: 600;
+}
+
+.site-nav-drawer__foot-sep {
+  background-color: var(--hc-line);
+}
+
+.site-nav-drawer__backdrop {
+  background-color: var(--hc-overlay);
+}

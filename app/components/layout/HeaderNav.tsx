@@ -29,6 +29,7 @@ import {
   MapPinIcon,
   Money01Icon,
   NoteIcon,
+  SearchIcon,
 } from '../icons';
 import { useDialogFocus } from '../../hooks/useDialogFocus';
 import { useScrollLock } from '../../hooks/useScrollLock';
@@ -330,6 +331,12 @@ function NavFooter({ onClose, entered }: { onClose: () => void; entered: boolean
     openStoreSwitcher(switcher);
   };
 
+  // Close the drawer first so the search modal is not behind its backdrop.
+  const openSearch = () => {
+    onClose();
+    window.setTimeout(() => window.salla?.event?.dispatch('search::open'), 0);
+  };
+
   const currencyLabel = currency?.name || currency?.symbol || currency?.code || 'SAR';
   const items: { key: StoreSwitcher; show: boolean; icon: ReactNode; label: string }[] = [
     {
@@ -352,13 +359,22 @@ function NavFooter({ onClose, entered }: { onClose: () => void; entered: boolean
     },
   ];
   const visible = items.filter((item) => item.show);
-  if (!visible.length) return null;
 
   return (
     <div className={`site-nav-drawer__foot${entered ? ' is-in' : ''}`}>
-      {visible.map((item, index) => (
+      <button
+        type="button"
+        className="site-nav-drawer__loc site-nav-drawer__search"
+        onClick={openSearch}
+      >
+        <SearchIcon className="site-nav-drawer__loc-icon" aria-hidden="true" />
+        <span className="site-nav-drawer__loc-label">
+          {t('blocks.header.search', 'Search')}
+        </span>
+      </button>
+      {visible.map((item) => (
         <Fragment key={item.key}>
-          {index > 0 && <span className="site-nav-drawer__foot-sep" aria-hidden="true" />}
+          <span className="site-nav-drawer__foot-sep" aria-hidden="true" />
           <LocButton icon={item.icon} label={item.label} onClick={open(item.key)} />
         </Fragment>
       ))}

@@ -1,4 +1,4 @@
-import { Suspense, useState } from 'react';
+import { Suspense, useId, useState } from 'react';
 import { SallaAppsIcons } from '@salla.sa/twilight-components-react/apps-icons';
 import { SallaContacts } from '@salla.sa/twilight-components-react/contacts';
 import { SallaSocial } from '@salla.sa/twilight-components-react/social';
@@ -13,6 +13,7 @@ import { Link, Image } from '@salla.sa/twilight-theme-engine/common';
 import { ImageModal } from '@salla.sa/twilight-theme-engine/modal';
 import { MadeWithSalla } from '@salla.sa/twilight-theme-engine/layout';
 import { menu } from '@salla.sa/twilight-theme-engine/api/menu';
+import { readFooterSettings, type FooterSettings } from '../../lib/heritageSettings';
 
 /** Salla's value-added-tax badge icon (70×70, CDN-resized) — a platform
  *  asset shared by every store, not specific to any one theme. */
@@ -20,9 +21,10 @@ const TAX_ICON_URL =
   'https://cdn.salla.network/cdn-cgi/image/fit=scale-down,width=70,height=70,onerror=redirect,format=auto/images/tax.png?v=2.0.5';
 
 /**
- * The store's value-added-tax registration: the tax number, plus the certificate as
- * the tax icon that opens the certificate image full size in a modal. Nothing shows
- * when the store has no tax number.
+ * The store's business registration: tax number, commercial registration and
+ * freelance licence, plus the tax certificate as the tax icon that opens the
+ * certificate image full size in a modal. Nothing shows when the store has none
+ * of them.
  */
 function FooterTax({ dark }: { dark: boolean }) {
   const { store } = useTwilight();
@@ -30,7 +32,9 @@ function FooterTax({ dark }: { dark: boolean }) {
   const [open, setOpen] = useState(false);
   const number = store.settings?.tax?.number;
   const certificate = store.settings?.tax?.certificate;
-  if (!number) return null;
+  const commercial = store.settings?.commercial_number;
+  const freelance = store.settings?.freelance_number;
+  if (!number && !certificate && !commercial && !freelance) return null;
 
   return (
     <div
@@ -70,11 +74,31 @@ function FooterTax({ dark }: { dark: boolean }) {
           </Suspense>
         </>
       )}
-      <div>
-        <p className={`mb-1 text-sm opacity-70 ${dark ? 'text-white' : ''}`}>
-          {t('common.elements.tax_number', 'Tax Number')}
-        </p>
-        <b className="text-sm">{number}</b>
+      <div className="store-footer__business-rows">
+        {number && (
+          <div>
+            <p className={`mb-1 text-sm opacity-70 ${dark ? 'text-white' : ''}`}>
+              {t('common.elements.tax_number', 'Tax Number')}
+            </p>
+            <b className="text-sm">{number}</b>
+          </div>
+        )}
+        {commercial && (
+          <div>
+            <p className={`mb-1 text-sm opacity-70 ${dark ? 'text-white' : ''}`}>
+              {t('blocks.footer.commercial_registration', 'Commercial registration')}
+            </p>
+            <b className="text-sm">{commercial}</b>
+          </div>
+        )}
+        {freelance && (
+          <div>
+            <p className={`mb-1 text-sm opacity-70 ${dark ? 'text-white' : ''}`}>
+              {t('blocks.footer.freelance_license', 'Freelance license')}
+            </p>
+            <b className="text-sm">{freelance}</b>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -122,15 +146,23 @@ function FooterSbc({ dark }: { dark: boolean }) {
   );
 }
 
-/** Trust badges, the tax registration and the SBC badge, side by side (wrapping on narrow columns). */
-function FooterTrust({ dark, centered }: { dark: boolean; centered: boolean }) {
+/** Trust badges, the business registration and the SBC badge, side by side (wrapping on narrow columns). */
+function FooterTrust({
+  dark,
+  centered,
+  showBusiness,
+}: {
+  dark: boolean;
+  centered: boolean;
+  showBusiness: boolean;
+}) {
   return (
     <div
       data-testid="store-footer-trust"
       className={`store-footer__trust flex flex-wrap items-end gap-x-6 gap-y-3${centered ? ' justify-center' : ''}`}
     >
-      <FooterTax dark={dark} />
-      <FooterSbc dark={dark} />
+      {showBusiness && <FooterTax dark={dark} />}
+      {showBusiness && <FooterSbc dark={dark} />}
       <SallaTrustBadges {...(dark ? { dark: true } : {})} />
     </div>
   );
@@ -277,15 +309,104 @@ function FooterContactsColumn({ inSheet, dark }: { inSheet: boolean; dark: boole
   );
 }
 
+/**
+ * Fallback for the newsletter slot until an app replaces it: a single email
+ * field that hands the address to the store's own inbox through the visitor's
+ * mail client. Salla has no storefront subscription API, so this keeps the band
+ * honest and usable without pretending to save the address.
+ */
+function NewsletterFallback() {
+  const { store } = useTwilight();
+  const { t } = useTranslation();
+  const inputId = useId();
+  const email = store.contacts?.email;
+  if (!email) return null;
+
+  return (
+    <form
+      className="store-footer__newsletter-form"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        const subscriber = String(data.get('email') ?? '').trim();
+        if (!subscriber) return;
+        const subject = encodeURIComponent(t('blocks.footer.newsletter', 'Newsletter'));
+        const body = encodeURIComponent(
+          `${t('blocks.footer.newsletter_subscribe', 'Subscribe')}: ${subscriber}`
+        );
+        window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+      }}
+    >
+      <label className="sr-only" htmlFor={inputId}>
+        {t('blocks.footer.newsletter_placeholder', 'Email address')}
+      </label>
+      <input
+        id={inputId}
+        name="email"
+        type="email"
+        required
+        autoComplete="email"
+        placeholder={t('blocks.footer.newsletter_placeholder', 'Email address')}
+      />
+      <button type="submit" className="hc-btn hc-btn--gold hc-btn--small">
+        {t('blocks.footer.newsletter_subscribe', 'Subscribe')}
+      </button>
+    </form>
+  );
+}
+
+/**
+ * Newsletter band above the footer columns. The band is the slot: an app can
+ * replace its contents with a real subscribe form, while the fallback keeps a
+ * quiet gold rule as the placeholder so the band never looks broken.
+ */
+function FooterNewsletter({ dark }: { dark: boolean }) {
+  const { t } = useTranslation();
+  const titleId = useId();
+
+  return (
+    <section
+      className={`store-footer__newsletter${dark ? ' is-dark' : ''}`}
+      aria-labelledby={titleId}
+    >
+      <div className="container store-footer__newsletter-inner">
+        <div className="store-footer__newsletter-copy">
+          <p className="hc-eyebrow">{t('blocks.footer.newsletter_eyebrow', 'Stay in touch')}</p>
+          <h2 id={titleId} className="store-footer__newsletter-title">
+            {t('blocks.footer.newsletter', 'Newsletter')}
+          </h2>
+          <p className="store-footer__newsletter-note">
+            {t(
+              'blocks.footer.newsletter_note',
+              'New arrivals, private offers and stories from the atelier.'
+            )}
+          </p>
+        </div>
+        <div className="store-footer__newsletter-slot">
+          <HookSlot name="footer:newsletter" fallback={<NewsletterFallback />} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** Centered layout: logo, description, contacts, social, footer menu, trust
  *  badges and app buttons stacked as one centered column. */
-function FooterCenteredBody({ inSheet, isDark }: { inSheet: boolean; isDark: boolean }) {
+function FooterCenteredBody({
+  inSheet,
+  isDark,
+  settings,
+}: {
+  inSheet: boolean;
+  isDark: boolean;
+  settings: FooterSettings;
+}) {
   return (
     <div className="container mx-auto flex max-w-2xl flex-col items-center gap-6 text-center">
       <FooterLogo className="" />
       <FooterDescription className="" />
       <FooterContacts className="" />
-      <SallaSocial />
+      {settings.showSocial && <SallaSocial />}
 
       <FooterLinksMenu
         inSheet={inSheet}
@@ -293,9 +414,9 @@ function FooterCenteredBody({ inSheet, isDark }: { inSheet: boolean; isDark: boo
         dark={isDark}
       />
 
-      <FooterTrust dark={isDark} centered />
+      <FooterTrust dark={isDark} centered showBusiness={settings.showBusiness} />
 
-      <FooterApps className="flex flex-col items-center gap-3" />
+      {settings.showApps && <FooterApps className="flex flex-col items-center gap-3" />}
     </div>
   );
 }
@@ -303,7 +424,15 @@ function FooterCenteredBody({ inSheet, isDark }: { inSheet: boolean; isDark: boo
 /** Columns layout: brand (logo / description / social / trust), the footer menu
  *  and the store's contacts as labeled columns, and the app buttons, side by side.
  *  At `lg` they share one row: the brand two shares, each other column one. */
-function FooterColumnsBody({ inSheet, isDark }: { inSheet: boolean; isDark: boolean }) {
+function FooterColumnsBody({
+  inSheet,
+  isDark,
+  settings,
+}: {
+  inSheet: boolean;
+  isDark: boolean;
+  settings: FooterSettings;
+}) {
   const { t } = useTranslation();
 
   return (
@@ -311,8 +440,8 @@ function FooterColumnsBody({ inSheet, isDark }: { inSheet: boolean; isDark: bool
       <div className="store-footer__brand rtl:lg:pl-16 ltr:lg:pr-16 sm:col-span-2">
         <FooterLogo className="mb-5" />
         <FooterDescription className="max-w-sm leading-6 my-5" />
-        <SallaSocial className="block mb-6" />
-        <FooterTrust dark={isDark} centered={false} />
+        {settings.showSocial && <SallaSocial className="block mb-6" />}
+        <FooterTrust dark={isDark} centered={false} showBusiness={settings.showBusiness} />
       </div>
 
       <FooterLinksMenu
@@ -324,7 +453,7 @@ function FooterColumnsBody({ inSheet, isDark }: { inSheet: boolean; isDark: bool
 
       <FooterContactsColumn inSheet={inSheet} dark={isDark} />
 
-      <FooterApps className="" />
+      {settings.showApps && <FooterApps className="" />}
     </div>
   );
 }
@@ -367,6 +496,7 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
   const year = new Date().getFullYear();
   const isCentered = theme.settings?.footer_layout === 'centered';
   const isDark = !!theme.settings?.footer_is_dark;
+  const settings = readFooterSettings(theme.settings);
 
   const Root = inSheet ? 'div' : 'footer';
 
@@ -374,33 +504,33 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
     <Root
       className={`store-footer store-footer--${isCentered ? 'centered' : 'columns'}${
         inSheet ? ' store-footer--sheet' : ''
-      } relative mt-8 sm:mt-16 ${isDark ? 'bg-[#0E0F0F] text-white' : 'bg-[#F4F7F2] text-gray-600'}`}
+      } ${isDark ? 'store-footer--dark' : 'store-footer--light'}`}
       suppressHydrationWarning
     >
       {!inSheet && <HookSlot name="footer:start" />}
 
+      {settings.showNewsletter && <FooterNewsletter dark={isDark} />}
+
       <div
-        aria-label="footer"
-        className={`store-footer__inner border-b py-8 lg:py-16 ${
-          isDark ? 'bg-[#1D1F1F] border-dashed border-white/10' : 'bg-transparent border-gray-200'
-        }`}
+        aria-label={t('blocks.footer.label', 'Footer')}
+        className="store-footer__inner"
       >
         {isCentered ? (
-          <FooterCenteredBody inSheet={inSheet} isDark={isDark} />
+          <FooterCenteredBody inSheet={inSheet} isDark={isDark} settings={settings} />
         ) : (
-          <FooterColumnsBody inSheet={inSheet} isDark={isDark} />
+          <FooterColumnsBody inSheet={inSheet} isDark={isDark} settings={settings} />
         )}
       </div>
 
       <div className="store-footer__bottom container md:flex items-center justify-between gap-4 py-4 lg:py-7 text-center">
-        <span className={`text-sm copyright-text ${isDark ? 'text-gray-400' : 'text-gray-700'}`}>
+        <span className="store-footer__copyright text-sm copyright-text">
           <HookSlot
             name="copyright"
             context={{ storeName: store.name }}
             fallback={
               <>
                 {t('blocks.footer.copyright', 'All rights reserved')}{' '}
-                <Link to="/" className="transition-opacity hover:opacity-75 hover:text-primary">
+                <Link to="/" className="transition-opacity hover:opacity-75">
                   {store.name}
                 </Link>{' '}
                 © {year}
@@ -410,7 +540,7 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
           />
         </span>
 
-        <SallaPayments />
+        {settings.showPayments && <SallaPayments />}
       </div>
 
       {!inSheet && <HookSlot name="footer:end" />}

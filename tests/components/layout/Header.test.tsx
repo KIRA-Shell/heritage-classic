@@ -111,6 +111,16 @@ describe('Header', () => {
     expect(container.querySelector('[data-hook-slot="header:end"]')).toBeTruthy();
   });
 
+  it('renders the centered menu row in the lite header layout', () => {
+    state.theme = { settings: { header_layout: 'lite' } };
+    const { container } = render(<Header />);
+    expect(container.querySelector('.site-header--lite')).toBeTruthy();
+    const row = container.querySelector('.site-header__nav-row');
+    expect(row).toBeTruthy();
+    expect(row?.querySelector('[data-testid="header-main-menu"]')).toBeTruthy();
+    expect(container.querySelector('.hc-announcement')).toBeTruthy();
+  });
+
   it('names the logo link by the store name once', () => {
     const { container } = render(<Header />);
     const brand = container.querySelector('.site-header__brand')!;

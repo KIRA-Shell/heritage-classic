@@ -898,7 +898,8 @@ body.topnav-is-dark .site-header--lite .site-header__bar {
      at the row's bottom edge. With the item centred in the row instead, the
      space under it belonged to neither item nor panel: moving down to the
      panel left the item, and the panel closed before the pointer reached it. */
-  .site-header--default .site-header__mainmenu {
+  .site-header--default .site-header__mainmenu,
+  .site-header__mainmenu--centered {
     @apply flex min-w-0 items-stretch self-stretch;
 
     .main-menu {

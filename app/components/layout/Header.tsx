@@ -12,6 +12,7 @@ import { MapPinIcon, SearchIcon, ShoppingBagIcon } from '../icons';
 import { useAppSafeAreaTop } from '../../hooks/useAppSafeAreaTop';
 import { useNavHasContent } from '../../hooks/useNavHasContent';
 import { HOME_ROUTE_ID, PRODUCT_ROUTE_ID } from '../../lib/routeIds';
+import { AnnouncementBar } from './AnnouncementBar';
 import { HeaderMainMenu } from './HeaderMainMenu';
 import { HeaderNav } from './HeaderNav';
 import { HeaderTopnav } from './HeaderTopnav';
@@ -203,6 +204,8 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
       <div className="site-header__safe-area" aria-hidden="true" />
       <HookSlot name="header:start" />
 
+      <AnnouncementBar />
+
       <div className="site-header__ad">
         <PageAdvertisements />
       </div>
@@ -267,7 +270,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
             {isDefaultLayout && (
               <nav
                 className="site-header__mainmenu"
-                aria-label={t('blocks.header.main_menu', 'Menu')}
+                aria-label={t('blocks.header.primary_nav', 'Main navigation')}
               >
                 <HeaderMainMenu />
               </nav>
@@ -284,6 +287,22 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
               <SearchButton label={searchLabel} />
             </div>
           </div>
+
+          {/* Lite layout: the logo is centred, so the main menu gets its own
+              centred row under it. It lives inside the pinned bar, so the
+              mega panels stay attached to the header while scrolling. */}
+          {!isDefaultLayout && navHasContent && (
+            <div className="site-header__nav-row hidden lg:block">
+              <div className="container">
+                <nav
+                  className="site-header__mainmenu site-header__mainmenu--centered"
+                  aria-label={t('blocks.header.primary_nav', 'Main navigation')}
+                >
+                  <HeaderMainMenu />
+                </nav>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 

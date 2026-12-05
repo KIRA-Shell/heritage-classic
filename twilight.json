@@ -351,29 +351,235 @@
       ]
     },
     {
+      "type": "static",
+      "format": "title",
+      "id": "static-hc-announcement",
+      "value": "الشريط الإعلاني — Announcement bar",
+      "variant": "h6",
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "hc_announcement_enabled",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-toggle-off",
+      "label": "إظهار الشريط الإعلاني — Show announcement bar",
+      "description": "شريط رفيع فوق رأس الصفحة يعرض رسائل متغيرة. / A slim strip above the header that rotates merchant messages.",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "hc_announcement_messages",
+      "type": "collection",
+      "format": "collection",
+      "label": "الرسائل — Messages",
+      "description": "تظهر الرسائل بالتناوب. أضف رابطًا اختياريًا لكل رسالة. / Messages rotate in order; each can link somewhere.",
+      "item_label": "رسالة — Message",
+      "minLength": 1,
+      "maxLength": 6,
+      "value": [
+        {
+          "hc_announcement_messages.text": "شحن مجاني للطلبات فوق ٣٠٠ ريال",
+          "hc_announcement_messages.url": ""
+        },
+        {
+          "hc_announcement_messages.text": "اكتشف تشكيلة الموسم الجديدة",
+          "hc_announcement_messages.url": "/offers"
+        }
+      ],
+      "fields": [
+        {
+          "type": "string",
+          "format": "text",
+          "id": "hc_announcement_messages.text",
+          "label": "نص الرسالة — Message text",
+          "multilanguage": true,
+          "required": true,
+          "maxLength": 160,
+          "placeholder": "اكتب رسالة قصيرة..."
+        },
+        {
+          "type": "string",
+          "format": "url",
+          "id": "hc_announcement_messages.url",
+          "label": "الرابط (اختياري) — Link (optional)",
+          "required": false,
+          "placeholder": "/offers"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "hc_announcement_enabled",
+          "operation": "=",
+          "value": true
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "hc_announcement_autoplay",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-toggle-off",
+      "label": "تبديل الرسائل تلقائيًا — Auto-rotate messages",
+      "description": "يتوقف التبديل أثناء مرور المؤشر أو التركيز على الشريط. / Rotation pauses on hover or keyboard focus.",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "conditions": [
+        {
+          "id": "hc_announcement_enabled",
+          "operation": "=",
+          "value": true
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "hc_announcement_speed",
+      "type": "items",
+      "format": "dropdown-list",
+      "label": "سرعة التبديل — Rotation speed",
+      "required": false,
+      "selected": [
+        {
+          "label": "عادية — Normal",
+          "value": "normal",
+          "key": "hc-announcement-normal"
+        }
+      ],
+      "options": [
+        {
+          "label": "بطيئة — Slow",
+          "value": "slow",
+          "key": "hc-announcement-slow"
+        },
+        {
+          "label": "عادية — Normal",
+          "value": "normal",
+          "key": "hc-announcement-normal"
+        },
+        {
+          "label": "سريعة — Fast",
+          "value": "fast",
+          "key": "hc-announcement-fast"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "hc_announcement_enabled",
+          "operation": "=",
+          "value": true
+        },
+        {
+          "id": "hc_announcement_autoplay",
+          "operation": "=",
+          "value": true
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "hc_announcement_dismissible",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-toggle-off",
+      "label": "قابل للإغلاق — Dismissible",
+      "description": "يستطيع الزائر إغلاق الشريط، ولا يعود إليه حتى تتغير الرسائل. / Visitors can close the bar until the messages change.",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "conditions": [
+        {
+          "id": "hc_announcement_enabled",
+          "operation": "=",
+          "value": true
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "hc_announcement_bg",
+      "type": "string",
+      "format": "color",
+      "label": "خلفية الشريط — Bar background",
+      "description": "اتركه فارغًا لاستخدام لون الهوية الداكن. / Leave empty to use the preset ink colour.",
+      "value": "",
+      "conditions": [
+        {
+          "id": "hc_announcement_enabled",
+          "operation": "=",
+          "value": true
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "hc_announcement_color",
+      "type": "string",
+      "format": "color",
+      "label": "لون النص — Text colour",
+      "description": "اتركه فارغًا لاستخدام لون الذهبي من الهوية. / Leave empty to use the preset gold accent.",
+      "value": "",
+      "conditions": [
+        {
+          "id": "hc_announcement_enabled",
+          "operation": "=",
+          "value": true
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "static",
+      "id": "static-hc-header-line",
+      "format": "line",
+      "groups": [
+        "header"
+      ]
+    },
+    {
       "id": "header_layout",
       "type": "items",
       "format": "dropdown-list",
       "icon": "sicon-layout-01",
-      "label": "تخطيط رأس الصفحة",
-      "description": "الافتراضي: شريط علوي (روابط + اللغة والعملة والفروع) وقائمة رئيسية أفقية. المبسّط: لوجو في المنتصف وزر قائمة منسدلة.",
+      "label": "تخطيط رأس الصفحة — Header layout",
+      "description": "شعار في المنتصف: الشعار في وسط الشريط والقائمة الرئيسية في سطر تحته. شعار في البداية: الشعار في بداية الشريط والقائمة الرئيسية بجانبه. / Logo centred: logo in the middle with the main menu on its own row. Logo start: logo at the start with the main menu beside it.",
       "source": "Manual",
       "required": true,
       "selected": [
         {
-          "label": "المبسّط (Lite)",
+          "label": "شعار في المنتصف — Logo centred",
           "value": "lite",
           "key": "header-layout-lite"
         }
       ],
       "options": [
         {
-          "label": "المبسّط (Lite)",
+          "label": "شعار في المنتصف — Logo centred",
           "value": "lite",
           "key": "header-layout-lite"
         },
         {
-          "label": "الافتراضي (Default)",
+          "label": "شعار في البداية — Logo start",
           "value": "default",
           "key": "header-layout-default"
         }
@@ -569,6 +775,73 @@
       "required": false,
       "value": true,
       "selected": false,
+      "groups": [
+        "footer"
+      ]
+    },
+    {
+      "id": "hc_footer_show_newsletter",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-toggle-off",
+      "label": "شريط النشرة البريدية — Newsletter band",
+      "description": "مساحة مخصّصة لتطبيق النشرة البريدية أعلى أعمدة التذييل. / A slot for a newsletter app above the footer columns.",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "groups": [
+        "footer"
+      ]
+    },
+    {
+      "id": "hc_footer_show_business",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-toggle-off",
+      "label": "بيانات السجل التجاري — Business registration",
+      "description": "الرقم الضريبي والسجل التجاري والرخصة وشهادة الضريبة. / Tax number, commercial registration, freelance licence and tax certificate.",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "groups": [
+        "footer"
+      ]
+    },
+    {
+      "id": "hc_footer_show_social",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-toggle-off",
+      "label": "روابط التواصل الاجتماعي — Social links",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "groups": [
+        "footer"
+      ]
+    },
+    {
+      "id": "hc_footer_show_apps",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-toggle-off",
+      "label": "روابط متاجر التطبيقات — App store links",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "groups": [
+        "footer"
+      ]
+    },
+    {
+      "id": "hc_footer_show_payments",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-toggle-off",
+      "label": "شعارات الدفع — Payment methods",
+      "required": false,
+      "value": true,
+      "selected": true,
       "groups": [
         "footer"
       ]

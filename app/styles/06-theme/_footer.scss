@@ -1,0 +1,258 @@
+// Heritage Classic — footer overrides.
+// Markup: app/components/layout/Footer.tsx. The component keeps the starter's
+// structure and data; this layer replaces the starter's hard-coded surfaces
+// with the identity tokens, adds the gold hairlines and dresses the newsletter
+// band.
+
+.store-footer {
+  border-top: 1px solid var(--hc-line);
+  background-color: var(--hc-surface);
+  color: var(--hc-muted);
+  font-family: var(--hc-font-body);
+}
+
+.store-footer--dark {
+  border-top-color: var(--hc-line-strong);
+  background-color: var(--hc-ink);
+  color: color-mix(in srgb, var(--hc-on-ink) 74%, transparent);
+}
+
+.store-footer__inner {
+  padding-block: clamp(2rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--hc-line);
+}
+
+.store-footer--dark .store-footer__inner {
+  border-bottom-color: color-mix(in srgb, var(--hc-on-ink) 14%, transparent);
+}
+
+/* --- newsletter band ----------------------------------------------------- */
+
+.store-footer__newsletter {
+  border-bottom: 1px solid var(--hc-line);
+  background-color: var(--hc-accent-soft);
+}
+
+.store-footer--dark .store-footer__newsletter {
+  border-bottom-color: color-mix(in srgb, var(--hc-on-ink) 14%, transparent);
+  background-color: color-mix(in srgb, var(--hc-ink) 88%, var(--hc-accent));
+}
+
+.store-footer__newsletter-inner {
+  display: grid;
+  gap: var(--hc-space-5);
+  align-items: center;
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+}
+
+.store-footer__newsletter-title {
+  margin-block: 0.35rem 0.5rem;
+  font-size: var(--hc-text-2xl);
+}
+
+.store-footer--dark .store-footer__newsletter-title {
+  color: var(--hc-on-ink);
+}
+
+.store-footer__newsletter-note {
+  max-width: 44ch;
+  font-size: var(--hc-text-sm);
+  line-height: 1.7;
+  color: var(--hc-muted);
+}
+
+.store-footer--dark .store-footer__newsletter-note {
+  color: color-mix(in srgb, var(--hc-on-ink) 72%, transparent);
+}
+
+.store-footer__newsletter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hc-space-2);
+
+  input {
+    flex: 1 1 13rem;
+    min-width: 0;
+    min-height: 3rem;
+    padding-inline: var(--hc-space-4);
+    border: 1px solid var(--hc-line-strong);
+    border-radius: var(--hc-radius);
+    background-color: var(--hc-surface);
+    color: var(--hc-ink);
+    font-family: var(--hc-font-body);
+    font-size: var(--hc-text-sm);
+  }
+
+  input::placeholder {
+    color: var(--hc-muted);
+  }
+
+  input:focus-visible {
+    outline: 2px solid var(--hc-accent-text);
+    outline-offset: 2px;
+  }
+
+  .hc-btn {
+    flex: 0 0 auto;
+  }
+}
+
+@media (min-width: 900px) {
+  .store-footer__newsletter-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--hc-space-8);
+  }
+
+  .store-footer__newsletter-form {
+    justify-content: flex-end;
+  }
+}
+
+/* --- columns ------------------------------------------------------------- */
+
+.store-footer h3 {
+  color: var(--hc-ink);
+  font-family: var(--hc-font-heading);
+  font-size: var(--hc-text-lg);
+  font-weight: 500;
+}
+
+.store-footer--dark h3 {
+  color: var(--hc-on-ink);
+}
+
+/* A short gold rule under each column heading. */
+.store-footer__links h3::after,
+.store-footer__contact-list h3::after {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  margin-block-start: 0.7rem;
+  background-color: var(--hc-accent);
+}
+
+.store-footer .store-footer__menu .s-menu-footer-item {
+  color: var(--hc-muted);
+  transition: color var(--hc-dur-fast) var(--hc-ease);
+}
+
+.store-footer .store-footer__menu .s-menu-footer-item:hover,
+.store-footer .store-footer__menu .s-menu-footer-item:focus-visible {
+  color: var(--hc-accent-text);
+}
+
+.store-footer__menu--inline .s-menu-footer-item {
+  border-inline-end-color: var(--hc-line);
+}
+
+.store-footer--dark .store-footer .store-footer__menu .s-menu-footer-item,
+.store-footer--dark .store-footer__menu--inline .s-menu-footer-item {
+  border-inline-end-color: color-mix(in srgb, var(--hc-on-ink) 16%, transparent);
+  color: color-mix(in srgb, var(--hc-on-ink) 80%, transparent);
+}
+
+.store-footer__desc a {
+  color: var(--hc-accent-text);
+  text-decoration-line: underline;
+  text-underline-offset: 0.25em;
+}
+
+.store-footer--dark .store-footer__desc a {
+  color: var(--hc-accent);
+}
+
+/* --- social, apps, trust and payments ------------------------------------ */
+
+.store-footer .social-link {
+  border: 1px solid var(--hc-line);
+  border-radius: var(--hc-radius);
+  color: var(--hc-ink);
+}
+
+.store-footer .social-link:hover {
+  border-color: var(--hc-accent);
+  background-color: var(--hc-accent-soft);
+  color: var(--hc-accent-text);
+  opacity: 1;
+}
+
+.store-footer--dark .social-link {
+  border-color: color-mix(in srgb, var(--hc-on-ink) 22%, transparent);
+  color: var(--hc-on-ink);
+}
+
+.store-footer__trust img {
+  border-radius: var(--hc-radius);
+}
+
+.store-footer__apps img {
+  border-radius: var(--hc-radius);
+}
+
+.store-footer .s-payments-list-item {
+  opacity: 0.85;
+  transition: opacity var(--hc-dur-fast) var(--hc-ease);
+}
+
+.store-footer .s-payments-list-item:hover {
+  opacity: 1;
+}
+
+/* --- bottom bar ---------------------------------------------------------- */
+
+.store-footer__bottom {
+  padding-block: var(--hc-space-4);
+  border-top: 1px solid var(--hc-line);
+}
+
+.store-footer--dark .store-footer__bottom {
+  border-top-color: color-mix(in srgb, var(--hc-on-ink) 14%, transparent);
+}
+
+.store-footer__copyright {
+  color: var(--hc-muted);
+  font-size: var(--hc-text-xs);
+  letter-spacing: 0.02em;
+}
+
+[lang='ar'] .store-footer__copyright {
+  letter-spacing: 0;
+}
+
+.store-footer--dark .store-footer__copyright {
+  color: color-mix(in srgb, var(--hc-on-ink) 66%, transparent);
+}
+
+.store-footer__copyright a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--hc-line-strong);
+  text-underline-offset: 0.25em;
+}
+
+.store-footer__copyright a:hover {
+  color: var(--hc-accent-text);
+  text-decoration-color: var(--hc-accent);
+}
+
+/* --- mobile -------------------------------------------------------------- */
+
+/* The page footer's widgets move into the account sheet below `md`
+   (04-components/footer.scss); the newsletter band follows them so it does not
+   float alone at the end of every mobile page. */
+@media (max-width: 767px) {
+  .store-footer:not(.store-footer--sheet) {
+    margin-top: 0;
+  }
+
+  .store-footer:not(.store-footer--sheet) > .store-footer__newsletter {
+    display: none;
+  }
+}
+
+/* The sheet is a section inside the account drawer, not the page footer. */
+.store-footer--sheet {
+  margin-top: 0;
+  border-top: 1px solid var(--hc-line);
+}

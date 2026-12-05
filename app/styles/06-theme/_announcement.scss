@@ -1,0 +1,138 @@
+// Heritage Classic — announcement bar.
+// Markup: app/components/layout/AnnouncementBar.tsx. Colours come from the
+// merchant settings as custom properties; the fallbacks are the preset ink and
+// gold so the bar is on-brand before anything is configured.
+
+.hc-announcement {
+  position: relative;
+  z-index: 30;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--hc-announcement-color, var(--hc-accent)) 30%, transparent);
+  background-color: var(--hc-announcement-bg, var(--hc-ink));
+  color: var(--hc-announcement-color, var(--hc-accent));
+  font-family: var(--hc-font-body);
+}
+
+.hc-announcement__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding-block: 0.55rem;
+  /* Room for the arrows at the start and the dismiss button at the end. */
+  padding-inline: calc(var(--hc-gutter) + 2.5rem);
+}
+
+.hc-announcement__message {
+  max-width: 64ch;
+  font-size: var(--hc-text-xs);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-align: center;
+  animation: hc-announcement-in var(--hc-dur) var(--hc-ease);
+}
+
+[lang='ar'] .hc-announcement__message {
+  font-size: var(--hc-text-sm);
+  letter-spacing: 0;
+}
+
+.hc-announcement__link {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--hc-dur-fast) var(--hc-ease);
+}
+
+.hc-announcement__link:hover {
+  color: inherit;
+  text-decoration-color: currentColor;
+}
+
+.hc-announcement__controls {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--hc-gutter);
+  display: flex;
+  align-items: center;
+  translate: 0 -50%;
+}
+
+.hc-announcement__control,
+.hc-announcement__dismiss {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--hc-radius);
+  background: transparent;
+  color: inherit;
+  opacity: 0.72;
+  cursor: pointer;
+  transition:
+    opacity var(--hc-dur-fast) var(--hc-ease),
+    background-color var(--hc-dur-fast) var(--hc-ease);
+
+  svg {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+}
+
+.hc-announcement__control:hover,
+.hc-announcement__control:focus-visible,
+.hc-announcement__dismiss:hover,
+.hc-announcement__dismiss:focus-visible {
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
+  opacity: 1;
+}
+
+.hc-announcement__dismiss {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--hc-gutter);
+  translate: 0 -50%;
+}
+
+/* The arrows are drawn for RTL (previous points right, next points left).
+   In LTR the reading direction flips, so the glyphs flip with it. */
+[dir='ltr'] .hc-announcement__control--prev svg,
+[dir='ltr'] .hc-announcement__control--next svg {
+  transform: scaleX(-1);
+}
+
+@keyframes hc-announcement-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 639.98px) {
+  .hc-announcement__inner {
+    padding-inline: calc(var(--hc-gutter) + 1.5rem);
+  }
+
+  .hc-announcement__controls {
+    display: none;
+  }
+
+  .hc-announcement__message {
+    font-size: var(--hc-text-2xs);
+  }
+
+  [lang='ar'] .hc-announcement__message {
+    font-size: var(--hc-text-xs);
+  }
+}
