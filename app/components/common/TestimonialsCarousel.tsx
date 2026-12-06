@@ -5,6 +5,8 @@ import { ScrollCarousel } from './ScrollCarousel';
 export interface TestimonialItem {
   avatar?: string;
   name?: string;
+  /** A city, role or short descriptor shown under the name. */
+  role?: string;
   text?: string;
   stars?: number;
 }
@@ -59,7 +61,10 @@ function TestimonialCard({ item, index }: { item: TestimonialItem; index: number
             </span>
           )
         )}
-        <b className="testimonial-card__name">{item.name}</b>
+        <span className="testimonial-card__person-copy">
+          <b className="testimonial-card__name">{item.name}</b>
+          {item.role ? <span className="testimonial-card__role">{item.role}</span> : null}
+        </span>
       </figcaption>
     </figure>
   );
@@ -69,6 +74,9 @@ export interface TestimonialsCarouselProps {
   items: TestimonialItem[];
   title: string;
   description?: string;
+  eyebrow?: string;
+  /** Move the rail on a timer (paused on hover, focus and reduced motion). */
+  autoPlay?: boolean;
 }
 
 /**
@@ -78,16 +86,24 @@ export interface TestimonialsCarouselProps {
  * ({@link CustomTestimonials}). Styling: `04-components/home-blocks.scss`
  * (`.s-testimonials` / `.testimonial-card`).
  */
-export function TestimonialsCarousel({ items, title, description }: TestimonialsCarouselProps) {
+export function TestimonialsCarousel({
+  items,
+  title,
+  description,
+  eyebrow,
+  autoPlay = false,
+}: TestimonialsCarouselProps) {
   const { t } = useTranslation();
 
   if (!items.length) return null;
 
   return (
-    <div className="s-testimonials container">
+    <div className="s-testimonials hc-testimonials container" role="region" aria-label={title}>
       <ScrollCarousel
+        autoPlay={autoPlay}
         heading={
           <>
+            {eyebrow ? <p className="hc-eyebrow">{eyebrow}</p> : null}
             <h2 className="s-testimonials__title">{title}</h2>
             {description && <p className="s-testimonials__desc">{description}</p>}
           </>

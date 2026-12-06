@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from '@tanstack/react-router';
+import { createFileRoute, notFound, type FileRoutesByPath } from '@tanstack/react-router';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useTheme } from '@salla.sa/twilight-theme-engine/hooks/useTheme';
 import { OrnamentDivider } from '../components/common/OrnamentDivider';
@@ -8,8 +8,14 @@ import { readHeritageTokens } from '../lib/themeTokens';
  * Development-only visual reference for the Heritage Classic identity layer.
  * It never ships to merchants: in a production build `beforeLoad` throws a
  * 404, so the route cannot be reached from the published storefront.
+ *
+ * The route is registered only in development, so a production-generated
+ * route tree has no key for it. The cast keeps `tsc` green either way; in dev
+ * the literal is already a real key.
  */
-export const Route = createFileRoute('/{-$locale}/style-guide')({
+const STYLE_GUIDE_PATH = '/{-$locale}/style-guide' as unknown as keyof FileRoutesByPath;
+
+export const Route = createFileRoute(STYLE_GUIDE_PATH)({
   beforeLoad: () => {
     if (!import.meta.env.DEV) throw notFound();
   },

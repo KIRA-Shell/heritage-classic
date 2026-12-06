@@ -2760,6 +2760,1406 @@
           "maxLength": 10
         }
       ]
+    },
+    {
+      "key": "17f4b990-5f26-42af-adb5-8ea9bd092c54",
+      "title": {
+        "ar": "بانر رئيسي — Heritage hero",
+        "en": "Heritage hero"
+      },
+      "icon": "sicon-image-carousel",
+      "path": "home.hc-hero",
+      "image": "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=640&q=80",
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "static-hc-hero-note",
+          "value": "<p>شريط صور واسع مع عنوان وزر. الصورة الأولى تُحمّل فوراً لسرعة ظهور الصفحة، وبقية الشرائح تُحمّل عند الحاجة. اترك العنوان فارغاً لاستخدام النص الجاهز. / A full-width image carousel with a headline and button. The first image loads eagerly for LCP; later slides load lazily. Leave fields empty to use the bilingual defaults.</p>"
+        },
+        {
+          "id": "slides",
+          "key": "6597cab4-ff92-404b-a99d-67395b96a133",
+          "type": "collection",
+          "format": "collection",
+          "label": "شرائح العرض — Slides",
+          "description": "أضف شريحة لكل صورة أو رسالة. عند ترك القائمة فارغة تظهر ثلاث شرائح ترحيبية جاهزة باللغتين. / Add one slide per photo or message. Leave empty to show three ready-made bilingual welcome slides.",
+          "labelHTML": null,
+          "item_label": "شريحة — Slide",
+          "icon": "sicon-list-add",
+          "value": [],
+          "fields": [
+            {
+              "id": "slides.eyebrow",
+              "key": "ab3c8d27-9602-44ca-abd6-f3c1d7348ecd",
+              "type": "string",
+              "format": "text",
+              "label": "السطر العلوي — Eyebrow",
+              "description": null,
+              "labelHTML": null,
+              "placeholder": "مجموعة التراث / The Heritage Collection",
+              "icon": "sicon-format-text-alt",
+              "value": "",
+              "multilanguage": true,
+              "required": false
+            },
+            {
+              "id": "slides.title",
+              "key": "82d9dcc7-62f5-4263-994a-c82f82335c53",
+              "type": "string",
+              "format": "textarea",
+              "label": "العنوان — Headline",
+              "description": null,
+              "labelHTML": null,
+              "placeholder": "قطع خالدة، صُنعت لتبقى / Timeless pieces, made to be kept",
+              "icon": "sicon-format-text-alt",
+              "value": "",
+              "multilanguage": true,
+              "required": true
+            },
+            {
+              "id": "slides.subtitle",
+              "key": "416c669a-527f-4827-b9a4-c10b092accbd",
+              "type": "string",
+              "format": "textarea",
+              "label": "الوصف — Subtitle",
+              "description": null,
+              "labelHTML": null,
+              "placeholder": "سطر أو سطران يصفان الشريحة / One or two lines describing the slide.",
+              "icon": "sicon-format-text-alt",
+              "value": "",
+              "multilanguage": true,
+              "required": false
+            },
+            {
+              "id": "slides.image",
+              "key": "fc15b4bc-2201-4f49-8757-98af478bafb5",
+              "type": "string",
+              "format": "image",
+              "label": "الصورة (سطح المكتب) — Desktop image",
+              "description": "المقاس الموصى به 1920×1080 بكسل (16:9). استخدم صورة أفقية واسعة. / Recommended 1920×1080 px (16:9), a wide landscape photo.",
+              "labelHTML": null,
+              "placeholder": "https://",
+              "icon": "sicon-image",
+              "value": "",
+              "required": false
+            },
+            {
+              "id": "slides.mobile_image",
+              "key": "e8a9a131-2c93-47d7-82d2-f7e2783b238e",
+              "type": "string",
+              "format": "image",
+              "label": "الصورة (الجوال) — Mobile image",
+              "description": "اختياري. المقاس الموصى به 1080×1350 بكسل (4:5) لتبدو الشريحة كاملة على الجوال. / Optional 1080×1350 px (4:5) so the slide fills a phone screen.",
+              "labelHTML": null,
+              "placeholder": "https://",
+              "icon": "sicon-image",
+              "value": "",
+              "required": false
+            },
+            {
+              "id": "slides.button_text",
+              "key": "e115e8f4-a87d-4758-9d0c-ab7aa5723b8a",
+              "type": "string",
+              "format": "text",
+              "label": "نص الزر — Button label",
+              "description": null,
+              "labelHTML": null,
+              "placeholder": "اكتشف المجموعة / Explore the collection",
+              "icon": "sicon-format-text-alt",
+              "value": "",
+              "multilanguage": true,
+              "required": false
+            },
+            {
+              "id": "slides.button_url",
+              "key": "8ed5c39c-5ab0-4789-9ade-db213682ed3b",
+              "type": "string",
+              "format": "text",
+              "label": "رابط الزر — Button link",
+              "description": null,
+              "labelHTML": null,
+              "placeholder": "/products",
+              "icon": "sicon-link",
+              "value": "",
+              "multilanguage": false,
+              "required": false
+            },
+            {
+              "id": "slides.align",
+              "type": "items",
+              "format": "dropdown-list",
+              "label": "محاذاة النص — Text alignment",
+              "description": "موضع النص فوق الصورة. / Where the copy sits over the photo.",
+              "required": false,
+              "selected": [
+                {
+                  "key": "start",
+                  "label": "البداية — Start",
+                  "value": "start"
+                }
+              ],
+              "options": [
+                {
+                  "key": "start",
+                  "label": "البداية — Start",
+                  "value": "start"
+                },
+                {
+                  "key": "center",
+                  "label": "الوسط — Center",
+                  "value": "center"
+                },
+                {
+                  "key": "end",
+                  "label": "النهاية — End",
+                  "value": "end"
+                }
+              ],
+              "icon": "sicon-keyboard_arrow_down"
+            }
+          ],
+          "required": false,
+          "minLength": 0,
+          "maxLength": 6
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-toggle-off",
+          "label": "التشغيل التلقائي — Autoplay",
+          "description": "ينتقل تلقائياً بين الشرائح، ويتوقف عند مرور المؤشر أو التركيز أو طلب تقليل الحركة. / Advances on a timer, and pauses on hover, focus and reduced-motion.",
+          "id": "autoplay",
+          "format": "switch",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "autoplay_speed",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "سرعة الانتقال — Autoplay speed",
+          "description": "المدة بين الشرائح. / Time each slide stays.",
+          "required": false,
+          "selected": [
+            {
+              "key": "normal",
+              "label": "متوسطة — Normal (6.5s)",
+              "value": "normal"
+            }
+          ],
+          "options": [
+            {
+              "key": "slow",
+              "label": "هادئة — Slow (9s)",
+              "value": "slow"
+            },
+            {
+              "key": "normal",
+              "label": "متوسطة — Normal (6.5s)",
+              "value": "normal"
+            },
+            {
+              "key": "fast",
+              "label": "سريعة — Fast (4.5s)",
+              "value": "fast"
+            }
+          ],
+          "icon": "sicon-keyboard_arrow_down"
+        },
+        {
+          "id": "overlay",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "تعتيم الصورة — Overlay",
+          "description": "طبقة داكنة تحت النص لتحسين القراءة. / A dark layer beneath the copy for legibility.",
+          "required": false,
+          "selected": [
+            {
+              "key": "soft",
+              "label": "خفيف — Soft",
+              "value": "soft"
+            }
+          ],
+          "options": [
+            {
+              "key": "soft",
+              "label": "خفيف — Soft",
+              "value": "soft"
+            },
+            {
+              "key": "strong",
+              "label": "قوي — Strong",
+              "value": "strong"
+            },
+            {
+              "key": "none",
+              "label": "بدون — None",
+              "value": "none"
+            }
+          ],
+          "icon": "sicon-keyboard_arrow_down"
+        }
+      ]
+    },
+    {
+      "key": "fc1b76bc-1d0c-4a9f-9bbd-b855ac53589f",
+      "title": {
+        "ar": "فئات مميزة — Featured categories",
+        "en": "Featured categories"
+      },
+      "icon": "sicon-layout-grid",
+      "path": "home.hc-categories",
+      "image": "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=640&q=80",
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "static-hc-categories-note",
+          "value": "<p>بطاقات كبيرة بصور وإطار ذهبي رفيع، يكشف السطر التوضيحي عند المرور. اختر فئات من المتجر أو أضف بطاقاتك. عند ترك الحقول فارغة تظهر أربع فئات جاهزة باللغتين. / Large image cards with a fine gold frame that reveal a supporting line on hover. Pick store categories or add your own cards; leave everything empty for four ready-made bilingual categories.</p>"
+        },
+        {
+          "id": "categories",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "فئات من المتجر — Store categories",
+          "description": "اختياري. عند الاختيار تُستخدم صور وأسماء الفئات من المتجر. / Optional. Picked categories use the store’s own names, images and links.",
+          "source": "categories",
+          "options": [],
+          "selected": [],
+          "value": [],
+          "multichoice": true,
+          "searchable": true,
+          "required": false,
+          "icon": "sicon-list-add",
+          "maxLength": 8
+        },
+        {
+          "id": "items",
+          "key": "e1173df1-b5c2-48e2-83fd-3da638794328",
+          "type": "collection",
+          "format": "collection",
+          "label": "بطاقات الفئات — Category cards",
+          "description": "اختياري. تُستخدم هذه البطاقات عندما لا يتم اختيار فئات من المتجر. / Optional. Used when no store categories are picked above.",
+          "labelHTML": null,
+          "item_label": "بطاقة — Card",
+          "icon": "sicon-list-add",
+          "value": [],
+          "fields": [
+            {
+              "id": "items.title",
+              "key": "c5f7a772-006a-41c7-91ba-de4ee123cf85",
+              "type": "string",
+              "format": "text",
+              "label": "اسم الفئة — Title",
+              "description": null,
+              "labelHTML": null,
+              "placeholder": "الخياطة الراقية / Tailoring",
+              "icon": "sicon-format-text-alt",
+              "value": "",
+              "multilanguage": true,
+              "required": true
+            },
+            {
+              "id": "items.subtitle",
+              "key": "8a7fad05-eb09-47d0-aa61-34e5503fa330",
+              "type": "string",
+              "format": "text",
+              "label": "السطر التوضيحي — Supporting line",
+              "description": null,
+              "labelHTML": null,
+              "placeholder": "معاطف كاميل وبناطيل انسيابية / Camel coats, fluid trousers",
+              "icon": "sicon-format-text-alt",
+              "value": "",
+              "multilanguage": true,
+              "required": false
+            },
+            {
+              "id": "items.image",
+              "key": "9425a895-f9d8-46be-9502-55c100b8c417",
+              "type": "string",
+              "format": "image",
+              "label": "الصورة — Image",
+              "description": "المقاس الموصى به 900×1125 بكسل (4:5). / Recommended 900×1125 px (4:5).",
+              "labelHTML": null,
+              "placeholder": "https://",
+              "icon": "sicon-image",
+              "value": "",
+              "required": false
+            },
+            {
+              "id": "items.url",
+              "key": "78c1669d-3604-43df-8feb-ed66e11f3b80",
+              "type": "string",
+              "format": "text",
+              "label": "الرابط — Link",
+              "description": null,
+              "labelHTML": null,
+              "placeholder": "/categories",
+              "icon": "sicon-link",
+              "value": "",
+              "multilanguage": false,
+              "required": false
+            }
+          ],
+          "required": false,
+          "minLength": 0,
+          "maxLength": 6
+        },
+        {
+          "id": "columns",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "عدد الأعمدة — Columns",
+          "description": "ثلاثة أعمدة أهدأ، وأربعة أكثر امتلاءً. / Three columns feel calmer; four fill the row.",
+          "required": false,
+          "selected": [
+            {
+              "key": "4",
+              "label": "٤ — Four",
+              "value": "4"
+            }
+          ],
+          "options": [
+            {
+              "key": "3",
+              "label": "٣ — Three",
+              "value": "3"
+            },
+            {
+              "key": "4",
+              "label": "٤ — Four",
+              "value": "4"
+            }
+          ],
+          "icon": "sicon-keyboard_arrow_down"
+        },
+        {
+          "id": "eyebrow",
+          "key": "c82d582b-7d93-4673-a0b4-681d36f7ff99",
+          "type": "string",
+          "format": "text",
+          "label": "السطر العلوي — Eyebrow",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "تسوّق حسب الفئة / Shop by category",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "title",
+          "key": "713b6bf9-5fce-4d31-8c6f-cc8976e8cf47",
+          "type": "string",
+          "format": "textarea",
+          "label": "العنوان — Heading",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "عالم من الحرفية المدروسة / A world of considered craft",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "description",
+          "key": "a1eb3df5-54e2-4d7b-830e-e754d5aa003b",
+          "type": "string",
+          "format": "textarea",
+          "label": "الوصف — Description",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "استكشف أقسام الأتيليه. / Explore the houses of the atelier.",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "display_all_url",
+          "key": "da615944-49e3-4bf9-a7be-96225d0e55d0",
+          "type": "string",
+          "format": "text",
+          "label": "رابط «عرض الكل» — “View all” link",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "/categories",
+          "icon": "sicon-link",
+          "value": "",
+          "multilanguage": false,
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "54ec0922-323c-44d6-9dbc-f15c36601740",
+      "title": {
+        "ar": "منتجات مميزة — Featured products",
+        "en": "Featured products"
+      },
+      "icon": "sicon-t-shirt",
+      "path": "home.hc-products",
+      "image": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=640&q=80",
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "static-hc-products-note",
+          "value": "<p>شبكة منتجات على سطح المكتب وشريط سحب على الجوال. تظهر الصورة الثانية عند المرور بعد جلب تفاصيل المنتج فقط عند الحاجة. / A product grid on desktop and a swipe rail on phones. The second image appears on hover after that product’s details are fetched on demand.</p>"
+        },
+        {
+          "id": "source",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "مصدر المنتجات — Product source",
+          "description": "من أين تُختار المنتجات. اختر «فئات مختارة» لتفعيل حقل الفئات بالأسفل. / Where the products come from. Choose “Chosen categories” to enable the category field below.",
+          "required": false,
+          "selected": [
+            {
+              "key": "latest",
+              "label": "أحدث المنتجات — Latest",
+              "value": "latest"
+            }
+          ],
+          "options": [
+            {
+              "key": "latest",
+              "label": "أحدث المنتجات — Latest",
+              "value": "latest"
+            },
+            {
+              "key": "offers",
+              "label": "العروض — Offers",
+              "value": "offers"
+            },
+            {
+              "key": "sales",
+              "label": "الأكثر مبيعاً — Best sellers",
+              "value": "sales"
+            },
+            {
+              "key": "top-rated",
+              "label": "الأعلى تقييماً — Top rated",
+              "value": "top-rated"
+            },
+            {
+              "key": "best_selling",
+              "label": "الأكثر رواجاً — Trending",
+              "value": "best_selling"
+            },
+            {
+              "key": "categories",
+              "label": "فئات مختارة — Chosen categories",
+              "value": "categories"
+            }
+          ],
+          "icon": "sicon-keyboard_arrow_down"
+        },
+        {
+          "id": "categories",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "الفئات — Categories",
+          "description": "تظهر فقط عند اختيار «فئات مختارة». / Shown only for “Chosen categories”.",
+          "source": "categories",
+          "options": [],
+          "selected": [],
+          "value": [],
+          "multichoice": true,
+          "searchable": true,
+          "required": false,
+          "icon": "sicon-list-add",
+          "maxLength": 6,
+          "conditions": [
+            {
+              "id": "source",
+              "operation": "=",
+              "value": "categories"
+            }
+          ]
+        },
+        {
+          "id": "limit",
+          "key": "366959a3-fa48-4121-9587-6d6418a249ab",
+          "type": "number",
+          "format": "integer",
+          "label": "عدد المنتجات — Number of products",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "",
+          "icon": "sicon-list",
+          "value": 8,
+          "required": false,
+          "minimum": 2,
+          "maximum": 12
+        },
+        {
+          "id": "columns",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "عدد الأعمدة (سطح المكتب) — Desktop columns",
+          "description": "ثلاثة أعمدة تعرض صوراً أكبر، وأربعة تعرض منتجات أكثر. / Three columns show larger photos; four show more products.",
+          "required": false,
+          "selected": [
+            {
+              "key": "4",
+              "label": "٤ — Four",
+              "value": "4"
+            }
+          ],
+          "options": [
+            {
+              "key": "3",
+              "label": "٣ — Three",
+              "value": "3"
+            },
+            {
+              "key": "4",
+              "label": "٤ — Four",
+              "value": "4"
+            }
+          ],
+          "icon": "sicon-keyboard_arrow_down"
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-toggle-off",
+          "label": "زر قائمة الأمنيات — Wishlist button",
+          "description": "يظهر زر القلب على كل بطاقة. / Shows the heart button on every card.",
+          "id": "show_wishlist",
+          "format": "switch",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-toggle-off",
+          "label": "زر الإضافة للسلة — Add to bag",
+          "description": "يظهر زر الإضافة أسفل كل بطاقة. / Shows the add-to-bag button under every card.",
+          "id": "show_add_to_cart",
+          "format": "switch",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "eyebrow",
+          "key": "5395a97c-2160-45c8-ac03-0fa94d2d650f",
+          "type": "string",
+          "format": "text",
+          "label": "السطر العلوي — Eyebrow",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "المختارات / The edit",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "title",
+          "key": "8fa14e33-bba6-4082-bac1-dbb37f710213",
+          "type": "string",
+          "format": "textarea",
+          "label": "العنوان — Heading",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "قطع لتعيش معك / Pieces to live in",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "subtitle",
+          "key": "48ac2b09-693f-4cc2-a514-b96a9c3b4c83",
+          "type": "string",
+          "format": "textarea",
+          "label": "الوصف — Description",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "اختيار مدروس من الأتيليه. / A considered selection from the atelier.",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "display_all_url",
+          "key": "9b0e9745-18a6-4585-ab75-fe5b7bc2e0cb",
+          "type": "string",
+          "format": "text",
+          "label": "رابط «عرض الكل» — “View all” link",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "/products",
+          "icon": "sicon-link",
+          "value": "",
+          "multilanguage": false,
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "67736cc7-484f-4c8c-bcdb-d2eb7d1b22c1",
+      "title": {
+        "ar": "حكاية العلامة — Brand story",
+        "en": "Brand story"
+      },
+      "icon": "sicon-journal-pencil",
+      "path": "home.hc-story",
+      "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=640&q=80",
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "static-hc-story-note",
+          "value": "<p>صورة تحريرية بجانب نص مع فاصل زخرفي وزر. يمكن قلب جهة الصورة. / An editorial image beside text, an ornamental divider and one button. The image can sit on either side.</p>"
+        },
+        {
+          "id": "image",
+          "key": "3693e203-5177-4da0-b171-0261263d3574",
+          "type": "string",
+          "format": "image",
+          "label": "الصورة — Image",
+          "description": "المقاس الموصى به 1200×1500 بكسل (4:5). / Recommended 1200×1500 px (4:5).",
+          "labelHTML": null,
+          "placeholder": "https://",
+          "icon": "sicon-image",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "eyebrow",
+          "key": "e080de2d-092f-4923-8276-4035158b8dcf",
+          "type": "string",
+          "format": "text",
+          "label": "السطر العلوي — Eyebrow",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "حكايتنا / Our story",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "title",
+          "key": "a6b01f71-4e14-4966-ba7a-e27a8f05200a",
+          "type": "string",
+          "format": "textarea",
+          "label": "العنوان — Heading",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "صُنع ببطء. ويُحتفظ به لسنوات. / Made slowly. Kept for years.",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "text",
+          "key": "c2e37896-4f20-4fe8-8d07-40e552f22b13",
+          "type": "string",
+          "format": "textarea",
+          "label": "النص — Body",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "نعمل مع دائرة صغيرة من الحرفيين… / We work with a small circle of craftspeople…",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "signature",
+          "key": "a6811e2a-35a0-463a-b9fc-a13f22babaa2",
+          "type": "string",
+          "format": "text",
+          "label": "التوقيع — Signature",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "الأتيليه / The atelier",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "button_text",
+          "key": "b1d27fd6-002e-44db-8d9e-411fad3151b9",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر — Button label",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "اقرأ حكايتنا / Read our story",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "button_url",
+          "key": "67b0874f-1ca7-43e7-9f09-0ede7663b6fc",
+          "type": "string",
+          "format": "text",
+          "label": "رابط الزر — Button link",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "/pages/about-us",
+          "icon": "sicon-link",
+          "value": "",
+          "multilanguage": false,
+          "required": false
+        },
+        {
+          "id": "image_side",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "جهة الصورة — Image side",
+          "description": "البداية تضع الصورة يميناً في العربية ويساراً في الإنجليزية. / “Start” puts the image on the right in Arabic and the left in English.",
+          "required": false,
+          "selected": [
+            {
+              "key": "start",
+              "label": "البداية — Start",
+              "value": "start"
+            }
+          ],
+          "options": [
+            {
+              "key": "start",
+              "label": "البداية — Start",
+              "value": "start"
+            },
+            {
+              "key": "end",
+              "label": "النهاية — End",
+              "value": "end"
+            }
+          ],
+          "icon": "sicon-keyboard_arrow_down"
+        }
+      ]
+    },
+    {
+      "key": "18a446c0-c335-4939-8912-90c03d05a53c",
+      "title": {
+        "ar": "بانر ترويجي — Promotional banner",
+        "en": "Promotional banner"
+      },
+      "icon": "sicon-tag",
+      "path": "home.hc-promo",
+      "image": "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=640&q=80",
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "static-hc-promo-note",
+          "value": "<p>بانر واحد كبير بعرض الشاشة، بلا تشغيل تلقائي حتى يبقى هادئاً بين الأقسام المتحركة. / One large full-bleed banner that never rotates, staying calm between moving sections.</p>"
+        },
+        {
+          "id": "image",
+          "key": "cb53e337-74c7-4034-9f4e-f270ace3c434",
+          "type": "string",
+          "format": "image",
+          "label": "الصورة (سطح المكتب) — Desktop image",
+          "description": "المقاس الموصى به 1920×900 بكسل (أفقي). / Recommended 1920×900 px (wide).",
+          "labelHTML": null,
+          "placeholder": "https://",
+          "icon": "sicon-image",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "mobile_image",
+          "key": "67e5f9f8-e655-4858-a7a3-1fa7e3845560",
+          "type": "string",
+          "format": "image",
+          "label": "الصورة (الجوال) — Mobile image",
+          "description": "اختياري. المقاس الموصى به 1080×1200 بكسل. / Optional, 1080×1200 px.",
+          "labelHTML": null,
+          "placeholder": "https://",
+          "icon": "sicon-image",
+          "value": "",
+          "required": false
+        },
+        {
+          "id": "eyebrow",
+          "key": "5b85ea2d-646c-436a-93d1-fcb4b48841c6",
+          "type": "string",
+          "format": "text",
+          "label": "السطر العلوي — Eyebrow",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "مناسبة خاصة / Private event",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "title",
+          "key": "b3ba5497-ccb5-405b-b709-092299f4f868",
+          "type": "string",
+          "format": "textarea",
+          "label": "العنوان — Heading",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "أمسية من الحرفة / An evening of craft",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "subtitle",
+          "key": "6904b79e-09c2-45ef-9341-95942bc46f2c",
+          "type": "string",
+          "format": "textarea",
+          "label": "الوصف — Description",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "انضم إلينا في أمسية هادئة… / Join us for a quiet evening…",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "button_text",
+          "key": "414629a9-e63b-42a2-95cf-2ad86f299031",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر — Button label",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "احجز مكانك / Reserve your place",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "button_url",
+          "key": "93ddf63f-43a2-4c1c-9a45-eead6d9a6fcf",
+          "type": "string",
+          "format": "text",
+          "label": "رابط الزر — Button link",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "/products",
+          "icon": "sicon-link",
+          "value": "",
+          "multilanguage": false,
+          "required": false
+        },
+        {
+          "id": "align",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "محاذاة النص — Text alignment",
+          "description": "موضع النص فوق الصورة. / Where the copy sits over the photo.",
+          "required": false,
+          "selected": [
+            {
+              "key": "start",
+              "label": "البداية — Start",
+              "value": "start"
+            }
+          ],
+          "options": [
+            {
+              "key": "start",
+              "label": "البداية — Start",
+              "value": "start"
+            },
+            {
+              "key": "center",
+              "label": "الوسط — Center",
+              "value": "center"
+            },
+            {
+              "key": "end",
+              "label": "النهاية — End",
+              "value": "end"
+            }
+          ],
+          "icon": "sicon-keyboard_arrow_down"
+        },
+        {
+          "id": "overlay",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "تعتيم الصورة — Overlay",
+          "description": "طبقة داكنة تحت النص. / A dark layer beneath the copy.",
+          "required": false,
+          "selected": [
+            {
+              "key": "soft",
+              "label": "خفيف — Soft",
+              "value": "soft"
+            }
+          ],
+          "options": [
+            {
+              "key": "soft",
+              "label": "خفيف — Soft",
+              "value": "soft"
+            },
+            {
+              "key": "strong",
+              "label": "قوي — Strong",
+              "value": "strong"
+            }
+          ],
+          "icon": "sicon-keyboard_arrow_down"
+        }
+      ]
+    },
+    {
+      "key": "78b9892d-89d6-410e-b38e-4707c91b81c3",
+      "title": {
+        "ar": "لماذا تختارنا — Why choose us",
+        "en": "Why choose us"
+      },
+      "icon": "sicon-award-ribbon",
+      "path": "home.hc-features",
+      "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=640&q=80",
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "static-hc-features-note",
+          "value": "<p>ثلاث إلى أربع مزايا بأيقونات خطية ونصوص قابلة للتعديل: التوصيل، الدفع الآمن، الضمان، والتغليف. / Three or four promises with line icons and editable copy: delivery, secure payment, warranty and packaging.</p>"
+        },
+        {
+          "id": "eyebrow",
+          "key": "1f9c08de-80e4-4def-8936-e4a1e89ca79b",
+          "type": "string",
+          "format": "text",
+          "label": "السطر العلوي — Eyebrow",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "وعد التراث / The Heritage promise",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "title",
+          "key": "a34e9ef5-46a1-4ffe-938f-59fda15f4f49",
+          "type": "string",
+          "format": "textarea",
+          "label": "العنوان — Heading",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "مدروس من كل زاوية / Considered from every angle",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "subtitle",
+          "key": "c75b9d3c-f022-4b81-b347-76b280690b27",
+          "type": "string",
+          "format": "textarea",
+          "label": "الوصف — Description",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "خدمة بذات الرقي الذي تحمله القطع. / Service as considered as the pieces themselves.",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "items",
+          "key": "55dcb956-3197-4901-9385-3b1a094f4b1b",
+          "type": "collection",
+          "format": "collection",
+          "label": "عناصر الخدمة — Service items",
+          "description": "أضف من ٣ إلى ٤ عناصر. عند ترك القائمة فارغة تظهر أربع مزايا جاهزة باللغتين. / Add three or four items. Leave empty for four ready-made bilingual promises.",
+          "labelHTML": null,
+          "item_label": "عنصر — Item",
+          "icon": "sicon-list-add",
+          "value": [],
+          "fields": [
+            {
+              "id": "items.icon",
+              "type": "items",
+              "format": "dropdown-list",
+              "label": "الأيقونة — Icon",
+              "description": "أيقونة خطية بسيطة. / A simple line icon.",
+              "required": false,
+              "selected": [
+                {
+                  "key": "delivery",
+                  "label": "توصيل — Delivery",
+                  "value": "delivery"
+                }
+              ],
+              "options": [
+                {
+                  "key": "delivery",
+                  "label": "توصيل — Delivery",
+                  "value": "delivery"
+                },
+                {
+                  "key": "payment",
+                  "label": "دفع — Payment",
+                  "value": "payment"
+                },
+                {
+                  "key": "warranty",
+                  "label": "ضمان — Warranty",
+                  "value": "warranty"
+                },
+                {
+                  "key": "packaging",
+                  "label": "تغليف — Packaging",
+                  "value": "packaging"
+                },
+                {
+                  "key": "service",
+                  "label": "خدمة — Service",
+                  "value": "service"
+                },
+                {
+                  "key": "support",
+                  "label": "دعم — Support",
+                  "value": "support"
+                }
+              ],
+              "icon": "sicon-keyboard_arrow_down"
+            },
+            {
+              "id": "items.title",
+              "key": "d12f493c-38f4-4b23-9a03-187181dfcbfe",
+              "type": "string",
+              "format": "text",
+              "label": "العنوان — Title",
+              "description": null,
+              "labelHTML": null,
+              "placeholder": "توصيل مجاني / Complimentary delivery",
+              "icon": "sicon-format-text-alt",
+              "value": "",
+              "multilanguage": true,
+              "required": true
+            },
+            {
+              "id": "items.text",
+              "key": "ed8b6b3a-6b42-46ef-b097-93ee1aa04f83",
+              "type": "string",
+              "format": "textarea",
+              "label": "الوصف — Description",
+              "description": null,
+              "labelHTML": null,
+              "placeholder": "للطلبات فوق ٣٠٠ ريال / On orders over SAR 300.",
+              "icon": "sicon-format-text-alt",
+              "value": "",
+              "multilanguage": true,
+              "required": false
+            }
+          ],
+          "required": false,
+          "minLength": 0,
+          "maxLength": 4
+        }
+      ]
+    },
+    {
+      "key": "98db099e-0ab9-4413-b6e5-54aaa70c7019",
+      "title": {
+        "ar": "آراء العملاء — Testimonials",
+        "en": "Testimonials"
+      },
+      "icon": "sicon-chat-bubbles",
+      "path": "home.hc-testimonials",
+      "image": "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=640&q=80",
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "static-hc-testimonials-note",
+          "value": "<p>شريط آراء أنيق مع نجوم وصورة أو حرف أول، تحرّكه الأسهم أو السحب. / An elegant testimonial rail with stars and an avatar or initial, moved by arrows or swipe.</p>"
+        },
+        {
+          "id": "eyebrow",
+          "key": "f957d6cd-3347-4a7f-961f-469d30db9900",
+          "type": "string",
+          "format": "text",
+          "label": "السطر العلوي — Eyebrow",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "بكلماتهم / In their words",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "title",
+          "key": "adc11d70-1ab6-4c11-8708-114701952d3f",
+          "type": "string",
+          "format": "textarea",
+          "label": "العنوان — Heading",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "قطعات تُلبس وتُحب / Kept, worn, loved",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "description",
+          "key": "5c988cf0-7a71-4676-ac58-6f60e48237a4",
+          "type": "string",
+          "format": "textarea",
+          "label": "الوصف — Description",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "ملاحظات من عملاء يعيشون مع قطعنا. / Notes from customers who live with our pieces.",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-toggle-off",
+          "label": "التحريك التلقائي — Autoplay",
+          "description": "ينتقل بين الآراء بهدوء ويتوقف عند المرور أو التركيز أو طلب تقليل الحركة. / Advances gently, pausing on hover, focus and reduced motion.",
+          "id": "autoplay",
+          "format": "switch",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "items",
+          "key": "64882874-7a82-4a5b-b547-a9b973a592af",
+          "type": "collection",
+          "format": "collection",
+          "label": "آراء العملاء — Testimonials",
+          "description": "اترك القائمة فارغة لعرض ثلاثة آراء جاهزة باللغتين. / Leave empty for three ready-made bilingual testimonials.",
+          "labelHTML": null,
+          "item_label": "رأي — Testimonial",
+          "icon": "sicon-list-add",
+          "value": [],
+          "fields": [
+            {
+              "id": "items.name",
+              "key": "1c79d1f8-df20-4c38-ae52-53e31ccfc424",
+              "type": "string",
+              "format": "text",
+              "label": "اسم العميل — Customer name",
+              "description": null,
+              "labelHTML": null,
+              "placeholder": "ليلى ع. / Layla A.",
+              "icon": "sicon-format-text-alt",
+              "value": "",
+              "multilanguage": true,
+              "required": false
+            },
+            {
+              "id": "items.role",
+              "key": "648ef8ca-9e95-4664-97e9-343d259ca02c",
+              "type": "string",
+              "format": "text",
+              "label": "المدينة أو الصفة — City or role",
+              "description": null,
+              "labelHTML": null,
+              "placeholder": "الرياض / Riyadh",
+              "icon": "sicon-format-text-alt",
+              "value": "",
+              "multilanguage": true,
+              "required": false
+            },
+            {
+              "id": "items.avatar",
+              "key": "690cbe72-8bfe-4bb1-834f-98ff81a5b363",
+              "type": "string",
+              "format": "image",
+              "label": "صورة العميل — Avatar",
+              "description": "اختياري. المقاس الموصى به 88×88 بكسل (مربع). / Optional, 88×88 px square.",
+              "labelHTML": null,
+              "placeholder": "https://",
+              "icon": "sicon-image",
+              "value": "",
+              "required": false
+            },
+            {
+              "id": "items.stars",
+              "key": "1b8cf5ab-57b9-4642-beb9-a73ab4fdd9ef",
+              "type": "number",
+              "format": "integer",
+              "label": "عدد النجوم — Stars",
+              "description": null,
+              "labelHTML": null,
+              "placeholder": "",
+              "icon": "sicon-star2",
+              "value": 5,
+              "required": false,
+              "minimum": 1,
+              "maximum": 5
+            },
+            {
+              "id": "items.text",
+              "key": "0e5aa979-1c45-492f-8445-3e791985c93f",
+              "type": "string",
+              "format": "textarea",
+              "label": "نص الرأي — Quote",
+              "description": null,
+              "labelHTML": null,
+              "placeholder": "جودة هادئة تلمسها في التفاصيل. / Quiet quality you notice in the details.",
+              "icon": "sicon-format-text-alt",
+              "value": "",
+              "multilanguage": true,
+              "required": true
+            }
+          ],
+          "required": false,
+          "minLength": 0,
+          "maxLength": 12
+        }
+      ]
+    },
+    {
+      "key": "a8929ee9-00a9-4752-ab71-833e36315963",
+      "title": {
+        "ar": "الاشتراك في النشرة — Newsletter signup",
+        "en": "Newsletter signup"
+      },
+      "icon": "sicon-list",
+      "path": "home.hc-newsletter",
+      "image": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=640&q=80",
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "static-hc-newsletter-note",
+          "value": "<p>شريط دعوة للاشتراك. لا توجد واجهة اشتراك موثّقة في سلة، لذا يفتح النموذج تطبيق البريد لإرسال طلب إلى بريد المتجر، ويمكن لتطبيق نشرة مثبّت أن يحل مكانه عبر خانة <code>home:newsletter</code>. / Salla documents no subscription endpoint, so the fallback opens the visitor’s mail app addressed to the store’s contact email. An installed newsletter app can take over the <code>home:newsletter</code> hook slot.</p>"
+        },
+        {
+          "id": "eyebrow",
+          "key": "a85d6c08-184f-44a0-a8cd-2d6bdc90a9e0",
+          "type": "string",
+          "format": "text",
+          "label": "السطر العلوي — Eyebrow",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "القائمة الخاصة / The private list",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "title",
+          "key": "9ceb6518-43e8-4186-bb79-fa308882a7e1",
+          "type": "string",
+          "format": "textarea",
+          "label": "العنوان — Heading",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "رسائل من الأتيليه / Letters from the atelier",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "note",
+          "key": "d1352433-f62b-4b30-bb18-20e1c5e4b8b9",
+          "type": "string",
+          "format": "textarea",
+          "label": "الوصف — Note",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "وصولات جديدة وعروض خاصة وحكايات عن الحرفة. / New arrivals, private offers and stories about the craft.",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "placeholder",
+          "key": "8a0e1dfe-d309-4beb-a3f2-194158f51484",
+          "type": "string",
+          "format": "text",
+          "label": "نص حقل البريد — Email placeholder",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "بريدك الإلكتروني / Your email address",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "button_text",
+          "key": "377ccc62-376c-4927-80ef-4004653d5ab3",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر — Button label",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "انضم إلى القائمة / Join the list",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "consent",
+          "key": "95309984-26db-4461-9ea5-b9180de536d3",
+          "type": "string",
+          "format": "textarea",
+          "label": "ملاحظة الموافقة — Consent note",
+          "description": null,
+          "labelHTML": null,
+          "placeholder": "سيفتح هذا تطبيق البريد لديك… / This opens your email app…",
+          "icon": "sicon-format-text-alt",
+          "value": "",
+          "multilanguage": true,
+          "required": false
+        },
+        {
+          "id": "tone",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "الخلفية — Background",
+          "description": "شريط داكن فاخر أو خفيف هادئ. / A rich dark band or a quiet light one.",
+          "required": false,
+          "selected": [
+            {
+              "key": "ink",
+              "label": "داكن — Ink",
+              "value": "ink"
+            }
+          ],
+          "options": [
+            {
+              "key": "ink",
+              "label": "داكن — Ink",
+              "value": "ink"
+            },
+            {
+              "key": "soft",
+              "label": "فاتح — Soft",
+              "value": "soft"
+            }
+          ],
+          "icon": "sicon-keyboard_arrow_down"
+        }
+      ]
     }
   ],
   "support_url": "https://salla.com/",

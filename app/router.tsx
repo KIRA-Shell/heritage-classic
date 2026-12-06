@@ -21,6 +21,14 @@ import {
   ProductsSlider,
   SliderProductsWithHeader,
   EnhancedSquareBanners,
+  HeritageHero,
+  HeritageCategories,
+  HeritageProducts,
+  HeritageStory,
+  HeritagePromo,
+  HeritageFeatures,
+  HeritageTestimonials,
+  HeritageNewsletter,
 } from './components/home';
 import { Blog } from './components/home/Blog';
 import {
@@ -77,6 +85,14 @@ registerHomeComponents({
   'slider-products-with-header': SliderProductsWithHeader,
   'enhanced-square-banners': EnhancedSquareBanners,
   blog: Blog,
+  'hc-hero': HeritageHero,
+  'hc-categories': HeritageCategories,
+  'hc-products': HeritageProducts,
+  'hc-story': HeritageStory,
+  'hc-promo': HeritagePromo,
+  'hc-features': HeritageFeatures,
+  'hc-testimonials': HeritageTestimonials,
+  'hc-newsletter': HeritageNewsletter,
 });
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles
@@ -138,6 +154,48 @@ registerHomeComponentConfig({
     placeholder: <SliderSkeleton />,
     className: (data) =>
       `s-block s-block--photos-slider-with-text${data.in_container ? ' s-block--photos-slider-with-text-boxed' : ''}`,
+  },
+  // Heritage Classic home blocks. Each reserves the height its real section
+  // paints so a lazy block (4th and below) never shifts the page when it mounts.
+  'hc-hero': {
+    height: 'clamp(420px, 56vw, 780px)',
+    placeholder: <div className="hc-block-skeleton" aria-hidden="true" />,
+    className: 's-block hc-block-shell hc-block-shell--hero',
+  },
+  'hc-categories': {
+    height: 'clamp(560px, 62vw, 840px)',
+    placeholder: <div className="hc-block-skeleton" aria-hidden="true" />,
+    className: 's-block hc-block-shell hc-block-shell--categories',
+  },
+  'hc-products': {
+    height: 'clamp(540px, 58vw, 820px)',
+    placeholder: <div className="hc-block-skeleton" aria-hidden="true" />,
+    className: 's-block hc-block-shell hc-block-shell--products',
+  },
+  'hc-story': {
+    height: 'clamp(520px, 54vw, 760px)',
+    placeholder: <div className="hc-block-skeleton" aria-hidden="true" />,
+    className: 's-block hc-block-shell hc-block-shell--story',
+  },
+  'hc-promo': {
+    height: 'clamp(380px, 52vw, 720px)',
+    placeholder: <div className="hc-block-skeleton" aria-hidden="true" />,
+    className: 's-block hc-block-shell hc-block-shell--promo',
+  },
+  'hc-features': {
+    height: 'clamp(340px, 34vw, 520px)',
+    placeholder: <div className="hc-block-skeleton" aria-hidden="true" />,
+    className: 's-block hc-block-shell hc-block-shell--features',
+  },
+  'hc-testimonials': {
+    height: 'clamp(420px, 44vw, 620px)',
+    placeholder: <div className="hc-block-skeleton" aria-hidden="true" />,
+    className: 's-block hc-block-shell hc-block-shell--testimonials',
+  },
+  'hc-newsletter': {
+    height: 'clamp(260px, 28vw, 380px)',
+    placeholder: <div className="hc-block-skeleton" aria-hidden="true" />,
+    className: 's-block hc-block-shell hc-block-shell--newsletter',
   },
 });
 
