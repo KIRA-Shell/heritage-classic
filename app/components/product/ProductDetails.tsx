@@ -23,6 +23,10 @@ interface ProductDetailsProps {
   /** Live barcode of the selected variant; defaults to `product.barcode`. */
   barcode?: string | null;
   showTags?: boolean;
+  /** Render the long description here (default). The product page moves it into its own tab. */
+  showDescription?: boolean;
+  /** Render the specs accordion here (default). The product page moves it into its own tab. */
+  showMetadata?: boolean;
 }
 
 /**
@@ -40,6 +44,8 @@ export function ProductDetails({
   sku = product.sku,
   barcode = product.barcode,
   showTags = true,
+  showDescription = true,
+  showMetadata = true,
 }: ProductDetailsProps) {
   const { t } = useTranslation();
   const hydrated = useHydrated();
@@ -53,7 +59,7 @@ export function ProductDetails({
       <HookSlot name={HookName.PRODUCT_DESCRIPTION_START} context={productHookContext} />
 
       {product.brand?.name && (
-        <div className="product-brand mb-5 w-12">
+        <div className="product-brand hc-product-brand mb-5">
           <Link className="brand-logo" to={product.brand.url || '#'} title={product.brand.name}>
             <Image
               className="max-h-full"
@@ -64,12 +70,15 @@ export function ProductDetails({
               aspectRatio="1/1"
             />
           </Link>
+          <span className="hc-product-brand__name">{product.brand.name}</span>
         </div>
       )}
 
       <div className="mb-2.5 flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl md:text-2xl leading-10 font-bold text-gray-800">{product.name}</h1>
+          <h1 className="hc-product-title text-xl md:text-2xl leading-10 font-bold text-gray-800">
+            {product.name}
+          </h1>
           {product.subtitle && (
             <h2 className="product-entry__sub-title text-sm text-gray-500 leading-6 font-normal">
               {product.subtitle}
@@ -99,13 +108,15 @@ export function ProductDetails({
 
       <ProductPrice product={product} />
 
-      <ProductDescription product={product} />
+      <ProductStock product={product} />
+
+      {showDescription && <ProductDescription product={product} />}
 
       {/* Metadata / specs — mobile only. On `md`+ it renders under the gallery
           slider instead (`ProductGallery`) — same hydration-gated mounting
           there, so together the two never run two `<SallaMetadata>` instances
           at once past first paint; see the comment on that copy. */}
-      {product.has_metadata && (!hydrated || isMobile) && (
+      {showMetadata && product.has_metadata && (!hydrated || isMobile) && (
         <ProductMetadata className="mb-3 md:hidden" />
       )}
 
@@ -128,7 +139,7 @@ export function ProductDetails({
       <ProductQuantityInfo product={product} />
 
       {sku && (
-        <div className="mb-4 flex justify-between sm:grid sm:grid-cols-3">
+        <div className="hc-product-meta-row mb-4 flex justify-between sm:grid sm:grid-cols-3">
           <div className="flex items-center">
             <i className="sicon-barcode mx-1"></i>
             {t('pages.products.sku')}
@@ -138,7 +149,7 @@ export function ProductDetails({
       )}
 
       {barcode && (
-        <div className="mb-4 flex justify-between sm:grid sm:grid-cols-3">
+        <div className="hc-product-meta-row mb-4 flex justify-between sm:grid sm:grid-cols-3">
           <div className="flex items-center">
             <i className="sicon-barcode mx-1"></i>
             {t('pages.products.barcode')}
@@ -148,7 +159,7 @@ export function ProductDetails({
       )}
 
       {product.show_availability && (
-        <section className="mb-5 last:mb-0">
+        <section className="hc-product-branch mb-5 last:mb-0">
           <div className="center-between">
             <span className="flex items-center text-base">
               <span className="sicon-location rtl:ml-1 ltr:mr-1"></span>
@@ -205,22 +216,40 @@ function TitleWishlistButton({ productId }: { productId: number }) {
   );
 }
 
+/** Percentage off, or 0 when there is no real reduction. */
+function discountPercent(product: Product): number {
+  if (!product.is_on_sale) return 0;
+  const paid = Number(product.sale_price || product.price);
+  const regular = Number(product.regular_price);
+  if (!Number.isFinite(paid) || !Number.isFinite(regular) || regular <= 0 || paid >= regular) return 0;
+  return Math.round((1 - paid / regular) * 100);
+}
+
 function ProductPrice({ product }: { product: Product }) {
   const { t } = useTranslation();
   // The API converts the amounts but still labels them in the store's own currency.
   const priceCurrency = getActiveCurrency(product.currency);
+  const percent = discountPercent(product);
 
   return (
-    <div className="flex whitespace-nowrap gap-4 items-center mb-2.5">
+    <div className="hc-product-price flex whitespace-nowrap gap-4 items-center mb-2.5">
       <div
         className={`${product.is_on_sale ? '' : 'hidden'} space-x-2 rtl:space-x-reverse whitespace-nowrap`}
       >
-        <p className="text-red-800 font-bold text-xl inline-block">
+        <p className="hc-product-price__sale text-red-800 font-bold text-xl inline-block">
           {product.sale_price} <CurrencySymbol currency={priceCurrency} />
         </p>
         <span className="text-gray-500 line-through">
           {product.regular_price} <CurrencySymbol currency={priceCurrency} />
         </span>
+        {percent > 0 && (
+          <span className="hc-product-price__badge">
+            {t('blocks.product_page.discount_badge', 'Save {{percent}}%').replace(
+              '{{percent}}',
+              String(percent)
+            )}
+          </span>
+        )}
       </div>
       <div className={`gap-4 ${product.is_on_sale ? 'hidden' : 'flex'}`}>
         {product.starting_price && <span>{t('pages.products.starting_price')}</span>}
@@ -229,6 +258,25 @@ function ProductPrice({ product }: { product: Product }) {
         </p>
       </div>
     </div>
+  );
+}
+
+/** Always-visible buying state, so a product with the remaining quantity hidden still says whether it can be bought. */
+function ProductStock({ product }: { product: Product }) {
+  const { t } = useTranslation();
+  const soldOut = product.is_out_of_stock || product.is_available === false;
+  // The remaining-quantity row already reports a live count; don't repeat it.
+  if (!soldOut && product.can_show_remained_quantity && (product.quantity ?? 0) > 0) return null;
+
+  return (
+    <p className={`hc-product-stock${soldOut ? ' is-out' : ' is-in'}`} data-state={soldOut ? 'out' : 'in'}>
+      <span className="hc-product-stock__dot" aria-hidden="true" />
+      <span>
+        {soldOut
+          ? t('blocks.product_page.out_of_stock', 'Out of stock')
+          : t('blocks.product_page.in_stock', 'In stock')}
+      </span>
+    </p>
   );
 }
 
@@ -244,7 +292,7 @@ function lazyIframes(html: string): string {
   );
 }
 
-function ProductDescription({ product }: { product: Product }) {
+export function ProductDescription({ product }: { product: Product }) {
   const { t } = useTranslation();
   const [isExpanded, setIsExpanded] = useState(false);
   const articleRef = useRef<HTMLElement>(null);
@@ -319,7 +367,7 @@ function ProductQuantityInfo({ product }: { product: Product }) {
   }
 
   return (
-    <div className="mb-5 inline-flex text-sm">
+    <div className="hc-product-quantity mb-5 inline-flex text-sm">
       {(product.sold_quantity ?? 0) > 0 && (
         <div className="px-4 only:px-0 !text-red-800">
           <i className="sicon-fire rtl:ml-1.5 ltr:mr-1.5"></i> {t('pages.products.sold')}{' '}

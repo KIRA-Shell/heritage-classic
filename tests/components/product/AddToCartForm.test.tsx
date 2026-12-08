@@ -278,3 +278,14 @@ describe('AddToCartForm note and file tabs', () => {
     expect(new FormData(form).get('notes')).toBe('Gift wrap');
   });
 });
+
+describe('AddToCartForm without options', () => {
+  it('still renders the quantity and add-to-cart controls, without an options widget', async () => {
+    const { container } = render(<AddToCartForm product={makeProduct()} />);
+
+    await waitFor(() => expect(quantityHost(container)).toBeTruthy());
+    expect(container.querySelector('salla-product-options')).toBeNull();
+    expect(container.querySelector('salla-add-product-button')).toBeTruthy();
+    expect(container.querySelector('.sticky-product-bar')).toBeTruthy();
+  });
+});

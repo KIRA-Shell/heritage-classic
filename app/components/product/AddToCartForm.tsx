@@ -341,7 +341,7 @@ function StickyProductBar({
   const soldOut = product.is_out_of_stock && product.status !== 'out-and-notify';
   return (
     <section
-      className={`sticky-product-bar bg-white${soldOut ? ' sticky-product-bar--sold-out' : ''}`}
+      className={`sticky-product-bar hc-product-sticky bg-white${soldOut ? ' sticky-product-bar--sold-out' : ''}`}
     >
       {/* Live price on the start side, quantity stepper on the end side
           (replaces the standalone price section and the "Quantity" label). */}
@@ -466,7 +466,7 @@ export function AddToCartForm({
   return (
     <form
       ref={formRef}
-      className="form product-form mt-6 flex flex-col gap-8"
+      className="form product-form hc-product-form mt-6 flex flex-col gap-8"
       encType="multipart/form-data"
       method="post"
       onClickCapture={handleQuickBuyClick}

@@ -1,9 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Product } from '@salla.sa/twilight-theme-engine/routes/product';
 import type { ProductPageProps } from '@salla.sa/twilight-theme-engine/routes/product';
-import { ProductDetailSkeleton } from '@salla.sa/twilight-theme-engine/skeleton';
 import { withHead } from '@salla.sa/twilight-theme-engine/tanstack';
 import { ProductPage } from '../components/product/ProductPage';
+import { ProductPageSkeleton } from '../components/product/ProductPageSkeleton';
 
 export const Route = createFileRoute('/{-$locale}/$slug/p{$id}')({
   loader: ({ params }): Promise<ProductPageProps> => {
@@ -18,7 +18,7 @@ export const Route = createFileRoute('/{-$locale}/$slug/p{$id}')({
     return Product.loader({ params: { id: params.id }, locale: params.locale });
   },
   head: withHead(Product),
-  pendingComponent: () => <ProductDetailSkeleton />,
+  pendingComponent: () => <ProductPageSkeleton />,
   component: ProductComponent,
 });
 

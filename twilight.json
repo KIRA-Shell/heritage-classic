@@ -969,12 +969,77 @@
       "type": "boolean",
       "icon": "sicon-toggle-off",
       "label": "تكبير الصور في سليدر صور المنتج",
-      "description": "هذه الخاصية تمكنك من تكبير الصورة لتسهل رؤية المزيد من التفاصيل بها",
+      "description": "هذه الخاصية تمكنك من تكبير الصورة لتسهل رؤية المزيد من التفاصيل بها. / Desktop hover magnifier on the product gallery.",
       "id": "imageZoom",
       "format": "switch",
       "required": false,
-      "value": false,
-      "selected": false
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "static",
+      "format": "line",
+      "id": "static-hc-product-line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-hc-product",
+      "value": "صفحة المنتج — Heritage product page",
+      "variant": "h6"
+    },
+    {
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-toggle-off",
+      "id": "hc_product_show_trust",
+      "label": "شريط الثقة — Show trust row",
+      "description": "ثلاثة وعود أسفل زر الشراء: دفع آمن، توصيل بعناية، وعناية بعد البيع. / Three promises under the buy button: secure payment, careful delivery and after-sales care.",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "string",
+      "format": "textarea",
+      "icon": "sicon-format-text-alt",
+      "id": "hc_product_shipping_text",
+      "label": "سياسة الشحن والاسترجاع — Shipping & returns policy",
+      "description": "تظهر في تبويب الشحن والاسترجاع. اتركها فارغة لاستخدام النص الافتراضي المترجم. / Shown in the shipping & returns tab. Leave empty to use the translated default.",
+      "multilanguage": true,
+      "required": false,
+      "value": "",
+      "placeholder": "اكتب سياسة الشحن والاسترجاع هنا...",
+      "minLength": 0,
+      "maxLength": 1200
+    },
+    {
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-typography",
+      "id": "hc_product_related_eyebrow",
+      "label": "سطر فوق عنوان المنتجات المشابهة — Related eyebrow",
+      "description": "سطر صغير فوق عنوان المنتجات المشابهة. اتركه فارغاً لاستخدام الافتراضي. / Small line above the related-products heading. Leave empty for the default.",
+      "multilanguage": true,
+      "required": false,
+      "value": "",
+      "placeholder": "مختار بعناية",
+      "minLength": 0,
+      "maxLength": 80
+    },
+    {
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-typography",
+      "id": "hc_product_related_title",
+      "label": "عنوان المنتجات المشابهة — Related products title",
+      "description": "عنوان قسم المنتجات المشابهة أسفل الصفحة. / Heading of the related-products section.",
+      "multilanguage": true,
+      "required": false,
+      "value": "",
+      "placeholder": "أكمل المجموعة",
+      "minLength": 0,
+      "maxLength": 120
     }
   ],
   "components": [

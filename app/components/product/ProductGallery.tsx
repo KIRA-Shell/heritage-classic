@@ -1,4 +1,12 @@
-import { type ComponentRef, type RefObject, useCallback, useEffect, useRef, useState } from 'react';
+import {
+  type ComponentRef,
+  type PointerEvent as ReactPointerEvent,
+  type RefObject,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { SallaSlider } from '@salla.sa/twilight-components-react/slider';
 import { SallaSocialShare } from '@salla.sa/twilight-components-react/social-share';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
@@ -14,6 +22,8 @@ import { ProductMetadata } from './ProductMetadata';
 
 export interface ProductGalleryProps {
   product: Product;
+  /** Render the specs accordion under the slider (default). The product page moves it into its own tab. */
+  showMetadata?: boolean;
 }
 
 type GalleryMedia = { url: string; type: 'image' | 'video' | '3d-image' };
@@ -73,13 +83,15 @@ function sliderObjectFit(raw: unknown): ObjectFit {
  *
  * Upgrade notes: `FORKS.md`.
  */
-export function ProductGallery({ product }: ProductGalleryProps) {
+export function ProductGallery({ product, showMetadata = true }: ProductGalleryProps) {
   const { t } = useTranslation();
   const wishlist = useWishlist();
   const { theme } = useTwilight();
   const sliderId = `details-slider-${product.id}`;
   const sliderRef = useRef<ComponentRef<typeof SallaSlider>>(null);
   const objectFit = sliderObjectFit(theme.settings.slider_background_size);
+  // Desktop magnifier; the merchant can turn it off with the existing `imageZoom` setting.
+  const zoom = (theme.settings as { imageZoom?: boolean }).imageZoom !== false;
   const hydrated = useHydrated();
   const isMobile = useMobileViewport();
   // `onAfterInit` fires once Swiper actually finishes laying the slider out —
@@ -145,7 +157,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
     // too, visually shifting the whole gallery down 96px while the content
     // after it (ProductDetails' title / tags) still flowed right where the
     // gallery would have sat unshifted — the two rendered on top of each other.
-    <div className={galleryClassName(product, images[0])}>
+    <div className={galleryClassName(images[0], zoom)}>
       {/* Mobile: a floating bar over the top of the image — back on one side,
           wishlist + share on the other. Hidden until hydrated, then slides
           down into place instead of popping in wherever the page happens to
@@ -222,6 +234,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
               objectFit={objectFit}
               lightboxReady={lightboxReady}
               onNativeOpen={openNativeGallery}
+              zoom={zoom}
             />
           ))}
         </div>
@@ -267,19 +280,19 @@ export function ProductGallery({ product }: ProductGalleryProps) {
           `<SallaMetadata>` instances (each its own async spec fetch, its own
           MutationObserver, its own click listener) for the rest of the page's
           life on every load. */}
-      {product.has_metadata && (!hydrated || !isMobile) && (
+      {showMetadata && product.has_metadata && (!hydrated || !isMobile) && (
         <ProductMetadata className="mt-8 hidden md:block" />
       )}
     </div>
   );
 }
 
-function galleryClassName(product: Product, first: ProductImage | undefined): string {
+function galleryClassName(first: ProductImage | undefined, zoom: boolean): string {
   return [
-    'product-gallery',
+    'product-gallery hc-product-gallery',
     first?.three_d_image_url && 'product-gallery--model',
-    'sidebar relative md:top-24 w-full md:!w-2/4 rtl:ml-8 ltr:mr-8 pb-8 md:pb-16 overflow-hidden shrink-0',
-    !product.has_metadata && 'md:sticky',
+    'sidebar relative w-full overflow-hidden shrink-0',
+    zoom && 'product-gallery--zoom',
   ]
     .filter(Boolean)
     .join(' ');
@@ -310,6 +323,7 @@ function ImageSlide({
   objectFit,
   lightboxReady,
   onNativeOpen,
+  zoom,
 }: {
   image: ProductImage;
   product: Product;
@@ -317,8 +331,25 @@ function ImageSlide({
   objectFit: 'cover' | 'contain';
   lightboxReady: RefObject<boolean>;
   onNativeOpen: (image: ProductImage) => boolean;
+  zoom: boolean;
 }) {
   const [loaded, setLoaded] = useState(false);
+  const magnifier = useRef<HTMLSpanElement>(null);
+
+  // A 2x lens that follows the pointer. CSS hides it on touch / narrow screens,
+  // and the whole thing is a no-op there because the pointer events never fire.
+  const followPointer = (event: ReactPointerEvent<HTMLAnchorElement>) => {
+    if (!zoom || !image.url || image.video_url || event.pointerType === 'touch') return;
+    const glass = magnifier.current;
+    if (!glass?.offsetWidth) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const size = glass.offsetWidth;
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    glass.style.left = `${x - size / 2}px`;
+    glass.style.top = `${y - size / 2}px`;
+    glass.style.backgroundPosition = `${size / 2 - x * 2}px ${size / 2 - y * 2}px`;
+  };
 
   if (image.three_d_image_url) {
     return (
@@ -360,6 +391,7 @@ function ImageSlide({
         if (!lightboxReady.current) event.preventDefault();
       }}
       aria-label={product.name}
+      onPointerMove={followPointer}
       className={`swiper-slide magnify-wrapper homeslider__slide ${image.video_url ? 'video-entry' : ''}`}
     >
       <div className={`w-full ${loaded ? '' : 'aspect-square bg-gray-100 animate-pulse'}`}>
@@ -375,6 +407,19 @@ function ImageSlide({
           onLoad={() => setLoaded(true)}
         />
       </div>
+
+      {zoom && image.url && !image.video_url ? (
+        <span
+          ref={magnifier}
+          className="img-magnifier-glass"
+          aria-hidden="true"
+          style={{
+            backgroundImage: `url("${image.url}")`,
+            backgroundSize: '200% 200%',
+            backgroundRepeat: 'no-repeat',
+          }}
+        />
+      ) : null}
     </a>
   );
 }

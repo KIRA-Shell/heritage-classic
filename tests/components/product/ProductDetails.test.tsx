@@ -255,6 +255,86 @@ describe('ProductDetails wishlist heart', () => {
   });
 });
 
+describe('ProductDetails sale badge', () => {
+  it('shows the rounded percentage off next to the sale price', async () => {
+    const { container } = render(
+      <ProductDetails
+        product={makeProduct({
+          is_on_sale: true,
+          price: 75,
+          sale_price: 75,
+          regular_price: 100,
+        })}
+      />
+    );
+
+    const badge = await waitFor(() => {
+      const element = container.querySelector<HTMLElement>('.hc-product-price__badge');
+      expect(element).toBeTruthy();
+      return element!;
+    });
+    expect(badge.textContent).toBe('blocks.product_page.discount_badge');
+  });
+
+  it('leaves the badge out when the product is not on sale', async () => {
+    const { container } = render(<ProductDetails product={makeProduct({ regular_price: 100 })} />);
+
+    await waitFor(() => expect(container.querySelector('h1')).toBeTruthy());
+    expect(container.querySelector('.hc-product-price__badge')).toBeNull();
+  });
+});
+
+describe('ProductDetails stock status', () => {
+  it('says the product is in stock', async () => {
+    const { container } = render(<ProductDetails product={makeProduct({ is_available: true })} />);
+
+    const stock = await waitFor(() => {
+      const element = container.querySelector<HTMLElement>('.hc-product-stock');
+      expect(element).toBeTruthy();
+      return element!;
+    });
+    expect(stock.dataset.state).toBe('in');
+    expect(stock.textContent).toBe('blocks.product_page.in_stock');
+  });
+
+  it('says the product is out of stock', async () => {
+    const { container } = render(
+      <ProductDetails product={makeProduct({ is_out_of_stock: true, is_available: false })} />
+    );
+
+    const stock = await waitFor(() => {
+      const element = container.querySelector<HTMLElement>('.hc-product-stock');
+      expect(element).toBeTruthy();
+      return element!;
+    });
+    expect(stock.dataset.state).toBe('out');
+    expect(stock.textContent).toBe('blocks.product_page.out_of_stock');
+    expect(stock.className).toContain('is-out');
+  });
+});
+
+describe('ProductDetails moved content', () => {
+  const description = '<p>Atelier story</p>';
+
+  it('hides the description when the page renders it in a tab', async () => {
+    const { container } = render(
+      <ProductDetails product={makeProduct({ description })} showDescription={false} />
+    );
+
+    await waitFor(() => expect(container.querySelector('h1')).toBeTruthy());
+    expect(container.querySelector('.product__description')).toBeNull();
+  });
+
+  it('hides the specs accordion when the page renders it in a tab', async () => {
+    const { container } = render(
+      <ProductDetails product={makeProduct({ has_metadata: true })} showMetadata={false} />
+    );
+
+    await waitFor(() => expect(container.querySelector('h1')).toBeTruthy());
+    expect(container.querySelector('.product-metadata')).toBeNull();
+  });
+});
+
 describe('ProductDetails price', () => {
   afterEach(() => {
     document.cookie = 's-curr=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
