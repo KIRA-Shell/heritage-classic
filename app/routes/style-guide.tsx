@@ -1,4 +1,4 @@
-import { createFileRoute, notFound, type FileRoutesByPath } from '@tanstack/react-router';
+import { createFileRoute, notFound } from '@tanstack/react-router';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useTheme } from '@salla.sa/twilight-theme-engine/hooks/useTheme';
 import { OrnamentDivider } from '../components/common/OrnamentDivider';
@@ -10,12 +10,14 @@ import { readHeritageTokens } from '../lib/themeTokens';
  * 404, so the route cannot be reached from the published storefront.
  *
  * The route is registered only in development, so a production-generated
- * route tree has no key for it. The cast keeps `tsc` green either way; in dev
- * the literal is already a real key.
+ * route tree has no key for it. The path must stay a literal here — TanStack's
+ * route generator rejects variables and casts — and `@ts-ignore` (rather than
+ * `@ts-expect-error`, which would fail once the dev tree does contain the key)
+ * keeps `tsc` green in both modes.
  */
-const STYLE_GUIDE_PATH = '/{-$locale}/style-guide' as unknown as keyof FileRoutesByPath;
-
-export const Route = createFileRoute(STYLE_GUIDE_PATH)({
+export const Route =
+  // @ts-ignore -- dev-only route; absent from the production route tree.
+  createFileRoute('/{-$locale}/style-guide')({
   beforeLoad: () => {
     if (!import.meta.env.DEV) throw notFound();
   },
