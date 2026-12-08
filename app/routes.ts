@@ -9,4 +9,9 @@ import type { VirtualRouteNode } from '@tanstack/virtual-file-routes';
 const devOnly: VirtualRouteNode[] =
   process.env.NODE_ENV === 'production' ? [] : [route('/style-guide', 'style-guide.tsx')];
 
-export const routes: VirtualRouteNode[] = [...devOnly];
+export const routes: VirtualRouteNode[] = [
+  ...devOnly,
+  // Theme takeover of the engine brands directory. The loader/head stay the
+  // engine's; only the component changes (`app/routes/heritage-brands.tsx`).
+  route('/brands', 'heritage-brands.tsx'),
+];

@@ -8,7 +8,6 @@ import {
   Breadcrumb,
   NoContent,
   ProductCardSkeleton,
-  Image,
   RenderWhenVisible,
 } from '@salla.sa/twilight-theme-engine/common';
 import { SallaFilters } from '@salla.sa/twilight-components-react/filters';
@@ -22,6 +21,8 @@ import { product, parseNextPageToken } from '@salla.sa/twilight-theme-engine/api
 import type { ProductListLoaderData } from '@salla.sa/twilight-theme-engine/routes/product-listing';
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import { ProductCard } from './ProductCard';
+import { CatalogHeader } from './CatalogHeader';
+import { choice } from '../../lib/heritageBlocks';
 import { useAppliedFilters } from '@salla.sa/twilight-theme-engine/routes/product-listing';
 import type { ProductListFilters } from '@salla.sa/twilight-theme-engine/api/product';
 import { BlockHookSlot, BottomSheet } from '../common';
@@ -103,46 +104,6 @@ function useCatalogLoader(
   }, [source, selectedSort, filters]);
 }
 
-type BrandEntity = { name: string; banner?: string; logo?: string; description?: string };
-
-/** Banner + logo + description above the listing, for a `/brands/{id}` page. Renders
- * nothing for any other source type. */
-function BrandHeader({ source }: { source: ProductListLoaderData['source'] }) {
-  if (source.type !== 'brands') return null;
-  const brand = source.entity as BrandEntity | undefined;
-  if (!brand) return null;
-
-  return (
-    <>
-      <Image
-        width={1200}
-        height={300}
-        className="w-full max-h-[300px] object-cover rounded bg-gray-100"
-        src={brand.banner || undefined}
-        alt={brand.name}
-        priority
-      />
-      <header className="flex flex-col md:flex-row items-center md:items-start text-center rtl:md:text-right ltr:md:text-left mt-2 mb-8">
-        <Image
-          className="rounded w-40 h-24 object-contain shadow-md p-4 bg-white shrink-0"
-          src={brand.logo || undefined}
-          alt={brand.name}
-          aspectRatio="5/3"
-        />
-        <div className="px-5 pt-3 rtl:text-right">
-          <h1 className="text-2xl font-bold mb-1">{brand.name}</h1>
-          {brand.description && (
-            <p
-              className="text-base text-gray-500 font-medium"
-              dangerouslySetInnerHTML={{ __html: brand.description }}
-            />
-          )}
-        </div>
-      </header>
-    </>
-  );
-}
-
 /** The mobile title bar's height (`.mobile-page-title`, `h-12`); the toolbar pins below it. */
 const TITLE_BAR_PX = 48;
 
@@ -203,6 +164,7 @@ function CatalogToolbar({
   sortOptionsWithTrans,
   currentSortLabel,
   onSortChange,
+  resultCount,
 }: {
   showFilters: boolean;
   filtersHidden: '0' | '1';
@@ -214,8 +176,13 @@ function CatalogToolbar({
   sortOptionsWithTrans: ReturnType<typeof sortOptions>;
   currentSortLabel: string | undefined;
   onSortChange: (event: React.ChangeEvent<HTMLSelectElement>) => void;
+  resultCount: number;
 }) {
   const { t } = useTranslation();
+  const countLabel = t('blocks.catalog.result_count', '{{count}} products').replace(
+    '{{count}}',
+    String(resultCount)
+  );
 
   return (
     <div className="s-catalog-toolbar">
@@ -243,6 +210,10 @@ function CatalogToolbar({
           </button>
         </div>
       )}
+
+      <p className="s-catalog-toolbar__count" aria-live="polite">
+        {countLabel}
+      </p>
 
       <div className="s-catalog-toolbar__group s-catalog-toolbar__options">
         <div
@@ -302,6 +273,7 @@ function CatalogGrid({
   wideGridClass,
   filterStatus,
   onRetry,
+  emptyMessage,
 }: {
   filterStatus: 'idle' | 'loading' | 'ready' | 'error';
   onRetry: () => void;
@@ -315,6 +287,7 @@ function CatalogGrid({
   loader: ItemsLoaderFn<Product>;
   listLayoutClass: string;
   wideGridClass: string;
+  emptyMessage: string;
 }) {
   const { t } = useTranslation();
   const location = useLocation();
@@ -369,7 +342,7 @@ function CatalogGrid({
               empty={
                 <NoContent
                   icon="sicon-shopping-bag"
-                  message={t('pages.categories.no_products', 'No products found in this category')}
+                  message={emptyMessage}
                 />
               }
               t={(key, fallback) => t(key, fallback || key)}
@@ -485,9 +458,30 @@ export function ProductListPage({
       ? ''
       : `${filterStatus}${filterStatus === 'ready' ? JSON.stringify(appliedFilters) : ''}`;
 
-  const isBrand = source.type === 'brands';
   const isReorder = source.type === 'reorder';
   useReorderButtons(isReorder);
+
+  // Merchant catalogue settings: desktop columns and the card treatment applied
+  // to every product tile in a list.
+  const catalogSettings = theme?.settings as
+    | { hc_catalog_desktop_columns?: unknown; hc_catalog_card_style?: unknown }
+    | undefined;
+  const columns = choice(catalogSettings?.hc_catalog_desktop_columns) === '3' ? 3 : 4;
+  const cardStyleRaw = choice(catalogSettings?.hc_catalog_card_style);
+  const cardStyle =
+    cardStyleRaw === 'minimal' || cardStyleRaw === 'elevated' ? cardStyleRaw : 'classic';
+
+  const categoryEntity =
+    source.type === 'categories'
+      ? (source.entity as { products_count?: number } | undefined)
+      : undefined;
+  const resultCount = categoryEntity?.products_count ?? shownProducts.length;
+  const emptyMessage =
+    source.type === 'search'
+      ? t('blocks.catalog.empty_search', 'No products match your search')
+      : source.type === 'categories'
+        ? t('pages.categories.no_products', 'No products found in this category')
+        : t('blocks.catalog.empty_generic', 'No products to show');
 
   const sortOptionsWithTrans = useMemo(() => sortOptions(selectedSort, t), [selectedSort, t]);
   const currentSortLabel =
@@ -530,12 +524,12 @@ export function ProductListPage({
   return (
     <div
       key={listKey}
-      className="container px-2.5 mb-10"
+      className={`container px-2.5 mb-10 hc-catalog hc-catalog--cols-${columns} hc-catalog--card-${cardStyle}`}
       data-source={isReorder ? 'reorder' : undefined}
     >
       {theme?.settings?.product_index_show_breadcrumbs !== false && <Breadcrumb page={page} />}
 
-      <BrandHeader source={source} />
+      <CatalogHeader page={page} source={source} />
 
       <HookSlot name="product:list.start" />
 
@@ -546,10 +540,6 @@ export function ProductListPage({
         className="!mt-0"
         scope={blockScope}
       />
-
-      <h1 className="font-bold text-xl mb-4" id="page-main-title">
-        {isBrand ? t('common.titles.products') : page.title}
-      </h1>
 
       {/* Toolbar — one bar: filter show/hide at the start, options at the end */}
       <MobileStickyToolbar>
@@ -564,6 +554,7 @@ export function ProductListPage({
           sortOptionsWithTrans={sortOptionsWithTrans}
           currentSortLabel={currentSortLabel}
           onSortChange={handleSortChange}
+          resultCount={resultCount}
         />
       </MobileStickyToolbar>
 
@@ -580,6 +571,7 @@ export function ProductListPage({
         loader={loader}
         listLayoutClass={listLayoutClass}
         wideGridClass={wideGridClass}
+        emptyMessage={emptyMessage}
       />
 
       {/* App-block hook `product.index.after_products_group_with_filter` — below the listing */}

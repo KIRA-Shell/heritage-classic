@@ -1040,6 +1040,171 @@
       "placeholder": "أكمل المجموعة",
       "minLength": 0,
       "maxLength": 120
+    },
+    {
+      "type": "static",
+      "format": "line",
+      "id": "static-hc-listing-line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-hc-listing",
+      "value": "صفحة القوائم والسلة — Listing & cart pages",
+      "variant": "h6"
+    },
+    {
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-typography",
+      "id": "hc_catalog_header_eyebrow",
+      "label": "السطر فوق عنوان القائمة — Listing eyebrow",
+      "description": "سطر صغير فوق اسم التصنيف أو الماركة أو صفحة القائمة. اتركه فارغاً لاستخدام الافتراضي. / Small line above the category, brand or listing title. Leave empty for the default.",
+      "multilanguage": true,
+      "required": false,
+      "value": "",
+      "placeholder": "المجموعة",
+      "minLength": 0,
+      "maxLength": 80
+    },
+    {
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-toggle-off",
+      "id": "hc_catalog_show_banner",
+      "label": "إظهار بانر التصنيف — Show category banner",
+      "description": "يعرض صورة التصنيف كبانر خلف عنوان صفحة القائمة. / Shows the category image as a banner behind the listing title.",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-toggle-off",
+      "id": "hc_catalog_show_description",
+      "label": "إظهار وصف التصنيف — Show category description",
+      "description": "يعرض وصف التصنيف أو الماركة تحت العنوان. / Shows the category or brand description under the title.",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "id": "hc_catalog_desktop_columns",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-01",
+      "label": "أعمدة شبكة المنتجات على الحاسب — Desktop grid columns",
+      "description": "عدد أعمدة المنتجات على الشاشات الكبيرة. يبقى الجوال على عمودين. / Product columns on large screens; phones stay at two.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "٤ أعمدة — 4 columns",
+          "value": "4",
+          "key": "hc-catalog-cols-4"
+        }
+      ],
+      "options": [
+        {
+          "label": "٣ أعمدة — 3 columns",
+          "value": "3",
+          "key": "hc-catalog-cols-3"
+        },
+        {
+          "label": "٤ أعمدة — 4 columns",
+          "value": "4",
+          "key": "hc-catalog-cols-4"
+        }
+      ]
+    },
+    {
+      "id": "hc_catalog_card_style",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-01",
+      "label": "نمط بطاقة المنتج في القوائم — Listing card style",
+      "description": "إطار بطاقة المنتج في صفحات التصنيف والماركة والبحث. / The product card treatment on category, brand and search listings.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "كلاسيكي بإطار — Classic bordered",
+          "value": "classic",
+          "key": "hc-catalog-card-classic"
+        }
+      ],
+      "options": [
+        {
+          "label": "كلاسيكي بإطار — Classic bordered",
+          "value": "classic",
+          "key": "hc-catalog-card-classic"
+        },
+        {
+          "label": "بسيط بلا إطار — Minimal",
+          "value": "minimal",
+          "key": "hc-catalog-card-minimal"
+        },
+        {
+          "label": "مرتفع بظل — Elevated",
+          "value": "elevated",
+          "key": "hc-catalog-card-elevated"
+        }
+      ]
+    },
+    {
+      "id": "hc_brands_desktop_columns",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-01",
+      "label": "أعمدة شبكة الماركات — Brands grid columns",
+      "description": "عدد أعمدة شعارات الماركات على الشاشات الكبيرة. / Brand logo columns on large screens.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "٤ أعمدة — 4 columns",
+          "value": "4",
+          "key": "hc-brands-cols-4"
+        }
+      ],
+      "options": [
+        {
+          "label": "٣ أعمدة — 3 columns",
+          "value": "3",
+          "key": "hc-brands-cols-3"
+        },
+        {
+          "label": "٤ أعمدة — 4 columns",
+          "value": "4",
+          "key": "hc-brands-cols-4"
+        }
+      ]
+    },
+    {
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-toggle-off",
+      "id": "hc_cart_show_upsell",
+      "label": "إظهار اقتراحات السلة — Show cart upsell",
+      "description": "يعرض منتجات مشابهة أسفل بنود السلة. / Shows related products below the cart lines.",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-typography",
+      "id": "hc_cart_upsell_title",
+      "label": "عنوان اقتراحات السلة — Cart upsell title",
+      "description": "عنوان قسم المنتجات المقترحة أسفل السلة. اتركه فارغاً لاستخدام الافتراضي. / Heading of the cart suggestions. Leave empty for the default.",
+      "multilanguage": true,
+      "required": false,
+      "value": "",
+      "placeholder": "أكمل الإطلالة",
+      "minLength": 0,
+      "maxLength": 120
     }
   ],
   "components": [

@@ -24,16 +24,27 @@ import { FiltersSkeleton, Pulse, ProductsListSkeleton } from '@salla.sa/twilight
  */
 export function ProductListSkeleton({ hideFilters = false }: { hideFilters?: boolean }) {
   return (
-    <div className="container px-2.5 mb-10">
+    <div className="container px-2.5 mb-10 hc-catalog hc-catalog--skeleton">
       <nav className="breadcrumbs w-full py-5" aria-hidden="true">
         <ol className="s-breadcrumb-wrapper">
           <Pulse className="h-4 w-64" />
         </ol>
       </nav>
 
-      <h1 className="font-bold text-xl mb-4">
-        <Pulse className="h-5 w-56" />
-      </h1>
+      {/* Catalogue header: banner, eyebrow, title, ornament and count. Reserving
+          the same box keeps the real header from shifting the list on load. */}
+      <header className="hc-catalog-head hc-catalog-head--skeleton" aria-hidden="true">
+        <div className="hc-catalog-head__banner">
+          <Pulse className="h-full w-full" />
+        </div>
+        <div className="hc-catalog-head__inner">
+          <Pulse className="h-3 w-28" />
+          <Pulse className="h-9 w-72" />
+          <Pulse className="h-4 w-full max-w-xl" />
+          <Pulse className="h-4 w-2/3 max-w-md" />
+          <Pulse className="h-5 w-6" />
+        </div>
+      </header>
 
       <div className="s-catalog-toolbar" aria-hidden="true" />
 

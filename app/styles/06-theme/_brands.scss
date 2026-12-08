@@ -1,0 +1,204 @@
+// Heritage Classic — brands directory.
+//
+// `app/components/brands/HeritageBrandsPage.tsx` renders this: an editorial
+// header, a sticky letter rail and framed logo cards grouped by letter.
+
+.hc-brands {
+  --hc-brands-columns: 4;
+  padding-block: var(--hc-space-3) var(--hc-space-10);
+}
+
+.hc-brands--cols-3 {
+  --hc-brands-columns: 3;
+}
+
+.hc-brands__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hc-space-2);
+  text-align: center;
+  margin-block: var(--hc-space-3) var(--hc-space-6);
+}
+
+.hc-brands__title {
+  margin: 0;
+  color: var(--hc-ink);
+  font-family: var(--hc-font-heading);
+  font-size: clamp(2.1rem, 1.6rem + 2vw, 3.3rem);
+  font-weight: 500;
+  line-height: var(--hc-leading-heading);
+}
+
+.hc-brands__lead {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--hc-muted);
+  font-size: var(--hc-text-md);
+  line-height: var(--hc-leading-body);
+}
+
+.hc-brands__ornament {
+  width: 6rem;
+  margin-block: var(--hc-space-1);
+}
+
+.hc-brands__letters {
+  position: sticky;
+  z-index: 10;
+  /* Clears the pinned header bar (56px, 64px from lg) plus the app's top inset. */
+  top: calc(var(--app-safe-area-top, 0px) + 3.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-block: var(--hc-space-4) var(--hc-space-2);
+  padding-block: 0.6rem;
+  border-block: 1px solid var(--hc-line-soft);
+  background-color: color-mix(in srgb, var(--hc-bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+@media (min-width: 1024px) {
+  .hc-brands__letters {
+    top: calc(var(--app-safe-area-top, 0px) + 4rem);
+  }
+}
+
+.hc-brands__letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding-inline: 0.5rem;
+  border: 1px solid var(--hc-line-soft);
+  background-color: var(--hc-surface);
+  color: var(--hc-muted);
+  font-size: var(--hc-text-sm);
+  font-weight: 600;
+  transition:
+    color var(--hc-dur) var(--hc-ease),
+    border-color var(--hc-dur) var(--hc-ease),
+    background-color var(--hc-dur) var(--hc-ease);
+}
+
+.hc-brands__letter:hover,
+.hc-brands__letter.is-selected,
+.hc-brands__letter[aria-current='true'] {
+  border-color: var(--hc-ink);
+  background-color: var(--hc-ink);
+  color: var(--hc-on-ink);
+}
+
+.hc-brands__groups {
+  margin-block-start: var(--hc-space-4);
+}
+
+.hc-brands__group {
+  scroll-margin-top: 9rem;
+  padding-block-start: var(--hc-space-7);
+}
+
+.hc-brands__group:first-child {
+  padding-block-start: var(--hc-space-4);
+}
+
+.hc-brands__group-head {
+  display: flex;
+  align-items: center;
+  gap: var(--hc-space-4);
+}
+
+.hc-brands__group-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--hc-line-strong);
+  background-color: var(--hc-accent-soft);
+  color: var(--hc-accent-text);
+  font-family: var(--hc-font-heading);
+  font-size: var(--hc-text-xl);
+  line-height: 1;
+}
+
+.hc-brands__rule {
+  flex: 1;
+  height: 1px;
+  background-color: var(--hc-line-soft);
+}
+
+.hc-brands__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--hc-space-4);
+  margin: var(--hc-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .hc-brands__grid {
+    grid-template-columns: repeat(var(--hc-brands-columns), minmax(0, 1fr));
+  }
+}
+
+.hc-brand {
+  min-width: 0;
+}
+
+.hc-brand__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hc-space-3);
+  height: 100%;
+  padding: var(--hc-space-4);
+  border: 1px solid var(--hc-line-soft);
+  background-color: var(--hc-surface);
+  transition:
+    border-color var(--hc-dur) var(--hc-ease),
+    box-shadow var(--hc-dur) var(--hc-ease);
+}
+
+.hc-brand__link:hover,
+.hc-brand__link:focus-visible {
+  border-color: var(--hc-line-strong);
+  box-shadow: var(--hc-shadow-sm);
+}
+
+.hc-brand__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: clamp(5.5rem, 8vw, 7.5rem);
+  padding: var(--hc-space-2);
+  background-color: var(--hc-surface-alt);
+}
+
+.hc-brand__logo-img,
+.hc-brand__logo img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.hc-brand__name {
+  color: var(--hc-ink);
+  font-family: var(--hc-font-heading);
+  font-size: var(--hc-text-lg);
+  line-height: 1.35;
+  text-align: center;
+}
+
+.hc-brands__more {
+  display: flex;
+  justify-content: center;
+  margin-block-start: var(--hc-space-8);
+}

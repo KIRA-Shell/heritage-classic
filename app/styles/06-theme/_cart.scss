@@ -1,0 +1,159 @@
+// Heritage Classic — cart page.
+//
+// `app/components/cart/CartPage.tsx` and `CartUpsell.tsx` render into these
+// classes; the engine still owns the summary, coupon, shipping and checkout
+// behaviour, so this file only sets the paper, rules and typography.
+
+.hc-cart {
+  padding-block-start: var(--hc-space-2);
+  padding-block-end: var(--hc-space-9);
+}
+
+.hc-cart-head {
+  margin-block: var(--hc-space-2) var(--hc-space-6);
+}
+
+.hc-cart-head__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--hc-space-3);
+}
+
+.hc-cart-head__title {
+  margin: 0;
+  color: var(--hc-ink);
+  font-family: var(--hc-font-heading);
+  font-size: clamp(2rem, 1.55rem + 1.9vw, 3rem);
+  font-weight: 500;
+  line-height: var(--hc-leading-heading);
+}
+
+.hc-cart-head__count {
+  color: var(--hc-muted);
+  font-size: var(--hc-text-2xs);
+  font-weight: 600;
+  letter-spacing: var(--hc-tracking-wider);
+  text-transform: uppercase;
+}
+
+[lang='ar'] .hc-cart-head__count {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hc-cart-head__ornament {
+  width: 6rem;
+  margin-block-start: var(--hc-space-2);
+}
+
+.hc-cart .cart-titles {
+  border-color: var(--hc-line-soft);
+  color: var(--hc-ink);
+  font-size: var(--hc-text-xs);
+  letter-spacing: var(--hc-tracking-wide);
+  text-transform: uppercase;
+}
+
+[lang='ar'] .hc-cart .cart-titles {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hc-cart .cart-item {
+  border-color: var(--hc-line-soft);
+}
+
+.hc-cart .cart-item__delete {
+  color: var(--hc-muted);
+}
+
+.hc-cart .cart-item__delete:hover {
+  color: #b3261e;
+}
+
+/* Summary cards: paper with a fine rule instead of the engine's white shadow. */
+.hc-cart #cart-gifting,
+.hc-cart .shadow-default.transition-height,
+.hc-cart #free-shipping,
+.hc-cart .cart-summary,
+.hc-cart .s-cart-summary {
+  border: 1px solid var(--hc-line-soft);
+  background-color: var(--hc-surface);
+  box-shadow: none;
+}
+
+.hc-cart #cart-gifting,
+.hc-cart .shadow-default.transition-height,
+.hc-cart #free-shipping {
+  border-radius: 0;
+}
+
+.hc-cart #coupon-input {
+  border-color: var(--hc-line-soft);
+  border-radius: 0;
+  background-color: var(--hc-surface);
+}
+
+.hc-cart .btn--coupon {
+  border-radius: 0;
+}
+
+.hc-cart .cart-submit-wrap .s-button-element,
+.hc-cart .cart-submit-wrap .s-button-btn {
+  border-radius: 0;
+}
+
+/* Empty cart sits on the same paper as the filled one. */
+.hc-cart--empty .no-content-placeholder {
+  border-block: 1px solid var(--hc-line-soft);
+  padding-block: var(--hc-space-10);
+}
+
+/* ---------------------------------------------------------------------------
+   Upsell
+   ------------------------------------------------------------------------- */
+
+.hc-cart-upsell {
+  margin-block-start: var(--hc-space-8);
+  padding-block-start: var(--hc-space-6);
+  border-top: 1px solid var(--hc-line-soft);
+}
+
+.hc-cart-upsell__head {
+  margin-block-end: var(--hc-space-4);
+}
+
+.hc-cart-upsell__title {
+  margin: 0;
+  color: var(--hc-ink);
+  font-family: var(--hc-font-heading);
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  font-weight: 500;
+  line-height: var(--hc-leading-heading);
+}
+
+.hc-cart-upsell__ornament {
+  width: 5rem;
+  margin-block-start: var(--hc-space-2);
+}
+
+.hc-cart-upsell .hc-products__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--hc-space-4);
+}
+
+@media (min-width: 768px) {
+  .hc-cart-upsell .hc-products__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.hc-cart-upsell .scroll-carousel__track {
+  gap: var(--hc-space-4);
+}
+
+.hc-cart-upsell .hc-products__slide {
+  width: clamp(180px, 22vw, 240px);
+}

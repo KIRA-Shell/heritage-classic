@@ -12,10 +12,35 @@ import { loyalty } from '@salla.sa/twilight-theme-engine/api/loyalty';
 import { cart } from '@salla.sa/twilight-theme-engine/api/cart';
 import type { CartPageProps } from '@salla.sa/twilight-theme-engine/routes/cart';
 import { CartItem } from './CartItem';
+import { CartUpsell } from './CartUpsell';
+import { OrnamentDivider } from '../common/OrnamentDivider';
 
 /** Whether a failed request was answered 404 (the engine's API client throws ky's `HTTPError`). */
 function isNotFound(error: unknown): boolean {
   return (error as { response?: { status?: number } } | null)?.response?.status === 404;
+}
+
+/**
+ * Visible page heading. Twig hides the cart title on desktop; the theme keeps
+ * it, with the line count beside it, so the page reads as a curated selection.
+ */
+function CartHeading({ count }: { count: number }) {
+  const { t } = useTranslation();
+  const countLabel = t('blocks.cart.item_count', '{{count}} items').replace(
+    '{{count}}',
+    String(count)
+  );
+
+  return (
+    <header className="hc-cart-head">
+      <p className="hc-eyebrow">{t('blocks.cart.eyebrow', 'Your selection')}</p>
+      <div className="hc-cart-head__row">
+        <h1 className="hc-cart-head__title">{t('common.titles.cart', 'Cart')}</h1>
+        <span className="hc-cart-head__count">{countLabel}</span>
+      </div>
+      <OrnamentDivider className="hc-cart-head__ornament" />
+    </header>
+  );
 }
 
 /**
@@ -82,7 +107,7 @@ function CartPageContent({ page }: CartPageProps) {
 
   if (failed) {
     return (
-      <div className="container">
+      <div className="container hc-cart cart">
         <Breadcrumb page={page} />
         <div className="no-content-placeholder">
           <i className="sicon-shopping-bag icon"></i>
@@ -109,8 +134,9 @@ function CartPageContent({ page }: CartPageProps) {
   // No cart: it was already turned into an order, shown empty like Twig.
   if (noCart || !cartData || cartData.items.length === 0) {
     return (
-      <div className="container">
+      <div className="container hc-cart hc-cart--empty cart">
         <Breadcrumb page={page} />
+        <CartHeading count={0} />
         <NoContent
           icon="sicon-shopping-bag"
           message={t('pages.cart.empty_cart', 'Your cart is empty')}
@@ -122,12 +148,12 @@ function CartPageContent({ page }: CartPageProps) {
   }
 
   return (
-    <div className="container">
+    <div className="container hc-cart cart">
       {/* Analytics — no visible UI, fires GTM checkout events */}
       <SeoCartWidget cart={cartData} />
 
       <Breadcrumb page={page} />
-      <h1 className="sr-only">{t('common.titles.cart', 'Cart')}</h1>
+      <CartHeading count={cartData.items.length} />
       <SallaConditionalOffer />
 
       <HookSlot name="cart:start" />
@@ -179,6 +205,8 @@ function CartPageContent({ page }: CartPageProps) {
 
           <SallaOffer />
           <HookSlot name="cart:items.end" />
+
+          <CartUpsell items={cartData.items} />
         </div>
 
         <CartSummary
