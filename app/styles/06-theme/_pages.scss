@@ -1,0 +1,488 @@
+// Heritage Classic — editorial pages.
+//
+// Covers the theme fork of `PageSingle` (About, Contact, policies, FAQ, any
+// merchant-authored static page), the `notfound:content` slot and the engine's
+// `ErrorPage` / `NotFoundPage` markup. Everything visual is driven by the
+// tokens so all three presets and both scripts stay consistent.
+
+/* ==========================================================================
+   Static page — masthead, paper, reading column
+   ========================================================================== */
+
+.hc-page {
+  padding-bottom: var(--hc-section-space);
+}
+
+.hc-page__crumbs {
+  /* The engine Breadcrumb bleeds to 100vw on its own; keep the wrapper
+     unpadded so its centring math stays correct. */
+  width: 100%;
+}
+
+.hc-page__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hc-page__head {
+  width: 100%;
+  max-width: var(--hc-container-narrow);
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  text-align: center;
+}
+
+.hc-page__head .hc-eyebrow {
+  display: block;
+  margin-bottom: var(--hc-space-3);
+}
+
+.hc-page__title {
+  margin: 0;
+  font-size: var(--hc-text-4xl);
+  line-height: var(--hc-leading-tight);
+  text-wrap: balance;
+}
+
+.hc-page__ornament {
+  max-width: 15rem;
+  margin: var(--hc-space-5) auto 0;
+}
+
+.hc-page__paper {
+  position: relative;
+  width: 100%;
+  max-width: var(--hc-container-narrow);
+  padding: clamp(1.75rem, 5vw, 3.75rem) clamp(1.25rem, 5vw, 3.75rem);
+  background-color: var(--hc-surface);
+  border: 1px solid var(--hc-line-soft);
+  border-radius: var(--hc-radius);
+  box-shadow: var(--hc-shadow-xs);
+}
+
+/* A slim gold rule along the top edge, like a printed page header. */
+.hc-page__paper::before {
+  content: '';
+  position: absolute;
+  inset-inline: 12%;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--hc-line-strong) 22%,
+    var(--hc-line-strong) 78%,
+    transparent
+  );
+}
+
+.hc-page__empty {
+  margin: 0;
+  text-align: center;
+  color: var(--hc-muted);
+  font-style: italic;
+}
+
+/* ---- Comments ---------------------------------------------------------- */
+
+.hc-page__comments {
+  width: 100%;
+  max-width: var(--hc-container-narrow);
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.hc-page__comments-head {
+  margin-bottom: var(--hc-space-5);
+  text-align: center;
+}
+
+.hc-page__comments-title {
+  margin: 0 0 var(--hc-space-4);
+  font-size: var(--hc-text-2xl);
+}
+
+.hc-page__comments-ornament {
+  max-width: 12rem;
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Merchant content — policies, about copy, FAQ
+   ========================================================================== */
+
+.hc-content {
+  color: var(--hc-ink);
+  font-family: var(--hc-font-body);
+  font-size: 1.0625rem;
+  line-height: var(--hc-leading-body);
+  overflow-wrap: anywhere;
+}
+
+.hc-content > :first-child {
+  margin-top: 0;
+}
+
+.hc-content > :last-child {
+  margin-bottom: 0;
+}
+
+.hc-content p,
+.hc-content ul,
+.hc-content ol,
+.hc-content dl,
+.hc-content table,
+.hc-content figure,
+.hc-content blockquote,
+.hc-content pre {
+  margin: 0 0 var(--hc-space-5);
+}
+
+.hc-content p:last-child {
+  margin-bottom: 0;
+}
+
+.hc-content h1,
+.hc-content h2,
+.hc-content h3,
+.hc-content h4,
+.hc-content h5,
+.hc-content h6 {
+  margin: var(--hc-space-7) 0 var(--hc-space-3);
+  line-height: var(--hc-leading-heading);
+  text-wrap: balance;
+}
+
+.hc-content h1 {
+  font-size: var(--hc-text-3xl);
+}
+
+.hc-content h2 {
+  font-size: var(--hc-text-2xl);
+}
+
+.hc-content h3,
+.hc-content h4 {
+  font-size: var(--hc-text-xl);
+}
+
+.hc-content h5,
+.hc-content h6 {
+  font-size: var(--hc-text-lg);
+}
+
+.hc-content > :first-child + h2,
+.hc-content > :first-child + h3 {
+  margin-top: var(--hc-space-5);
+}
+
+.hc-content ul,
+.hc-content ol {
+  padding-inline-start: 1.35em;
+}
+
+.hc-content li {
+  margin-bottom: var(--hc-space-2);
+}
+
+.hc-content li::marker {
+  color: var(--hc-accent-text);
+}
+
+.hc-content a {
+  color: var(--hc-ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--hc-line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  transition:
+    color var(--hc-dur) var(--hc-ease),
+    text-decoration-color var(--hc-dur) var(--hc-ease);
+}
+
+.hc-content a:hover,
+.hc-content a:focus-visible {
+  color: var(--hc-accent-text);
+  text-decoration-color: var(--hc-accent);
+}
+
+.hc-content strong,
+.hc-content b {
+  font-weight: 600;
+  color: var(--hc-ink);
+}
+
+.hc-content img,
+.hc-content video,
+.hc-content iframe {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--hc-radius);
+}
+
+.hc-content img {
+  border: 1px solid var(--hc-line-soft);
+}
+
+.hc-content iframe {
+  width: 100%;
+}
+
+.hc-content figure {
+  margin-inline: 0;
+}
+
+.hc-content figcaption {
+  margin-top: var(--hc-space-2);
+  color: var(--hc-muted);
+  font-size: var(--hc-text-sm);
+  text-align: center;
+}
+
+.hc-content blockquote {
+  margin-inline: 0;
+  padding: var(--hc-space-2) var(--hc-space-5) var(--hc-space-2) var(--hc-space-6);
+  border-inline-start: 2px solid var(--hc-accent);
+  background: var(--hc-accent-soft);
+  color: var(--hc-ink);
+  font-family: var(--hc-font-heading);
+  font-size: var(--hc-text-xl);
+  font-style: normal;
+  line-height: var(--hc-leading-heading);
+}
+
+.hc-content hr {
+  margin-block: var(--hc-space-6);
+  border: 0;
+  border-top: 1px solid var(--hc-line);
+}
+
+.hc-content small {
+  color: var(--hc-muted);
+}
+
+.hc-content code,
+.hc-content kbd,
+.hc-content pre {
+  font-family: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.hc-content code {
+  padding: 0.1em 0.35em;
+  background: var(--hc-surface-alt);
+  border-radius: var(--hc-radius);
+}
+
+.hc-content pre {
+  padding: var(--hc-space-4);
+  background: var(--hc-surface-alt);
+  border: 1px solid var(--hc-line-soft);
+  border-radius: var(--hc-radius);
+  overflow-x: auto;
+}
+
+.hc-content pre code {
+  padding: 0;
+  background: transparent;
+}
+
+/* ---- Tables ------------------------------------------------------------ */
+
+.hc-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--hc-text-sm);
+}
+
+.hc-content th,
+.hc-content td {
+  padding: var(--hc-space-3) var(--hc-space-4);
+  border-bottom: 1px solid var(--hc-line-soft);
+  text-align: start;
+  vertical-align: top;
+}
+
+.hc-content th {
+  font-family: var(--hc-font-body);
+  font-weight: 600;
+  color: var(--hc-ink);
+  background: var(--hc-surface-alt);
+}
+
+.hc-content tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ---- FAQ accordion ----------------------------------------------------- */
+/* Policies and FAQ pages are authored with `<details>`; ship an elegant
+   disclosure that opens with a gold marker instead of the browser triangle. */
+
+.hc-content details {
+  margin-bottom: var(--hc-space-3);
+  border: 1px solid var(--hc-line-soft);
+  border-radius: var(--hc-radius);
+  background: var(--hc-bg);
+  transition:
+    border-color var(--hc-dur) var(--hc-ease),
+    background-color var(--hc-dur) var(--hc-ease);
+}
+
+.hc-content details + details {
+  margin-top: calc(var(--hc-space-2) * -1);
+}
+
+.hc-content details[open] {
+  border-color: var(--hc-line);
+  background: var(--hc-surface);
+}
+
+.hc-content summary {
+  position: relative;
+  padding-block: var(--hc-space-4);
+  padding-inline: var(--hc-space-4) calc(var(--hc-space-4) + 1.75rem);
+  font-family: var(--hc-font-heading);
+  font-size: var(--hc-text-lg);
+  font-weight: 500;
+  line-height: var(--hc-leading-heading);
+  color: var(--hc-ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.hc-content summary::-webkit-details-marker {
+  display: none;
+}
+
+.hc-content summary::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: var(--hc-space-4);
+  top: 50%;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-inline-end: 1.5px solid var(--hc-accent-text);
+  border-block-end: 1.5px solid var(--hc-accent-text);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform var(--hc-dur) var(--hc-ease);
+}
+
+.hc-content details[open] > summary::after {
+  transform: translateY(-30%) rotate(225deg);
+}
+
+.hc-content summary:hover {
+  color: var(--hc-accent-text);
+}
+
+.hc-content details > :not(summary) {
+  padding-inline: var(--hc-space-4);
+}
+
+.hc-content details > :last-child {
+  padding-bottom: var(--hc-space-4);
+}
+
+.hc-content details > p:first-of-type {
+  margin-top: 0;
+}
+
+/* ==========================================================================
+   Not found (404) and error states
+   ========================================================================== */
+
+/* The engine renders `ErrorPage` as
+   `<div class="container py-16 text-center">` with the code, title, message,
+   `notfound:*` slots and a "Back home" action. Match it structurally and keep
+   the engine behaviour (short links, locale redirects) untouched. */
+#main-content .container:has([data-testid='error-code']) {
+  position: relative;
+  max-width: 44rem;
+  padding-block: clamp(3.5rem, 9vw, 7rem);
+  text-align: center;
+}
+
+#main-content .container:has([data-testid='error-code'])::before {
+  content: '';
+  display: block;
+  width: 4.5rem;
+  height: 1px;
+  margin: 0 auto var(--hc-space-6);
+  background: var(--hc-line-strong);
+}
+
+#main-content [data-testid='error-code'] {
+  margin: 0 0 var(--hc-space-3);
+  font-family: var(--hc-font-heading);
+  font-size: clamp(4.5rem, 14vw, 8rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--hc-accent-text);
+}
+
+#main-content .container:has([data-testid='error-code']) > h2 {
+  margin: 0 0 var(--hc-space-3);
+  font-size: var(--hc-text-2xl);
+  color: var(--hc-ink);
+}
+
+#main-content .container:has([data-testid='error-code']) > p {
+  max-width: 42ch;
+  margin: 0 auto var(--hc-space-6);
+  color: var(--hc-muted);
+  font-size: var(--hc-text-md);
+}
+
+#main-content .container:has([data-testid='error-code']) > a {
+  min-height: 3rem;
+  padding-inline: var(--hc-space-6);
+  font-family: var(--hc-font-body);
+  font-size: var(--hc-text-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-radius: var(--hc-radius);
+  background-color: var(--hc-ink);
+  color: var(--hc-on-ink);
+  transition:
+    background-color var(--hc-dur) var(--hc-ease),
+    color var(--hc-dur) var(--hc-ease);
+}
+
+#main-content .container:has([data-testid='error-code']) > a:hover,
+#main-content .container:has([data-testid='error-code']) > a:focus-visible {
+  background-color: var(--hc-accent);
+  color: var(--hc-on-accent);
+  opacity: 1;
+}
+
+/* The `notfound:content` slot: ornament + catalogue link. */
+.hc-notfound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hc-space-5);
+  margin-bottom: var(--hc-space-6);
+}
+
+.hc-notfound__ornament {
+  max-width: 11rem;
+}
+
+.hc-notfound__browse {
+  min-height: 3rem;
+}
+
+/* Phones: let the paper run edge-to-edge inside the gutter. */
+@media (max-width: 767px) {
+  .hc-page__paper {
+    padding-inline: var(--hc-space-4);
+    border-inline: 0;
+    border-radius: 0;
+  }
+
+  .hc-content {
+    font-size: 1rem;
+  }
+}

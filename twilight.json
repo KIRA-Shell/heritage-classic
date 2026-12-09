@@ -4,23 +4,13 @@
     "ar": "هيريتاج كلاسيك",
     "en": "Heritage Classic"
   },
-  "repository": "https://github.com/SallaApp/theme-raed-react",
-  "author_email": "support@salla.sa",
+  "repository": "",
+  "author_email": "qwzml321@gmail.com",
   "features": [
     "mega-menu",
     "fonts",
     "color",
     "breadcrumb",
-    "unite-cards-height",
-    "component-fixed-banner",
-    "component-fixed-products",
-    "component-products-slider",
-    "component-photos-slider",
-    "component-parallax-background",
-    "component-testimonials",
-    "component-square-photos",
-    "component-store-features",
-    "component-youtube",
     "menu-images",
     "filters"
   ],
@@ -1205,6 +1195,49 @@
       "placeholder": "أكمل الإطلالة",
       "minLength": 0,
       "maxLength": 120
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-hc-pages",
+      "value": "الصفحات الثابتة — Static pages",
+      "variant": "h6"
+    },
+    {
+      "id": "hc_pages_eyebrow",
+      "type": "string",
+      "format": "text",
+      "icon": "sicon-typography",
+      "label": "السطر فوق عنوان الصفحة — Page eyebrow",
+      "description": "سطر صغير فوق عنوان صفحات من نحن والتواصل والسياسات. اتركه فارغاً لاستخدام الافتراضي. / Small line above About, Contact and policy pages. Leave empty for the default.",
+      "multilanguage": true,
+      "required": false,
+      "value": "",
+      "placeholder": "من الدار",
+      "minLength": 0,
+      "maxLength": 80
+    },
+    {
+      "id": "hc_pages_show_breadcrumb",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-toggle-off",
+      "label": "إظهار مسار التنقل — Show breadcrumb",
+      "description": "يعرض مسار التنقل أعلى الصفحات الثابتة. / Shows the breadcrumb above static pages.",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "id": "hc_pages_show_comments",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-toggle-off",
+      "label": "إظهار التعليقات — Show comments",
+      "description": "يسمح للعملاء بالتعليق على الصفحات الثابتة. / Lets customers comment on static pages.",
+      "required": false,
+      "value": true,
+      "selected": true
     }
   ],
   "components": [
@@ -4392,7 +4425,7 @@
       ]
     }
   ],
-  "support_url": "https://salla.com/",
+  "support_url": "mailto:qwzml321@gmail.com",
   "description": {
     "ar": "قالب متجر فاخر بروح دور المجوهرات العريقة: مساحات هادئة، صور كبيرة، ولمسات ذهبية رفيعة. مصمم للعربية أولًا مع دعم كامل للإنجليزية.",
     "en": "A luxury storefront with the soul of a heritage jewellery house: quiet space, large imagery and fine gold details. Arabic-first with full English support."

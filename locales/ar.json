@@ -274,5 +274,10 @@
   "blocks.product_page.related_title": "أكمل المجموعة",
   "blocks.product_page.related_count": "{{count}} قطع",
   "blocks.product_page.loading": "جارٍ تحميل المنتج",
-  "blocks.product_page.gallery_zoom_hint": "مرّر المؤشر للتكبير"
+  "blocks.product_page.gallery_zoom_hint": "مرّر المؤشر للتكبير",
+  "blocks.page.eyebrow": "من الدار",
+  "blocks.page.empty": "لا يوجد محتوى في هذه الصفحة بعد.",
+  "blocks.page.comments": "التعليقات",
+  "blocks.error.browse": "تصفّح المجموعة",
+  "common.accessibility.skip_to_content": "انتقل إلى المحتوى"
 }

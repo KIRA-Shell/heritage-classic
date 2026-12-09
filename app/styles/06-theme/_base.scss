@@ -146,8 +146,31 @@ blockquote {
 }
 
 :where(a, button, [role='button'], input, select, textarea, summary):focus-visible {
-  outline: 2px solid var(--hc-accent-text);
+  outline: 2px solid var(--hc-focus);
   outline-offset: 3px;
+}
+
+/* First tab stop on every page. It stays off-screen until focused, then sits
+   over the header so a keyboard user can jump past the nav in one keystroke. */
+.hc-skip-link {
+  position: fixed;
+  inset-inline-start: var(--hc-space-4);
+  top: calc(var(--app-safe-area-top, 0px) + var(--hc-space-3));
+  z-index: 300;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--hc-ink);
+  background-color: var(--hc-surface);
+  color: var(--hc-ink);
+  font-family: var(--hc-font-body);
+  font-size: var(--hc-text-sm);
+  font-weight: 600;
+  transform: translateY(calc(-100% - var(--app-safe-area-top, 0px) - 2rem));
+  transition: transform var(--hc-dur-fast) var(--hc-ease);
+}
+
+.hc-skip-link:focus,
+.hc-skip-link:focus-visible {
+  transform: translateY(0);
 }
 
 /* ---- Layout primitives ------------------------------------------------- */

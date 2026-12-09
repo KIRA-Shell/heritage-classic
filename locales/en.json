@@ -274,5 +274,10 @@
   "blocks.product_page.related_title": "Complete the collection",
   "blocks.product_page.related_count": "{{count}} pieces",
   "blocks.product_page.loading": "Loading product",
-  "blocks.product_page.gallery_zoom_hint": "Hover to zoom"
+  "blocks.product_page.gallery_zoom_hint": "Hover to zoom",
+  "blocks.page.eyebrow": "The house",
+  "blocks.page.empty": "This page has no content yet.",
+  "blocks.page.comments": "Comments",
+  "blocks.error.browse": "Browse the collection",
+  "common.accessibility.skip_to_content": "Skip to content"
 }

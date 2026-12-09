@@ -142,6 +142,33 @@
   color: var(--hc-accent-text);
 }
 
+.store-footer--dark {
+  /* `--hc-accent-text` is tuned for light paper. On the ink ground the raw
+     preset gold is the readable accent; a touch of on-ink keeps it above AA
+     for the emerald preset without washing the gold out. */
+  --hc-footer-accent: color-mix(in srgb, var(--hc-accent) 85%, var(--hc-on-ink));
+
+  .store-footer__newsletter .hc-eyebrow {
+    color: var(--hc-footer-accent);
+  }
+
+  .store-footer__menu .s-menu-footer-item:hover,
+  .store-footer__menu .s-menu-footer-item:focus-visible {
+    color: var(--hc-footer-accent);
+  }
+
+  .social-link:hover {
+    border-color: var(--hc-footer-accent);
+    background-color: color-mix(in srgb, var(--hc-on-ink) 12%, transparent);
+    color: var(--hc-footer-accent);
+  }
+
+  .store-footer__copyright a:hover {
+    color: var(--hc-footer-accent);
+    text-decoration-color: var(--hc-footer-accent);
+  }
+}
+
 .store-footer__menu--inline .s-menu-footer-item {
   border-inline-end-color: var(--hc-line);
 }

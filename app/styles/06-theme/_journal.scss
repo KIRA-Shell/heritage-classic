@@ -1,0 +1,321 @@
+// Heritage Classic — blog, testimonials and the remaining engine pages.
+//
+// These pages are rendered by the engine's own components, so the theme only
+// has the classes they ship. Everything here is scoped by the body class the
+// engine sets per route, and re-skins the starter's white cards / grey type in
+// the Heritage palette without touching the engine markup.
+
+/* ==========================================================================
+   Blog — shared card and tag treatment
+   ========================================================================== */
+
+body.blog-index,
+body.blog-index-category,
+body.blog-index-tag,
+body.blog-index-author,
+body.blog-single {
+  #main-content {
+    background-color: var(--hc-bg);
+  }
+}
+
+.post-entry {
+  background-color: var(--hc-surface);
+  border: 1px solid var(--hc-line-soft);
+  border-radius: var(--hc-radius);
+  box-shadow: none;
+  transition:
+    transform var(--hc-dur) var(--hc-ease),
+    border-color var(--hc-dur) var(--hc-ease),
+    box-shadow var(--hc-dur) var(--hc-ease);
+}
+
+.post-entry:hover,
+.post-entry:focus-within {
+  transform: translateY(-2px);
+  border-color: var(--hc-line);
+  box-shadow: var(--hc-shadow-sm);
+}
+
+.post-entry__image {
+  background-color: var(--hc-surface-alt);
+}
+
+.post-entry__image img {
+  transition: transform var(--hc-dur-slow) var(--hc-ease);
+}
+
+.post-entry:hover .post-entry__image img,
+.post-entry:focus-within .post-entry__image img {
+  transform: scale(1.03);
+}
+
+.post-entry__title {
+  font-family: var(--hc-font-heading);
+  font-size: var(--hc-text-lg);
+  font-weight: 500;
+  line-height: var(--hc-leading-heading);
+  color: var(--hc-ink);
+}
+
+.post-entry__title a:hover,
+.post-entry__title a:focus-visible {
+  color: var(--hc-accent-text);
+}
+
+/* Metadata rows and excerpts the starter painted in grey. */
+.post-entry [class~='text-gray-500'],
+.post-entry [class~='text-gray-800'],
+.blog-category [class~='text-gray-500'],
+.blog-category [class~='text-gray-800'],
+body.testimonials [class~='text-gray-500'] {
+  color: var(--hc-muted);
+}
+
+.post-entry p {
+  color: var(--hc-muted);
+}
+
+.s-blog-tags {
+  border-color: var(--hc-line-soft);
+}
+
+.s-blog-tags-item {
+  border-color: var(--hc-line);
+  border-radius: 999px;
+  color: var(--hc-muted);
+  transition:
+    color var(--hc-dur) var(--hc-ease),
+    border-color var(--hc-dur) var(--hc-ease);
+}
+
+.s-blog-tags-item:hover,
+.s-blog-tags-item:focus-visible {
+  color: var(--hc-accent-text);
+  border-color: var(--hc-accent);
+}
+
+.s-blog-tags-more {
+  color: var(--hc-accent-text);
+}
+
+/* ==========================================================================
+   Blog — single article
+   ========================================================================== */
+
+body.blog-single .main-content.blog-category {
+  background-color: var(--hc-surface);
+  border: 1px solid var(--hc-line-soft);
+  border-radius: var(--hc-radius);
+}
+
+body.blog-single .blog-category > h1 {
+  margin-bottom: var(--hc-space-4);
+  font-size: var(--hc-text-3xl);
+  line-height: var(--hc-leading-tight);
+}
+
+body.blog-single .blog-category > h1 + div {
+  margin-bottom: var(--hc-space-6);
+  color: var(--hc-muted);
+  font-size: var(--hc-text-sm);
+}
+
+/* The engine drops the article HTML into `<article class="leading-7 text-sm">`.
+   Give it the same reading voice as a static page. */
+body.blog-single .blog-category > article {
+  color: var(--hc-ink);
+  font-family: var(--hc-font-body);
+  font-size: 1.0625rem;
+  line-height: var(--hc-leading-body);
+  overflow-wrap: anywhere;
+}
+
+body.blog-single .blog-category > article p,
+body.blog-single .blog-category > article ul,
+body.blog-single .blog-category > article ol,
+body.blog-single .blog-category > article blockquote,
+body.blog-single .blog-category > article figure {
+  margin: 0 0 var(--hc-space-5);
+}
+
+body.blog-single .blog-category > article h1,
+body.blog-single .blog-category > article h2,
+body.blog-single .blog-category > article h3,
+body.blog-single .blog-category > article h4 {
+  margin: var(--hc-space-7) 0 var(--hc-space-3);
+  line-height: var(--hc-leading-heading);
+}
+
+body.blog-single .blog-category > article h2 {
+  font-size: var(--hc-text-2xl);
+}
+
+body.blog-single .blog-category > article h3 {
+  font-size: var(--hc-text-xl);
+}
+
+body.blog-single .blog-category > article a {
+  color: var(--hc-ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--hc-line-strong);
+  text-underline-offset: 0.28em;
+}
+
+body.blog-single .blog-category > article a:hover,
+body.blog-single .blog-category > article a:focus-visible {
+  color: var(--hc-accent-text);
+}
+
+body.blog-single .blog-category > article img {
+  height: auto;
+  border-radius: var(--hc-radius);
+}
+
+body.blog-single .blog-category > article ul,
+body.blog-single .blog-category > article ol {
+  padding-inline-start: 1.35em;
+}
+
+body.blog-single .blog-category > article li::marker {
+  color: var(--hc-accent-text);
+}
+
+body.blog-single .blog-category > article blockquote {
+  padding: var(--hc-space-2) var(--hc-space-5);
+  border-inline-start: 2px solid var(--hc-accent);
+  background: var(--hc-accent-soft);
+  font-family: var(--hc-font-heading);
+  font-size: var(--hc-text-xl);
+}
+
+/* Article meta + tag row */
+body.blog-single .blog-category > div > .mb-10 {
+  margin-bottom: var(--hc-space-6);
+}
+
+body.blog-single .blog-category .sicon-thumbs-up,
+body.blog-single .blog-category .sicon-chat,
+body.blog-single #blog-like.liked {
+  color: var(--hc-accent-text);
+}
+
+body.blog-single .blog-category > div:last-of-type {
+  border-color: var(--hc-line-soft);
+}
+
+body.blog-single .blog-category a[class~='text-gray-500'] {
+  color: var(--hc-muted);
+  transition: color var(--hc-dur) var(--hc-ease);
+}
+
+body.blog-single .blog-category a[class~='text-gray-500']:hover {
+  color: var(--hc-accent-text);
+}
+
+/* Related-article cards in the sidebar */
+body.blog-single aside > h2 {
+  font-size: var(--hc-text-xl);
+}
+
+body.blog-single aside > div {
+  background-color: var(--hc-surface);
+  border: 1px solid var(--hc-line-soft);
+  border-radius: var(--hc-radius);
+  transition:
+    border-color var(--hc-dur) var(--hc-ease),
+    box-shadow var(--hc-dur) var(--hc-ease);
+}
+
+body.blog-single aside > div:hover {
+  border-color: var(--hc-line);
+  box-shadow: var(--hc-shadow-xs);
+}
+
+body.blog-single aside [class~='bg-border-color'] {
+  background-color: var(--hc-surface-alt);
+}
+
+/* ==========================================================================
+   Blog — listing slider + sidebar
+   ========================================================================== */
+
+body.blog-index .blog-slider,
+body.blog-index-category .blog-slider,
+body.blog-index-tag .blog-slider,
+body.blog-index-author .blog-slider {
+  border-radius: var(--hc-radius);
+}
+
+body.blog-index .blog-slider__slide,
+body.blog-index-category .blog-slider__slide {
+  background-color: var(--hc-surface-alt);
+}
+
+body.blog-index .blog-category__title,
+body.blog-index-category .blog-category__title,
+body.blog-index-tag .blog-category__title,
+body.blog-index-author .blog-category__title {
+  font-size: var(--hc-text-2xl);
+}
+
+body.blog-index nav[aria-label='Sidebar'] h2,
+body.blog-index-category nav[aria-label='Sidebar'] h2,
+body.blog-index-tag nav[aria-label='Sidebar'] h2,
+body.blog-index-author nav[aria-label='Sidebar'] h2 {
+  font-weight: 500;
+}
+
+body.blog-index nav[aria-label='Sidebar'] li a,
+body.blog-index-category nav[aria-label='Sidebar'] li a,
+body.blog-index-tag nav[aria-label='Sidebar'] li a,
+body.blog-index-author nav[aria-label='Sidebar'] li a {
+  color: var(--hc-muted);
+  transition: color var(--hc-dur) var(--hc-ease);
+}
+
+body.blog-index nav[aria-label='Sidebar'] li a:hover,
+body.blog-index nav[aria-label='Sidebar'] li a:focus-visible {
+  color: var(--hc-accent-text);
+}
+
+/* ==========================================================================
+   Testimonials
+   ========================================================================== */
+
+body.testimonials #main-content .container > div > div {
+  background-color: var(--hc-surface);
+  border: 1px solid var(--hc-line-soft);
+  border-radius: var(--hc-radius);
+}
+
+body.testimonials h1 {
+  font-size: var(--hc-text-3xl);
+  line-height: var(--hc-leading-tight);
+}
+
+body.testimonials label {
+  color: var(--hc-muted);
+  font-size: var(--hc-text-sm);
+}
+
+/* ==========================================================================
+   Thank you — the engine's own order cards
+   ========================================================================== */
+
+.thankyou-block {
+  background-color: var(--hc-surface);
+  border: 1px solid var(--hc-line-soft);
+  border-radius: var(--hc-radius);
+  box-shadow: none;
+}
+
+.thankyou-block.sent {
+  color: var(--hc-accent-text);
+}
+
+/* Account pages keep the engine's profile header, but the starter painted the
+   content area grey. Swap it for the preset ground so the theme owns the page. */
+body:has(.profile-header) #main-content {
+  background-color: var(--hc-bg);
+}

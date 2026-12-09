@@ -31,8 +31,8 @@
 
   --hc-surface: var(--hc-preset-surface);
   --hc-surface-alt: color-mix(in srgb, var(--hc-bg) 92%, var(--hc-ink) 8%);
-  --hc-muted: color-mix(in srgb, var(--hc-ink) 60%, var(--hc-bg));
-  --hc-accent-text: color-mix(in srgb, var(--hc-accent) 52%, var(--hc-ink));
+  --hc-muted: color-mix(in srgb, var(--hc-ink) 70%, var(--hc-bg));
+  --hc-accent-text: color-mix(in srgb, var(--hc-accent) 44%, var(--hc-ink));
   --hc-accent-soft: color-mix(in srgb, var(--hc-accent) 13%, var(--hc-bg));
   --hc-on-accent: var(--hc-ink);
   --hc-on-ink: var(--hc-bg);
@@ -40,6 +40,7 @@
   --hc-line-strong: color-mix(in srgb, var(--hc-accent) 58%, transparent);
   --hc-line-soft: color-mix(in srgb, var(--hc-ink) 11%, transparent);
   --hc-overlay: color-mix(in srgb, var(--hc-ink) 58%, transparent);
+  --hc-focus: var(--hc-accent-text);
 
   /* ---- Typography scale ---------------------------------------------- */
   --hc-text-2xs: 0.6875rem;

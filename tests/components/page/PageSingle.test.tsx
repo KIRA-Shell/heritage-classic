@@ -1,10 +1,22 @@
 import React from 'react';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render } from '@testing-library/react';
 import { PageSingle, type PageWithType } from '../../../app/components/page/PageSingle';
 
 vi.mock('@salla.sa/twilight-theme-engine/hooks/useComments', () => ({
   useComments: () => ({ commentsKey: 0, refresh: vi.fn() }),
+}));
+
+vi.mock('@salla.sa/twilight-theme-engine/i18n', () => ({
+  useTranslation: () => ({
+    locale: 'en',
+    t: (_key: string, fallback?: string) => fallback ?? _key,
+  }),
+}));
+
+const settings: Record<string, unknown> = {};
+vi.mock('@salla.sa/twilight-theme-engine/providers', () => ({
+  useTwilight: () => ({ theme: { settings } }),
 }));
 
 vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
@@ -62,6 +74,10 @@ function makePage(overrides: Partial<PageWithType> = {}): PageWithType {
 }
 
 describe('PageSingle', () => {
+  beforeEach(() => {
+    for (const key of Object.keys(settings)) delete settings[key];
+  });
+
   describe('customised pages', () => {
     it('renders only the information_page app hook, nothing else', () => {
       const { container } = render(<PageSingle page={makePage({ type: 'customised' })} />);
@@ -87,12 +103,38 @@ describe('PageSingle', () => {
       expect(container.querySelector('.block-hook-slot')).toBeNull();
       expect(container.querySelector('.breadcrumb')?.textContent).toBe('About Us');
       expect(container.querySelector('h1')?.textContent).toBe('About Us');
+      expect(container.querySelector('.hc-page__title')?.textContent).toBe('About Us');
+      expect(container.querySelector('.hc-page__paper')).toBeTruthy();
+      expect(container.querySelector('.hc-eyebrow')?.textContent).toBe('The house');
+      expect(container.querySelector('.hc-page__comments-title')?.textContent).toBe('Comments');
 
       const content = container.querySelector('.content-entry');
       expect(content?.innerHTML).toBe('<p>Hello world</p>');
 
       const comments = container.querySelector('.salla-comments');
       expect(comments?.getAttribute('data-item-id')).toBe('42');
+    });
+
+    it('honours the merchant settings for breadcrumb, comments and eyebrow', () => {
+      settings.hc_pages_show_breadcrumb = false;
+      settings.hc_pages_show_comments = false;
+      settings.hc_pages_eyebrow = { ar: 'من الدار', en: 'From the house' };
+
+      const { container } = render(<PageSingle page={makePage()} />);
+
+      expect(container.querySelector('.hc-page__crumbs')).toBeNull();
+      expect(container.querySelector('.salla-comments')).toBeNull();
+      expect(container.querySelector('.hc-page__comments')).toBeNull();
+      expect(container.querySelector('.hc-eyebrow')?.textContent).toBe('From the house');
+    });
+
+    it('shows a quiet empty state when the page has no content', () => {
+      const { container } = render(<PageSingle page={makePage({ content: '' })} />);
+
+      expect(container.querySelector('.content-entry')).toBeNull();
+      expect(container.querySelector('.hc-page__empty')?.textContent).toBe(
+        'This page has no content yet.'
+      );
     });
 
     it('omits the content block when the page has no content', () => {

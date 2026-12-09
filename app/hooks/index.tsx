@@ -1,6 +1,7 @@
 import { hookRegistry, HookName, type HookContext } from '@salla.sa/twilight-theme-engine/hooks';
 import type { Product } from '@salla.sa/twilight-theme-engine/types';
 import { AddProductToast } from '../components/cart';
+import { NotFoundActions } from '../components/common/NotFoundActions';
 import { DigitalFilesSettings } from '../components/product';
 
 export function registerThemeHooks() {
@@ -27,4 +28,9 @@ export function registerThemeHooks() {
     },
     50
   );
+
+  // A second, merchandising action on the engine 404 page. The engine keeps
+  // ownership of the title/message and the short-link resolution; this only
+  // adds the catalogue link inside its `notfound:content` slot.
+  hookRegistry.register(HookName.NOTFOUND_CONTENT, () => <NotFoundActions />, 50);
 }
