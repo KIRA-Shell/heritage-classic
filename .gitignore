@@ -11,3 +11,7 @@ tsconfig.tsbuildinfo
 .tanstack/
 twilight.preview.json
 app/routeTree.gen.ts
+
+# Marketplace screenshots are uploaded through the Partners Portal, not shipped with the theme.
+marketplace/screenshots/*.jpg
+marketplace/screenshots/*.png
