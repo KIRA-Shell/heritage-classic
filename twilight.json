@@ -297,9 +297,9 @@
       "required": true,
       "selected": [
         {
-          "label": "حسب شكل الصورة",
-          "value": "auto",
-          "key": "product-card-img-ratio-auto"
+          "label": "طولية (3:4)",
+          "value": "portrait",
+          "key": "product-card-img-ratio-portrait"
         }
       ],
       "options": [
@@ -443,9 +443,9 @@
       "required": false,
       "selected": [
         {
-          "label": "عادية — Normal",
-          "value": "normal",
-          "key": "hc-announcement-normal"
+          "label": "بطيئة — Slow",
+          "value": "slow",
+          "key": "hc-announcement-slow"
         }
       ],
       "options": [
@@ -654,8 +654,8 @@
       "icon": "sicon-toggle-off",
       "format": "switch",
       "required": false,
-      "value": false,
-      "selected": false,
+      "value": true,
+      "selected": true,
       "groups": [
         "header"
       ]
@@ -703,9 +703,9 @@
       "icon": "sicon-list",
       "selected": [
         {
-          "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
-          "value": "contain",
-          "key": "f4adec13-6e4c-654b-b978-b2807935ced9"
+          "label": "تغطية الصورة كامل المساحة مع المحافظة على أبعاد الصورة (Cover)",
+          "value": "cover",
+          "key": "e9c8ea8f-c5c6-234e-935-3bce269afde4"
         }
       ],
       "options": [
@@ -935,9 +935,9 @@
       "icon": "sicon-list",
       "selected": [
         {
-          "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
-          "value": "contain",
-          "key": "f4adec13-6e4c-433b-b141-b2807935ced9"
+          "label": "تغطية الصورة كامل المساحة مع المحافظة على أبعاد الصورة (Cover)",
+          "value": "cover",
+          "key": "e9c8ea8f-c5c6-438e-9d45-3bce269afde4"
         }
       ],
       "options": [
@@ -998,7 +998,10 @@
       "description": "تظهر في تبويب الشحن والاسترجاع. اتركها فارغة لاستخدام النص الافتراضي المترجم. / Shown in the shipping & returns tab. Leave empty to use the translated default.",
       "multilanguage": true,
       "required": false,
-      "value": "",
+      "value": {
+        "ar": "شحن مجاني للطلبات فوق ٣٠٠ ريال، وإرجاع مجاني خلال ١٤ يوماً.",
+        "en": "Complimentary delivery on orders over SAR 300, with free returns within 14 days."
+      },
       "placeholder": "اكتب سياسة الشحن والاسترجاع هنا...",
       "minLength": 0,
       "maxLength": 1200
@@ -1012,7 +1015,10 @@
       "description": "سطر صغير فوق عنوان المنتجات المشابهة. اتركه فارغاً لاستخدام الافتراضي. / Small line above the related-products heading. Leave empty for the default.",
       "multilanguage": true,
       "required": false,
-      "value": "",
+      "value": {
+        "ar": "من المجموعة",
+        "en": "From the collection"
+      },
       "placeholder": "مختار بعناية",
       "minLength": 0,
       "maxLength": 80
@@ -1026,7 +1032,10 @@
       "description": "عنوان قسم المنتجات المشابهة أسفل الصفحة. / Heading of the related-products section.",
       "multilanguage": true,
       "required": false,
-      "value": "",
+      "value": {
+        "ar": "قطع تُكمل اختيارك",
+        "en": "Pieces to complete the look"
+      },
       "placeholder": "أكمل المجموعة",
       "minLength": 0,
       "maxLength": 120
@@ -1052,7 +1061,10 @@
       "description": "سطر صغير فوق اسم التصنيف أو الماركة أو صفحة القائمة. اتركه فارغاً لاستخدام الافتراضي. / Small line above the category, brand or listing title. Leave empty for the default.",
       "multilanguage": true,
       "required": false,
-      "value": "",
+      "value": {
+        "ar": "المجموعة",
+        "en": "The collection"
+      },
       "placeholder": "المجموعة",
       "minLength": 0,
       "maxLength": 80
@@ -1090,9 +1102,9 @@
       "required": true,
       "selected": [
         {
-          "label": "٤ أعمدة — 4 columns",
-          "value": "4",
-          "key": "hc-catalog-cols-4"
+          "label": "٣ أعمدة — 3 columns",
+          "value": "3",
+          "key": "hc-catalog-cols-3"
         }
       ],
       "options": [
@@ -1191,7 +1203,10 @@
       "description": "عنوان قسم المنتجات المقترحة أسفل السلة. اتركه فارغاً لاستخدام الافتراضي. / Heading of the cart suggestions. Leave empty for the default.",
       "multilanguage": true,
       "required": false,
-      "value": "",
+      "value": {
+        "ar": "أضف اللمسة الأخيرة",
+        "en": "Add the finishing touch"
+      },
       "placeholder": "أكمل الإطلالة",
       "minLength": 0,
       "maxLength": 120
@@ -1212,7 +1227,10 @@
       "description": "سطر صغير فوق عنوان صفحات من نحن والتواصل والسياسات. اتركه فارغاً لاستخدام الافتراضي. / Small line above About, Contact and policy pages. Leave empty for the default.",
       "multilanguage": true,
       "required": false,
-      "value": "",
+      "value": {
+        "ar": "من الدار",
+        "en": "From the house"
+      },
       "placeholder": "من الدار",
       "minLength": 0,
       "maxLength": 80
