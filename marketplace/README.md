@@ -1,6 +1,6 @@
-# Heritage Classic — merchant guide
+# Amal — merchant guide
 
-Heritage Classic is a luxury Salla storefront with the soul of a heritage
+Amal is a luxury Salla storefront with the soul of a heritage
 jewellery house: quiet space, large imagery, deep ink and fine gold details.
 It is built Arabic-first with a complete English experience, self-hosted
 fonts, and three ready-made colour presets.
@@ -18,7 +18,7 @@ fonts, and three ready-made colour presets.
 ### From the Salla marketplace
 
 1. Open your store dashboard → **Themes** → **Theme store**.
-2. Find **Heritage Classic** and choose **Install**.
+2. Find **Amal** and choose **Install**.
 3. Open the theme editor and set your logo, colours and home blocks.
 4. Preview in Arabic and English before publishing.
 
@@ -57,7 +57,7 @@ pnpm build            # production build
    and whether store information and important links appear.
 4. **Footer** — toggle the newsletter band, business registration, social
    links, app-store links and payment logos.
-5. **Home page** — add the Heritage blocks you want (see §4).
+5. **Home page** — add the Amal blocks you want (see §4).
 6. **Product page** — set the trust row, shipping/returns note and related
    products heading.
 7. **Listing and cart** — set the catalog eyebrow, banner/description display,
@@ -153,7 +153,7 @@ dashboard are bilingual (Arabic — English) and come from `twilight.json`.
 | `slider_background_size` | dropdown | Contain | Image fit in the product gallery. |
 | `imageZoom` | switch | On | Zoom on gallery images. |
 
-### 3.8 Heritage product page
+### 3.8 Amal product page
 
 | Setting | Type | Default | What it does |
 | --- | --- | --- | --- |
@@ -187,7 +187,7 @@ dashboard are bilingual (Arabic — English) and come from `twilight.json`.
 
 ## 4. Home blocks
 
-Add these from the dashboard’s home-page editor. Each is a native Heritage
+Add these from the dashboard’s home-page editor. Each is a native Amal
 block and is styled by the theme.
 
 | Path | Arabic name | English name |
@@ -235,7 +235,7 @@ inside the page content — the theme turns it into a gold accordion.
 ### Cart
 
 The cart keeps the engine’s functional components (items, summary, coupons,
-shipping) and adds the Heritage heading and an optional upsell row.
+shipping) and adds the Amal heading and an optional upsell row.
 
 ### Blog, testimonials and account area
 

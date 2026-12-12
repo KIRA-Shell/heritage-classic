@@ -6,12 +6,11 @@
 
 ## الاسم والوصف
 
-**الاسم الحالي في `twilight.json`:** هيريتاج كلاسيك / Heritage Classic
+**الاسم المعتمد:** أمل / Amal
 
-> تنبيه: مراجعة البيانات في سلّة تطلب اسماً **من كلمة واحدة، أقل من ١٤ حرفاً،
-> بلا مسافات أو رموز**. الاسم الحالي من كلمتين. بدائل مقترحة: «تراث / Turath»
-> أو «أثر / Athar». غيّر الاسم في `twilight.json` وبوابة الشركاء قبل النشر إن
-> أردت تجنّب الرفض.
+> الاسم كلمة واحدة في اللغتين، أقل من ١٤ حرفاً، بلا مسافات أو رموز — مطابق
+> لشرط مراجعة البيانات في سلّة. غيّره في بوابة الشركاء أيضاً من الإعدادات
+> الأساسية قبل إرسال طلب النشر.
 
 **وصف قصير (عربي):**
 
@@ -31,7 +30,7 @@
 
 ### العربي
 
-**هيريتاج كلاسيك — واجهة متجر فاخرة تحترم الهدوء.**
+**أمل — واجهة متجر فاخرة تحترم الهدوء.**
 
 قالب متجر عربي أولًا، مبني على فكرة الدار العريقة: مساحة بيضاء سخية، صور كبيرة
 تتنفس، عنوان تحريري، ولمسة ذهبية رفيعة واحدة تكفي. لا يصرخ القالب في وجه
@@ -74,7 +73,7 @@
 
 ### English
 
-**Heritage Classic — a luxury storefront that understands restraint.**
+**Amal — a luxury storefront that understands restraint.**
 
 An Arabic-first theme built around the idea of a heritage house: generous white
 space, large images that breathe, editorial headlines and a single fine gold
@@ -194,13 +193,13 @@ fonts, setup documentation and a clear changelog.
 **English:**
 
 ```text
-Heritage Classic 1.0.0 — first public release: a luxury Arabic-first storefront with editorial pages, themed 404/error states, full RTL support and an accessibility pass.
+Amal 1.0.0 — first public release: a luxury Arabic-first storefront with editorial pages, themed 404/error states, full RTL support and an accessibility pass.
 ```
 
 **العربية:**
 
 ```text
-هيريتاج كلاسيك 1.0.0 — الإصدار الأول: واجهة متجر فاخرة عربية أولًا، صفحات تحريرية، حالات 404 وأخطاء بهوية القالب، دعم كامل للاتجاهين وتحسين الوصول.
+أمل 1.0.0 — الإصدار الأول: واجهة متجر فاخرة عربية أولًا، صفحات تحريرية، حالات 404 وأخطاء بهوية القالب، دعم كامل للاتجاهين وتحسين الوصول.
 ```
 
 للتفاصيل الكاملة راجع `CHANGELOG.md` في جذر المشروع.
@@ -224,9 +223,8 @@ Heritage Classic 1.0.0 — first public release: a luxury Arabic-first storefron
 
 النشر **لا يكتمل بتحرير ملف**، بل عبر البوابة ثم الـ CLI. الترتيب الصحيح:
 
-1. **الاسم:** احسم اسم القالب أولًا. الاسم الحالي من كلمتين وقد ترفضه المراجعة.
-   البدائل: «تراث / Turath» أو «أثر / Athar». عدّل الاسم في `twilight.json` ثم
-   ادفعه قبل النشر.
+1. **الاسم:** معتمد: «أمل / Amal». عدّله في بوابة الشركاء من الإعدادات
+   الأساسية، وتأكد أن `twilight.json` مرفوع بالاسم نفسه.
 2. **الاستيراد:** تأكد أن البوابة أنهت استيراد المستودع (`KIRA-Shell/heritage-classic`،
    فرع `master`) وأن المعاينة تعمل.
 3. **الفئات:** اختر أزياء + الأكسسوارات والهدايا + مجوهرات إن سمحت البوابة بأكثر من

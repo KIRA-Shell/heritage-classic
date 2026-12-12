@@ -1,4 +1,4 @@
-# Heritage Classic — preview screenshots checklist
+# Amal — preview screenshots checklist
 
 Salla requires **at least four screenshots** before a theme can be published.
 Use this checklist to capture a consistent set for the marketplace listing.

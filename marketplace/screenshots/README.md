@@ -1,4 +1,4 @@
-# صور ثيم هيريتاج كلاسيك / Heritage Classic screenshots
+# صور ثيم أمل / Amal screenshots
 
 ضع هنا لقطات الشاشة النهائية قبل رفعها إلى البوابة.
 

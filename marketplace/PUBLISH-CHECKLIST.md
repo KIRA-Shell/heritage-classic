@@ -1,4 +1,4 @@
-# Heritage Classic — publish checklist
+# Amal — publish checklist
 
 Prepared from the Salla Twilight publish requirements. **Nothing here has been
 submitted or published.** Run through this list with the theme owner before
@@ -73,10 +73,10 @@ Test both `/ar` and `/en` at **360**, **768** and **1280** pixels:
 Prepare both languages before publishing. Example:
 
 ```text
-English: Heritage Classic 1.0.0 — Editorial static pages, themed 404/error
+English: Amal 1.0.0 — Editorial static pages, themed 404/error
 states, accessibility and performance pass, marketplace kit.
 
-العربية: هيريتاج كلاسيك 1.0.0 — صفحات ثابتة تحريرية، تصميم موحد لصفحتي 404
+العربية: أمل 1.0.0 — صفحات ثابتة تحريرية، تصميم موحد لصفحتي 404
 والأخطاء، تحسين الوصول والأداء، وحزمة المتجر.
 ```
 
