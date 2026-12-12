@@ -279,5 +279,9 @@
   "blocks.page.empty": "This page has no content yet.",
   "blocks.page.comments": "Comments",
   "blocks.error.browse": "Browse the collection",
-  "common.accessibility.skip_to_content": "Skip to content"
+  "common.accessibility.skip_to_content": "Skip to content",
+  "blocks.home.hc_wide_banner.eyebrow": "The collection",
+  "blocks.home.hc_wide_banner.title": "Pieces chosen to stay",
+  "blocks.home.hc_wide_banner.subtitle": "Fashion, jewellery, accessories and gifts, considered under one roof.",
+  "blocks.home.hc_wide_banner.cta": "Shop the edit"
 }

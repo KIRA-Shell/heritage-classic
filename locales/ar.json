@@ -279,5 +279,9 @@
   "blocks.page.empty": "لا يوجد محتوى في هذه الصفحة بعد.",
   "blocks.page.comments": "التعليقات",
   "blocks.error.browse": "تصفّح المجموعة",
-  "common.accessibility.skip_to_content": "انتقل إلى المحتوى"
+  "common.accessibility.skip_to_content": "انتقل إلى المحتوى",
+  "blocks.home.hc_wide_banner.eyebrow": "المجموعة",
+  "blocks.home.hc_wide_banner.title": "قطع مختارة لتبقى",
+  "blocks.home.hc_wide_banner.subtitle": "أزياء ومجوهرات وأكسسوارات وهدايا، مختارة بعناية تحت سقف واحد.",
+  "blocks.home.hc_wide_banner.cta": "تسوّق المختارات"
 }

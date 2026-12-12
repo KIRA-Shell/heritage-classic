@@ -1,6 +1,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
+import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { ArrowLeftIcon, ArrowRightIcon } from '../icons';
 import { useMotionAllowed } from '../../hooks/useMotionAllowed';
 import {
@@ -78,6 +79,14 @@ function Cta({ slide }: { slide: HeroSlide }) {
  */
 export const HeritageHero = memo(function HeritageHero({ data }: { data: Record<string, unknown> }) {
   const { t, locale, isRTL } = useTranslation();
+  const { theme } = useTwilight();
+  // Height comes from the block, with a theme-wide default as a fallback.
+  const heroHeight =
+    choice(data.height) ||
+    choice((theme?.settings as { hc_hero_height?: unknown } | undefined)?.hc_hero_height);
+  const heightClass = ['full', '70', '50'].includes(heroHeight)
+    ? ` hc-hero--h-${heroHeight}`
+    : '';
   const motionAllowed = useMotionAllowed();
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
@@ -176,7 +185,7 @@ export const HeritageHero = memo(function HeritageHero({ data }: { data: Record<
 
   return (
     <section
-      className={`hc-hero hc-hero--overlay-${overlay}`}
+      className={`hc-hero hc-hero--overlay-${overlay}${heightClass}`}
       aria-roledescription={t('blocks.home.hc_hero.carousel', 'carousel')}
       aria-label={t('blocks.home.hc_hero.label', 'Featured collection')}
       onMouseEnter={() => setHovered(true)}

@@ -803,6 +803,22 @@
   }
 }
 
+/* Hero height setting (`hc_hero_height`). Compound selectors win over the
+   mobile default above, so the chosen height holds on every viewport. */
+.hc-hero.hc-hero--h-full {
+  height: min(100svh, 960px);
+}
+
+.hc-hero.hc-hero--h-70 {
+  height: 70svh;
+  min-height: 420px;
+}
+
+.hc-hero.hc-hero--h-50 {
+  height: 50svh;
+  min-height: 360px;
+}
+
 /* ---------------------------------------------------------------------------
    Promotional banner
    ------------------------------------------------------------------------- */
@@ -911,6 +927,28 @@
   .hc-promo {
     height: clamp(420px, 112vw, 560px);
   }
+}
+
+/* Wide-banner height scale. Compound selectors beat the mobile default above,
+   so the merchant's chosen height is respected at every width. */
+.hc-promo.hc-promo--h-compact {
+  height: clamp(320px, 38vw, 460px);
+}
+
+.hc-promo.hc-promo--h-medium {
+  height: clamp(420px, 52vw, 640px);
+}
+
+.hc-promo.hc-promo--h-tall {
+  height: clamp(520px, 64vw, 780px);
+}
+
+.hc-promo.hc-promo--h-full {
+  height: min(100svh, 960px);
+}
+
+.hc-promo--none .hc-promo__shade {
+  background: none;
 }
 
 /* ---------------------------------------------------------------------------

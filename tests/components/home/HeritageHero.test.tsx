@@ -20,6 +20,10 @@ vi.mock('@salla.sa/twilight-theme-engine/common', () => ({
   ),
 }));
 
+vi.mock('@salla.sa/twilight-theme-engine/providers', () => ({
+  useTwilight: () => ({ theme: { settings: {} } }),
+}));
+
 vi.mock('../../../app/hooks/useMotionAllowed', () => ({
   useMotionAllowed: () => true,
 }));
@@ -108,5 +112,16 @@ describe('HeritageHero', () => {
     expect(container.querySelector('.hc-hero')?.className).toContain('hc-hero--overlay-strong');
     expect(container.querySelectorAll('.hc-hero__slide--start')).toHaveLength(1);
     expect(container.querySelectorAll('.hc-hero__slide--center')).toHaveLength(1);
+  });
+
+  it('applies the chosen banner height, and no height class by default', () => {
+    for (const height of ['full', '70', '50']) {
+      const { container, unmount } = render(<HeritageHero data={{ slides, height }} />);
+      expect(container.querySelector('.hc-hero')?.className).toContain(`hc-hero--h-${height}`);
+      unmount();
+    }
+
+    const { container } = render(<HeritageHero data={{ slides }} />);
+    expect(container.querySelector('.hc-hero')?.className).not.toContain('hc-hero--h-');
   });
 });

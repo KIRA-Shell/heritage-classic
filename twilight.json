@@ -3292,6 +3292,39 @@
                         }
                     ],
                     "icon": "sicon-keyboard_arrow_down"
+                },
+                {
+                    "id": "height",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": "ارتفاع البانر — Banner height",
+                    "description": "يملأ الشاشة كاملة، أو ٧٠٪، أو ٥٠٪ من ارتفاع الشاشة. / Fill the full screen, 70% or 50% of the viewport height.",
+                    "required": false,
+                    "selected": [
+                        {
+                            "key": "full",
+                            "label": "كامل الشاشة — Full screen",
+                            "value": "full"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "key": "full",
+                            "label": "كامل الشاشة — Full screen",
+                            "value": "full"
+                        },
+                        {
+                            "key": "70",
+                            "label": "٧٠٪ من الشاشة — 70% of screen",
+                            "value": "70"
+                        },
+                        {
+                            "key": "50",
+                            "label": "٥٠٪ من الشاشة — 50% of screen",
+                            "value": "50"
+                        }
+                    ],
+                    "icon": "sicon-keyboard_arrow_down"
                 }
             ]
         },
@@ -4007,6 +4040,224 @@
                             "key": "strong",
                             "label": "قوي — Strong",
                             "value": "strong"
+                        }
+                    ],
+                    "icon": "sicon-keyboard_arrow_down"
+                }
+            ]
+        },
+        {
+            "key": "88a46b84-d740-4153-9abd-880e571f19c5",
+            "title": {
+                "ar": "بانر عريض مستقل — Standalone wide banner",
+                "en": "Standalone wide banner"
+            },
+            "icon": "sicon-image",
+            "path": "home.hc-wide-banner",
+            "image": "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=640&q=80",
+            "fields": [
+                {
+                    "type": "static",
+                    "format": "description",
+                    "id": "static-hc-wide-banner-note",
+                    "value": "<p>بانر عريض كامل العرض بإعداداته الخاصة: صورة، عنوان، زر، تعتيم، محاذاة، وارتفاع من أربعة مستويات. ضعه بين أي قسمين لمنحه دوراً مختلفاً عن البانر الرئيسي: حملة موسمية، هدية مختارة، أو اقتباس هادئ. / A full-bleed banner with its own image, copy, button, overlay, alignment and a four-step height scale. Drop it between any two sections to give it a role of its own: a seasonal campaign, a gift edit, or a quiet quote.</p>"
+                },
+                {
+                    "id": "image",
+                    "key": "5c703871-ba3f-4144-b5eb-1d7dead23cc9",
+                    "type": "string",
+                    "format": "image",
+                    "label": "الصورة (سطح المكتب) — Desktop image",
+                    "description": "المقاس الموصى به 1920×900 بكسل (أفقي). / Recommended 1920×900 px (wide).",
+                    "labelHTML": null,
+                    "placeholder": "https://",
+                    "icon": "sicon-image",
+                    "value": "",
+                    "required": false
+                },
+                {
+                    "id": "mobile_image",
+                    "key": "f4a4adef-8723-4a1e-9a02-9200ef7012f1",
+                    "type": "string",
+                    "format": "image",
+                    "label": "الصورة (الجوال) — Mobile image",
+                    "description": "اختياري. المقاس الموصى به 1080×1200 بكسل. / Optional, 1080×1200 px.",
+                    "labelHTML": null,
+                    "placeholder": "https://",
+                    "icon": "sicon-image",
+                    "value": "",
+                    "required": false
+                },
+                {
+                    "id": "eyebrow",
+                    "key": "e4ed75d0-23e9-4fab-95d9-ad11a2320158",
+                    "type": "string",
+                    "format": "text",
+                    "label": "السطر العلوي — Eyebrow",
+                    "description": null,
+                    "labelHTML": null,
+                    "placeholder": "المجموعة / The collection",
+                    "icon": "sicon-format-text-alt",
+                    "value": "",
+                    "multilanguage": true,
+                    "required": false
+                },
+                {
+                    "id": "title",
+                    "key": "d78e0c27-04a8-4df6-97fd-857a43c018b8",
+                    "type": "string",
+                    "format": "textarea",
+                    "label": "العنوان — Heading",
+                    "description": null,
+                    "labelHTML": null,
+                    "placeholder": "قطع مختارة لتبقى / Pieces chosen to stay",
+                    "icon": "sicon-format-text-alt",
+                    "value": "",
+                    "multilanguage": true,
+                    "required": false
+                },
+                {
+                    "id": "subtitle",
+                    "key": "ba2461d9-549c-4415-a71f-68c7308eb09d",
+                    "type": "string",
+                    "format": "textarea",
+                    "label": "الوصف — Description",
+                    "description": null,
+                    "labelHTML": null,
+                    "placeholder": "أزياء ومجوهرات وأكسسوارات وهدايا تحت سقف واحد. / Fashion, jewellery, accessories and gifts under one roof.",
+                    "icon": "sicon-format-text-alt",
+                    "value": "",
+                    "multilanguage": true,
+                    "required": false
+                },
+                {
+                    "id": "button_text",
+                    "key": "7481bda4-b2f1-4111-8ff6-5dee16baf2a5",
+                    "type": "string",
+                    "format": "text",
+                    "label": "نص الزر — Button label",
+                    "description": null,
+                    "labelHTML": null,
+                    "placeholder": "تسوّق المختارات / Shop the edit",
+                    "icon": "sicon-format-text-alt",
+                    "value": "",
+                    "multilanguage": true,
+                    "required": false
+                },
+                {
+                    "id": "button_url",
+                    "key": "e0b7f8ff-2072-4b90-a41c-58b1666d03df",
+                    "type": "string",
+                    "format": "text",
+                    "label": "رابط الزر — Button link",
+                    "description": null,
+                    "labelHTML": null,
+                    "placeholder": "/products",
+                    "icon": "sicon-link",
+                    "value": "",
+                    "multilanguage": false,
+                    "required": false
+                },
+                {
+                    "id": "align",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": "محاذاة النص — Text alignment",
+                    "description": "موضع النص فوق الصورة. / Where the copy sits over the photo.",
+                    "required": false,
+                    "selected": [
+                        {
+                            "key": "start",
+                            "label": "البداية — Start",
+                            "value": "start"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "key": "start",
+                            "label": "البداية — Start",
+                            "value": "start"
+                        },
+                        {
+                            "key": "center",
+                            "label": "الوسط — Center",
+                            "value": "center"
+                        },
+                        {
+                            "key": "end",
+                            "label": "النهاية — End",
+                            "value": "end"
+                        }
+                    ],
+                    "icon": "sicon-keyboard_arrow_down"
+                },
+                {
+                    "id": "overlay",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": "تعتيم الصورة — Overlay",
+                    "description": "طبقة داكنة تحت النص. / A dark layer beneath the copy.",
+                    "required": false,
+                    "selected": [
+                        {
+                            "key": "soft",
+                            "label": "خفيف — Soft",
+                            "value": "soft"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "key": "soft",
+                            "label": "خفيف — Soft",
+                            "value": "soft"
+                        },
+                        {
+                            "key": "strong",
+                            "label": "قوي — Strong",
+                            "value": "strong"
+                        },
+                        {
+                            "key": "none",
+                            "label": "بدون — None",
+                            "value": "none"
+                        }
+                    ],
+                    "icon": "sicon-keyboard_arrow_down"
+                },
+                {
+                    "id": "height",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "label": "ارتفاع البانر — Banner height",
+                    "description": "من مضغوط إلى كامل الشاشة. / From compact to full screen.",
+                    "required": false,
+                    "selected": [
+                        {
+                            "key": "medium",
+                            "label": "متوسط — Medium",
+                            "value": "medium"
+                        }
+                    ],
+                    "options": [
+                        {
+                            "key": "compact",
+                            "label": "مضغوط — Compact",
+                            "value": "compact"
+                        },
+                        {
+                            "key": "medium",
+                            "label": "متوسط — Medium",
+                            "value": "medium"
+                        },
+                        {
+                            "key": "tall",
+                            "label": "مرتفع — Tall",
+                            "value": "tall"
+                        },
+                        {
+                            "key": "full",
+                            "label": "كامل الشاشة — Full screen",
+                            "value": "full"
                         }
                     ],
                     "icon": "sicon-keyboard_arrow_down"

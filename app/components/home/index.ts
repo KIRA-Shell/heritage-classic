@@ -15,6 +15,7 @@ export { HeritageProducts } from './HeritageProducts';
 export { HeritageProductCard } from './HeritageProductCard';
 export { HeritageStory } from './HeritageStory';
 export { HeritagePromo } from './HeritagePromo';
+export { HeritageWideBanner } from './HeritageWideBanner';
 export { HeritageFeatures } from './HeritageFeatures';
 export { HeritageTestimonials } from './HeritageTestimonials';
 export { HeritageNewsletter } from './HeritageNewsletter';
