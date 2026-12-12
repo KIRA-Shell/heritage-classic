@@ -119,7 +119,7 @@ function RootComponent() {
           <ThemeTokens />
           <Outlet />
         </TwilightProvider>
-        <TanStackRouterDevtools position="bottom-right" />
+        {import.meta.env.DEV && <TanStackRouterDevtools position="bottom-right" />}
         {DevSettingsWidget && (
           <Suspense fallback={null}>
             <DevSettingsWidget schema={devSchema} />
