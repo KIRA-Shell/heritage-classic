@@ -4,7 +4,7 @@
 
 ### العربية
 
-الإصدار الأول من «أمل»: قالب متجر فاخر بروح دور المجوهرات العريقة،
+الإصدار الأول من «كيور»: قالب متجر فاخر بروح دور المجوهرات العريقة،
 مصمم للعربية أولًا مع دعم كامل للإنجليزية.
 
 - **الهوية البصرية:** ثلاثة أنظمة ألوان جاهزة (رويال جولد، نيفي هيريتيج،
@@ -29,7 +29,7 @@
 
 ### English
 
-First release of Amal: a luxury storefront with the soul of a
+First release of Kior: a luxury storefront with the soul of a
 heritage jewellery house, designed Arabic-first with full English support.
 
 - **Identity:** three ready-made palettes (Royal Gold, Navy Heritage, Emerald

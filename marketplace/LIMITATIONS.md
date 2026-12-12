@@ -1,4 +1,4 @@
-# Amal — known limitations
+# Kior — known limitations
 
 Honest notes for merchants, reviewers and future maintainers. None of these
 are bugs in the theme; they are boundaries of the platform or deliberate

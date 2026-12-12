@@ -6,7 +6,7 @@
 
 ## الاسم والوصف
 
-**الاسم المعتمد:** أمل / Amal
+**الاسم المعتمد:** كيور / Kior
 
 > الاسم كلمة واحدة في اللغتين، أقل من ١٤ حرفاً، بلا مسافات أو رموز — مطابق
 > لشرط مراجعة البيانات في سلّة. غيّره في بوابة الشركاء أيضاً من الإعدادات
@@ -30,7 +30,7 @@
 
 ### العربي
 
-**أمل — واجهة متجر فاخرة تحترم الهدوء.**
+**كيور — واجهة متجر فاخرة تحترم الهدوء.**
 
 قالب متجر عربي أولًا، مبني على فكرة الدار العريقة: مساحة بيضاء سخية، صور كبيرة
 تتنفس، عنوان تحريري، ولمسة ذهبية رفيعة واحدة تكفي. لا يصرخ القالب في وجه
@@ -73,7 +73,7 @@
 
 ### English
 
-**Amal — a luxury storefront that understands restraint.**
+**Kior — a luxury storefront that understands restraint.**
 
 An Arabic-first theme built around the idea of a heritage house: generous white
 space, large images that breathe, editorial headlines and a single fine gold
@@ -193,13 +193,13 @@ fonts, setup documentation and a clear changelog.
 **English:**
 
 ```text
-Amal 1.0.0 — first public release: a luxury Arabic-first storefront with editorial pages, themed 404/error states, full RTL support and an accessibility pass.
+Kior 1.0.0 — first public release: a luxury Arabic-first storefront with editorial pages, themed 404/error states, full RTL support and an accessibility pass.
 ```
 
 **العربية:**
 
 ```text
-أمل 1.0.0 — الإصدار الأول: واجهة متجر فاخرة عربية أولًا، صفحات تحريرية، حالات 404 وأخطاء بهوية القالب، دعم كامل للاتجاهين وتحسين الوصول.
+كيور 1.0.0 — الإصدار الأول: واجهة متجر فاخرة عربية أولًا، صفحات تحريرية، حالات 404 وأخطاء بهوية القالب، دعم كامل للاتجاهين وتحسين الوصول.
 ```
 
 للتفاصيل الكاملة راجع `CHANGELOG.md` في جذر المشروع.
@@ -223,7 +223,7 @@ Amal 1.0.0 — first public release: a luxury Arabic-first storefront with edito
 
 النشر **لا يكتمل بتحرير ملف**، بل عبر البوابة ثم الـ CLI. الترتيب الصحيح:
 
-1. **الاسم:** معتمد: «أمل / Amal». عدّله في بوابة الشركاء من الإعدادات
+1. **الاسم:** معتمد: «كيور / Kior». عدّله في بوابة الشركاء من الإعدادات
    الأساسية، وتأكد أن `twilight.json` مرفوع بالاسم نفسه.
 2. **الاستيراد:** تأكد أن البوابة أنهت استيراد المستودع (`KIRA-Shell/heritage-classic`،
    فرع `master`) وأن المعاينة تعمل.

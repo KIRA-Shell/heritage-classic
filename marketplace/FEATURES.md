@@ -1,4 +1,4 @@
-# Amal — features / المزايا
+# Kior — features / المزايا
 
 Bilingual feature list for the marketplace listing. Arabic first, English
 second, matching the theme’s Arabic-first design.

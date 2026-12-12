@@ -1,7 +1,7 @@
 {
   "name": "heritage-classic",
   "version": "1.0.0",
-  "description": "Amal - a Salla React theme",
+  "description": "Kior - a Salla React theme",
   "type": "module",
   "scripts": {
     "dev": "vite dev",
