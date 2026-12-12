@@ -19,11 +19,12 @@ second, matching the theme’s Arabic-first design.
 
 ### الصفحة الرئيسية
 
-- بانر رئيسي متحرك بصورة كاملة العرض ونصوص أنيقة.
+- بانر رئيسي متحرك بصورة كاملة العرض ونصوص أنيقة، بثلاثة ارتفاعات: كامل الشاشة، ٧٠٪، أو ٥٠٪.
 - شبكة فئات مميزة بصور كبيرة وتأثير تكبير هادئ.
 - شبكة منتجات مميزة ببطاقة منتج خاصة بالقالب.
 - قسم حكاية العلامة بصورة وتوقيع نصي.
 - بانر ترويجي بصورة كاملة العرض وطبقة تعتيم متدرجة.
+- بانر عريض مستقل بإعداداته: صورة، عنوان، زر، تعتيم، محاذاة، وأربعة ارتفاعات.
 - قسم «لماذا تختارنا» بأيقونات وثلاث إلى أربع مزايا.
 - آراء عملاء ببطاقات مقتبسة وتقييم بالنجوم.
 - شريط اشتراك في النشرة البريدية.
@@ -81,11 +82,14 @@ second, matching the theme’s Arabic-first design.
 
 ### Home page
 
-- Full-width hero slider with elegant typography.
+- Full-width hero slider with elegant typography and three heights: full
+  screen, 70% or 50%.
 - Featured category grid with large imagery and a calm zoom.
 - Featured product grid using a theme-owned product card.
 - Brand-story section with image and signature line.
 - Full-width promotional banner with a graded overlay.
+- Standalone wide banner with its own image, headline, button, overlay,
+  alignment and four heights.
 - “Why choose us” section with icons and three to four benefits.
 - Testimonials with quote cards and star ratings.
 - Newsletter signup band.
